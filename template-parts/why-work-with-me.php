@@ -60,8 +60,8 @@ $why_work_points = array(
 				<img
 					src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/why-work-with-me copy.webp' ); ?>"
 					alt="<?php esc_attr_e( 'Creative strategy workspace and design presentation for Kriztian Beltran portfolio', 'kriztian-portfolio' ); ?>"
-					width="720"
-					height="900"
+					width="1024"
+					height="1457"
 					loading="lazy"
 					decoding="async"
 				>

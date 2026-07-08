@@ -1,5 +1,62 @@
 # Build Log
 
+## 2026-07-09: Hero Animated Roles and Homepage Polish
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `template-parts/why-work-with-me.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added a premium CSS-first animated role line to the Hero:
+  - `Web Designer`
+  - `Graphic Designer`
+  - `WordPress Developer`
+  - `Creative Systems Builder`
+- Added the visible prefix `I am a` without replacing the approved Hero headline or CTAs.
+- Added reserved role-line dimensions to prevent layout shifting as phrases rotate.
+- Added subtle fade and vertical movement with a static first-role fallback.
+- Added a narrow-mobile stacked treatment for the role line.
+- Added `prefers-reduced-motion` handling so animation stops and `Web Designer` remains visible.
+- Improved the Why Work With Me portrait grounding:
+  - Kept `assets/images/why-work-with-me copy.webp`.
+  - Aligned the image to `bottom center`.
+  - Switched to `object-fit: contain`.
+  - Removed wrapper line-height spacing and aligned the image wrapper content to the bottom.
+  - Preserved the borderless, integrated dark editorial treatment.
+- Corrected the image dimensions to the asset's actual `1024 × 1457` size to reduce layout shift.
+
+### Positioning Audit
+
+- Confirmed the exact footer positioning remains:
+  - `Web Designer, Graphic Designer, and WordPress Developer building credible websites, brand visuals, and AI-assisted digital systems for businesses.`
+- Confirmed `Graphic Designer` and `WordPress Developer` remain included.
+- Confirmed `Full-Stack Developer` and `AI Expert` were not introduced.
+- Hero copy was reviewed and left unchanged because it already supports websites, branding, creative solutions, and business growth.
+- Services copy was reviewed and already supports WordPress development, branding, marketing creatives, print, apparel, and AI-assisted creative systems.
+- Contact copy was reviewed and already invites inquiries for websites, brands, design, creative projects, and digital systems.
+- Featured Work was reviewed and already:
+  - Hides visible project counts.
+  - Shows `Explore Category` and `View Work`.
+  - Uses a scoped premium hover/focus animation.
+  - Respects reduced motion.
+
+### Verification Performed
+
+- Confirmed the Hero rotates through all four approved phrases.
+- Confirmed important positioning remains readable without JavaScript.
+- Confirmed no JavaScript was needed or added for the animation.
+- Confirmed the Hero headline, image, CTA labels, and CTA links remain unchanged.
+- Confirmed Header navigation structure remains unchanged.
+- Confirmed the Why Work With Me portrait is bottom-centered, contained, and not distorted.
+- Confirmed the old right-side bullet panel and image badge were not restored.
+- Confirmed the Contact Form 7 shortcode and fields remain unchanged.
+- Confirmed portfolio backend logic, CPT registration, taxonomy registration, ACF field groups, archive templates, and single project templates were not intentionally modified.
+- Confirmed no WordPress core, plugins, database files, uploads outside the theme, LocalWP config, or other themes were intentionally modified.
+
 ## 2026-07-08: Positioning Copy and Homepage Visual Polish
 
 ### Files Changed

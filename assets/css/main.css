@@ -53,6 +53,83 @@ body.menu-open {
 	letter-spacing: -0.025em;
 }
 
+.hero-section__role-line {
+	align-items: center;
+	color: var(--color-text-secondary);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: clamp(1rem, 1.6vw, 1.125rem);
+	font-weight: 500;
+	gap: 0.45rem;
+	line-height: 1.35;
+	margin: 0 0 var(--space-4);
+}
+
+.hero-section__role-prefix {
+	color: #ffffff;
+	flex: 0 0 auto;
+}
+
+.hero-section__role-viewport {
+	display: inline-grid;
+	min-height: 1.5em;
+	min-width: 14.5rem;
+	overflow: hidden;
+	position: relative;
+}
+
+.hero-section__role-item {
+	animation: hero-role-rotate 12s ease-in-out infinite;
+	color: var(--color-brand-primary);
+	grid-area: 1 / 1;
+	opacity: 0;
+	transform: translateY(0.45rem);
+	white-space: nowrap;
+}
+
+.hero-section__role-item:first-child {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.hero-section__role-item:nth-child(2) {
+	animation-delay: 3s;
+}
+
+.hero-section__role-item:nth-child(3) {
+	animation-delay: 6s;
+}
+
+.hero-section__role-item:nth-child(4) {
+	animation-delay: 9s;
+}
+
+@keyframes hero-role-rotate {
+	0%,
+	20% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	25%,
+	100% {
+		opacity: 0;
+		transform: translateY(-0.4rem);
+	}
+}
+
+@media (max-width: 520px) {
+	.hero-section__role-line {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.hero-section__role-viewport {
+		min-width: 100%;
+	}
+}
+
 @media (min-width: 900px) {
 	.hero-section__title {
 		font-size: 3.55rem;
@@ -772,6 +849,7 @@ body.menu-open {
 }
 
 .why-work__image-panel {
+	align-items: flex-end;
 	aspect-ratio: 4 / 5;
 	background: transparent;
 	border: 0;
@@ -779,6 +857,9 @@ body.menu-open {
 	box-shadow:
 		0 2rem 4.5rem rgba(0, 0, 0, 0.24),
 		0 0 4rem rgba(10, 132, 255, 0.08);
+	display: flex;
+	justify-content: center;
+	line-height: 0;
 	margin: 0;
 	overflow: hidden;
 	position: relative;
@@ -786,8 +867,10 @@ body.menu-open {
 
 .why-work__image-panel img {
 	display: block;
-	height: 100%;
-	object-fit: cover;
+	height: auto;
+	max-height: 100%;
+	object-fit: contain;
+	object-position: bottom center;
 	width: 100%;
 }
 
@@ -3484,6 +3567,16 @@ body.menu-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.hero-section__role-item {
+		animation: none;
+		opacity: 0;
+		transform: none;
+	}
+
+	.hero-section__role-item:first-child {
+		opacity: 1;
+	}
+
 	.featured-work__card,
 	.featured-work__image,
 	.featured-work__placeholder {
