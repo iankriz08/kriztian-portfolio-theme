@@ -53,83 +53,6 @@ body.menu-open {
 	letter-spacing: -0.025em;
 }
 
-.hero-section__role-line {
-	align-items: center;
-	color: var(--color-text-secondary);
-	display: flex;
-	flex-wrap: wrap;
-	font-size: clamp(1rem, 1.6vw, 1.125rem);
-	font-weight: 500;
-	gap: 0.45rem;
-	line-height: 1.35;
-	margin: 0 0 var(--space-4);
-}
-
-.hero-section__role-prefix {
-	color: #ffffff;
-	flex: 0 0 auto;
-}
-
-.hero-section__role-viewport {
-	display: inline-grid;
-	min-height: 1.5em;
-	min-width: 14.5rem;
-	overflow: hidden;
-	position: relative;
-}
-
-.hero-section__role-item {
-	animation: hero-role-rotate 12s ease-in-out infinite;
-	color: var(--color-brand-primary);
-	grid-area: 1 / 1;
-	opacity: 0;
-	transform: translateY(0.45rem);
-	white-space: nowrap;
-}
-
-.hero-section__role-item:first-child {
-	opacity: 1;
-	transform: translateY(0);
-}
-
-.hero-section__role-item:nth-child(2) {
-	animation-delay: 3s;
-}
-
-.hero-section__role-item:nth-child(3) {
-	animation-delay: 6s;
-}
-
-.hero-section__role-item:nth-child(4) {
-	animation-delay: 9s;
-}
-
-@keyframes hero-role-rotate {
-	0%,
-	20% {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	25%,
-	100% {
-		opacity: 0;
-		transform: translateY(-0.4rem);
-	}
-}
-
-@media (max-width: 520px) {
-	.hero-section__role-line {
-		align-items: flex-start;
-		flex-direction: column;
-		gap: 0.2rem;
-	}
-
-	.hero-section__role-viewport {
-		min-width: 100%;
-	}
-}
-
 @media (min-width: 900px) {
 	.hero-section__title {
 		font-size: 3.55rem;
@@ -850,38 +773,53 @@ body.menu-open {
 
 .why-work__image-panel {
 	align-items: flex-end;
-	aspect-ratio: 4 / 5;
 	background: transparent;
 	border: 0;
-	border-radius: 1rem;
-	box-shadow:
-		0 2rem 4.5rem rgba(0, 0, 0, 0.24),
-		0 0 4rem rgba(10, 132, 255, 0.08);
 	display: flex;
 	justify-content: center;
 	line-height: 0;
 	margin: 0;
-	overflow: hidden;
+	min-height: 32rem;
+	overflow: visible;
+	padding-inline: clamp(1rem, 2.5vw, 2.5rem);
 	position: relative;
 }
 
 .why-work__image-panel img {
 	display: block;
 	height: auto;
-	max-height: 100%;
+	max-height: 36rem;
+	max-width: 26.25rem;
 	object-fit: contain;
 	object-position: bottom center;
+	position: relative;
 	width: 100%;
+	z-index: 1;
 }
 
 .why-work__image-panel::after {
-	background:
-		linear-gradient(180deg, rgba(3, 7, 18, 0) 62%, rgba(3, 7, 18, 0.26) 100%),
-		radial-gradient(circle at 52% 22%, rgba(10, 132, 255, 0.1), rgba(3, 7, 18, 0) 46%);
+	background: radial-gradient(
+		ellipse at 50% 68%,
+		rgba(10, 132, 255, 0.1) 0%,
+		rgba(10, 132, 255, 0.035) 38%,
+		rgba(3, 7, 18, 0) 70%
+	);
 	content: "";
-	inset: 0;
+	inset: 10% 0 0;
 	pointer-events: none;
 	position: absolute;
+}
+
+@media (max-width: 899px) {
+	.why-work__image-panel {
+		min-height: auto;
+		padding-inline: var(--space-4);
+	}
+
+	.why-work__image-panel img {
+		max-height: 32rem;
+		max-width: 22.5rem;
+	}
 }
 
 @media (min-width: 900px) {
@@ -3567,16 +3505,6 @@ body.menu-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.hero-section__role-item {
-		animation: none;
-		opacity: 0;
-		transform: none;
-	}
-
-	.hero-section__role-item:first-child {
-		opacity: 1;
-	}
-
 	.featured-work__card,
 	.featured-work__image,
 	.featured-work__placeholder {

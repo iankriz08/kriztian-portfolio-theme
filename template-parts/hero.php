@@ -13,16 +13,6 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 		<div class="hero-section__content">
 			<p class="hero-section__eyebrow"><?php esc_html_e( 'CREATIVE BUSINESS PARTNER', 'kriztian-portfolio' ); ?></p>
 
-			<p class="hero-section__role-line" aria-label="<?php esc_attr_e( 'I am a Web Designer, Graphic Designer, WordPress Developer, and Creative Systems Builder', 'kriztian-portfolio' ); ?>">
-				<span class="hero-section__role-prefix" aria-hidden="true"><?php esc_html_e( 'I am a', 'kriztian-portfolio' ); ?></span>
-				<span class="hero-section__role-viewport" aria-hidden="true">
-					<span class="hero-section__role-item"><?php esc_html_e( 'Web Designer', 'kriztian-portfolio' ); ?></span>
-					<span class="hero-section__role-item"><?php esc_html_e( 'Graphic Designer', 'kriztian-portfolio' ); ?></span>
-					<span class="hero-section__role-item"><?php esc_html_e( 'WordPress Developer', 'kriztian-portfolio' ); ?></span>
-					<span class="hero-section__role-item"><?php esc_html_e( 'Creative Systems Builder', 'kriztian-portfolio' ); ?></span>
-				</span>
-			</p>
-
 			<h1 id="hero-title" class="hero-section__title">
 				<?php esc_html_e( 'Helping Businesses Grow Through', 'kriztian-portfolio' ); ?>
 				<span class="hero-section__title-emphasis"><?php esc_html_e( 'Websites', 'kriztian-portfolio' ); ?></span><?php esc_html_e( ',', 'kriztian-portfolio' ); ?>

@@ -1,5 +1,40 @@
 # Build Log
 
+## 2026-07-09: Simplified Hero and Integrated Why Work Portrait
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Removed the animated role line from the Hero and closed the reserved space it occupied.
+- Removed all CSS selectors, responsive rules, reduced-motion rules, and the `hero-role-rotate` keyframes used only by the role animation.
+- Confirmed the role animation did not use JavaScript, so no script changes or dequeues were needed.
+- Kept the approved Hero headline, supporting copy, image, trust row, and CTA links unchanged.
+- Removed the Why Work With Me portrait wrapper's fixed aspect ratio, rounded frame, clipped overflow, box shadow, and rectangular overlay treatment.
+- Replaced the rectangular portrait overlay with a very subtle organic radial glow.
+- Constrained the portrait to a desktop maximum width of `420px` and maximum height of `576px`.
+- Kept the portrait bottom-centered with `object-fit: contain`, `object-position: bottom center`, and `display: block`.
+- Added responsive inline breathing room so the portrait does not sit against the right edge.
+- Preserved `assets/images/why-work-with-me copy.webp`; the old right-side bullet panel and `Design + Strategy` badge remain absent.
+
+### Verification Performed
+
+- Confirmed no Hero role animation markup or CSS remains.
+- Confirmed no empty role-line spacing remains before the Hero heading.
+- Confirmed Featured Work hover and reduced-motion behavior remains present.
+- Confirmed no Hero animation JavaScript existed or was added.
+- Confirmed the Why Work With Me portrait has no border, card background, frame, or box shadow.
+- Confirmed the portrait remains undistorted, bottom-aligned, and contained within the section.
+- Confirmed the Header navigation, portfolio backend, Contact Form 7 shortcode, and other approved sections were not modified.
+
+### Future Direction
+
+- If role animation is revisited, prefer small, subtle role pills/fills inspired by the current `kriztianbeltran.com` header treatment. Motion should support the Hero rather than dominate it.
+
 ## 2026-07-09: Hero Animated Roles and Homepage Polish
 
 ### Files Changed
