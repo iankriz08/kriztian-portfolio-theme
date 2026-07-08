@@ -1,5 +1,38 @@
 # Build Log
 
+## 2026-07-09: Responsive Header and Footer Spacing
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Added a tablet-only header refinement from `900px` through `1179px`.
+- Reduced the tablet header target height from the desktop `78px` treatment to a balanced `72px`.
+- Reduced tablet vertical padding, capped the logo at `44px`, and kept navigation links and the CTA vertically centered with accessible control heights.
+- Added safe sticky-header offsets for the WordPress admin bar at desktop and tablet widths.
+- Added matching `20px` mobile and tablet horizontal gutters to the footer content and copyright row through `899px`.
+- Left desktop header sizing at `1200px` and above unchanged.
+- Left the existing mobile header/menu structure and behavior unchanged.
+
+### Root Cause
+
+- At the `900px` desktop-navigation breakpoint, tablet widths inherited the full desktop header minimum height, `12px` top and bottom padding, the larger logo allowance, and the desktop CTA sizing at once. The combination produced excessive vertical space around the header controls at iPad widths.
+- The footer copyright wrapper used the base `16px` container gutter on mobile, which placed the text too close to the viewport edge.
+
+### Verification Performed
+
+- Checked the header at `1024px` and confirmed the logo, navigation, and CTA remain vertically centered without horizontal overflow.
+- Checked desktop sizing remains outside the tablet-only override.
+- Checked the mobile menu remains available below the desktop-navigation breakpoint.
+- Checked footer spacing at `375px`, `390px`, `430px`, and `768px`.
+- Confirmed the mobile copyright line and footer content share consistent horizontal alignment.
+- Confirmed no hardcoded Work active class exists on the homepage; portfolio-only server state remains conditional.
+- Confirmed the spacing rules do not change the navigation underline logic.
+- Confirmed no unrelated section markup or backend file was modified.
+
 ## 2026-07-09: Contact Details and Navigation Active State
 
 ### Files Changed
