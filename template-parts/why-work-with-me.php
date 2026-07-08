@@ -27,14 +27,6 @@ $why_work_points = array(
 		'icon'        => '<path d="M20 6 9 17l-5-5"></path><path d="M4 19h16"></path>',
 	),
 );
-
-$support_needs = array(
-	__( 'a stronger website', 'kriztian-portfolio' ),
-	__( 'better branding', 'kriztian-portfolio' ),
-	__( 'cleaner marketing materials', 'kriztian-portfolio' ),
-	__( 'consistent visual direction', 'kriztian-portfolio' ),
-	__( 'someone who can design and understand implementation', 'kriztian-portfolio' ),
-);
 ?>
 
 <section id="about" class="why-work" aria-labelledby="why-work-title">
@@ -64,14 +56,17 @@ $support_needs = array(
 				<?php endforeach; ?>
 			</div>
 
-			<aside class="why-work__highlight" aria-label="<?php esc_attr_e( 'Creative support focus', 'kriztian-portfolio' ); ?>">
-				<p class="why-work__highlight-title"><?php esc_html_e( 'Ideal for business owners who need:', 'kriztian-portfolio' ); ?></p>
-				<ul class="why-work__highlight-list">
-					<?php foreach ( $support_needs as $need ) : ?>
-						<li><?php echo esc_html( $need ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</aside>
+			<figure class="why-work__image-panel">
+				<img
+					src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/why-work-with-me copy.webp' ); ?>"
+					alt="<?php esc_attr_e( 'Creative strategy workspace and design presentation for Kriztian Beltran portfolio', 'kriztian-portfolio' ); ?>"
+					width="720"
+					height="900"
+					loading="lazy"
+					decoding="async"
+				>
+				<figcaption class="why-work__image-label"><?php esc_html_e( 'Design + Strategy', 'kriztian-portfolio' ); ?></figcaption>
+			</figure>
 		</div>
 	</div>
 </section>

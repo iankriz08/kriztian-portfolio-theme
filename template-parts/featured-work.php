@@ -27,12 +27,6 @@ $featured_work_categories = function_exists( 'kriztian_get_work_categories_for_h
 					$featured_image    = $category['featured_image'];
 					$attachment_id     = 0;
 					$placeholder_text  = strtoupper( substr( $term->name, 0, 2 ) );
-					$project_count     = absint( $category['project_count'] );
-					$project_count_text = sprintf(
-						/* translators: %d: number of projects */
-						_n( '%d Project', '%d Projects', $project_count, 'kriztian-portfolio' ),
-						$project_count
-					);
 
 					if ( is_array( $featured_image ) && ! empty( $featured_image['ID'] ) ) {
 						$attachment_id = absint( $featured_image['ID'] );
@@ -74,8 +68,8 @@ $featured_work_categories = function_exists( 'kriztian_get_work_categories_for_h
 								<p class="featured-work__description"><?php echo esc_html( $category['description'] ); ?></p>
 
 								<div class="featured-work__meta">
-									<span class="featured-work__count"><?php echo esc_html( $project_count_text ); ?></span>
-									<span class="featured-work__cta"><?php echo esc_html( $category['cta_label'] ); ?></span>
+									<span class="featured-work__explore"><?php esc_html_e( 'Explore Category', 'kriztian-portfolio' ); ?></span>
+									<span class="featured-work__cta"><?php esc_html_e( 'View Work', 'kriztian-portfolio' ); ?></span>
 								</div>
 							</div>
 						</a>

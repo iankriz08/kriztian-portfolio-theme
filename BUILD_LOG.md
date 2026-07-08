@@ -1,5 +1,39 @@
 # Build Log
 
+## 2026-07-08: Featured Work Footer and Why Work Image Refinement
+
+### Files Changed
+
+- `template-parts/featured-work.php`
+- `template-parts/why-work-with-me.php`
+- `assets/css/main.css`
+- `assets/images/why-work-with-me copy.webp`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Removed visible project count text from homepage Featured Work category card footers.
+- Replaced the left footer text with `Explore Category`.
+- Kept the right footer CTA as `View Work`.
+- Kept backend project count helper logic untouched.
+- Replaced the right-side Why Work With Me bullet-list panel with the approved local image:
+  - `assets/images/why-work-with-me copy.webp`
+- Added a responsive premium image panel with rounded corners, subtle border, shadow, overlay, and `object-fit: cover`.
+- Added meaningful alt text:
+  - `Creative strategy workspace and design presentation for Kriztian Beltran portfolio`
+- Kept the Why Work With Me headline, intro copy, and four value cards unchanged.
+
+### Verification Performed
+
+- Confirmed the requested image file exists at `assets/images/why-work-with-me copy.webp`.
+- Confirmed homepage Featured Work cards no longer output `0 Projects`, `1 Project`, or visible project count text.
+- Confirmed Featured Work card footer now shows `Explore Category` on the left and `View Work` on the right.
+- Confirmed category card links remain intact.
+- Confirmed the right-side Why Work With Me bullet-list panel markup was removed.
+- Confirmed the image uses `get_template_directory_uri()` with the exact requested image path.
+- Confirmed Header, Hero, Business Problems, Services, Process, Testimonials, Contact, Footer, portfolio backend logic, CPT/taxonomy registration, ACF field groups, archive templates, and single project templates were not intentionally modified.
+- Confirmed no stock images, generated images, fake content, WordPress core, plugins, database exports, uploads outside the theme, LocalWP config, or other themes were intentionally modified.
+
 ## 2026-07-08: Dynamic Homepage Featured Work Categories
 
 ### Files Changed
