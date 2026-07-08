@@ -1,5 +1,62 @@
 # Build Log
 
+## 2026-07-08: Positioning Copy and Homepage Visual Polish
+
+### Files Changed
+
+- `footer.php`
+- `template-parts/services.php`
+- `template-parts/why-work-with-me.php`
+- `template-parts/contact.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Performed a homepage positioning audit around:
+  - Web Designer
+  - Graphic Designer
+  - WordPress Developer
+  - credible websites
+  - brand visuals
+  - AI-assisted digital systems
+- Updated the footer positioning sentence exactly to:
+  - `Web Designer, Graphic Designer, and WordPress Developer building credible websites, brand visuals, and AI-assisted digital systems for businesses.`
+- Polished the Why Work With Me image panel:
+  - Preserved the image path `assets/images/why-work-with-me copy.webp`.
+  - Removed the obvious hard border and strong card/frame look.
+  - Removed the `Design + Strategy` badge because it made the image feel more boxed.
+  - Kept rounded corners, subtle depth, clean object-fit behavior, and responsive layout.
+- Added a premium hover/focus animation for homepage Featured Work cards:
+  - Subtle `translateY(-6px) scale(1.02)` card emphasis.
+  - Subtle image/placeholder zoom.
+  - Blue-tinted premium shadow.
+  - `prefers-reduced-motion` support.
+- Confirmed Featured Work cards no longer show visible project counts and continue to show:
+  - `Explore Category`
+  - `View Work`
+- Lightly refined the Services copy so Creative Systems & Support naturally mentions AI-assisted digital systems.
+- Lightly refined Contact copy so inquiries can include digital systems without changing the form.
+
+### Sections Checked But Unchanged
+
+- Hero section copy and CTA labels were reviewed and already supported websites, branding, creative solutions, and business growth.
+- Header navigation structure was not changed.
+- Contact Form 7 shortcode and form fields were not changed.
+
+### Verification Performed
+
+- Confirmed `Graphic Designer` remains included in footer positioning.
+- Confirmed `WordPress Developer` is included in footer positioning.
+- Confirmed `Front-End Developer` is no longer repeated in the footer positioning sentence.
+- Confirmed `Full-Stack Developer` was not used as the primary title.
+- Confirmed the Why Work With Me image path remains `assets/images/why-work-with-me copy.webp`.
+- Confirmed the old Why Work With Me bullet-list panel was not restored.
+- Confirmed Featured Work cards do not output visible project counts.
+- Confirmed Featured Work card category links remain intact.
+- Confirmed backend portfolio count logic, CPT registration, taxonomy registration, ACF field groups, archive templates, and single project templates were not intentionally modified.
+- Confirmed no JavaScript, WordPress core, plugins, database files, uploads outside the theme, LocalWP config, or other themes were intentionally modified.
+
 ## 2026-07-08: Featured Work Footer and Why Work Image Refinement
 
 ### Files Changed

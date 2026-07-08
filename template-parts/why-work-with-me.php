@@ -65,7 +65,6 @@ $why_work_points = array(
 					loading="lazy"
 					decoding="async"
 				>
-				<figcaption class="why-work__image-label"><?php esc_html_e( 'Design + Strategy', 'kriztian-portfolio' ); ?></figcaption>
 			</figure>
 		</div>
 	</div>

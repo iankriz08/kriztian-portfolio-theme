@@ -22,7 +22,7 @@
 				</a>
 
 				<p class="site-footer__description">
-					<?php esc_html_e( 'Web Designer, Graphic Designer, and Front-End Developer helping businesses build credible websites, brand visuals, and creative systems.', 'kriztian-portfolio' ); ?>
+					<?php esc_html_e( 'Web Designer, Graphic Designer, and WordPress Developer building credible websites, brand visuals, and AI-assisted digital systems for businesses.', 'kriztian-portfolio' ); ?>
 				</p>
 
 				<p class="site-footer__tagline">
