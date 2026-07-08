@@ -26,6 +26,40 @@ function kriztian_portfolio_get_default_work_categories() {
 }
 
 /**
+ * Get fallback homepage display data for work categories.
+ *
+ * @return array
+ */
+function kriztian_portfolio_get_work_category_fallbacks() {
+	return array(
+		'business-websites'            => array(
+			'description' => __( 'Custom websites designed to help businesses look credible, communicate clearly, and convert visitors into inquiries.', 'kriztian-portfolio' ),
+			'label'       => __( 'Web Design + Development', 'kriztian-portfolio' ),
+		),
+		'landing-pages'                => array(
+			'description' => __( 'Focused landing page designs built around campaigns, offers, lead generation, and conversion-focused messaging.', 'kriztian-portfolio' ),
+			'label'       => __( 'Conversion Pages', 'kriztian-portfolio' ),
+		),
+		'branding-systems'             => array(
+			'description' => __( 'Logo, identity, color, and visual direction systems that help brands look consistent and professional.', 'kriztian-portfolio' ),
+			'label'       => __( 'Brand Identity', 'kriztian-portfolio' ),
+		),
+		'social-media-creatives'       => array(
+			'description' => __( 'Campaign visuals, promotional graphics, and social content designs made for digital platforms.', 'kriztian-portfolio' ),
+			'label'       => __( 'Digital Marketing Graphics', 'kriztian-portfolio' ),
+		),
+		'print-ready-layouts'          => array(
+			'description' => __( 'Flyers, brochures, business cards, posters, and other layouts prepared for professional print output.', 'kriztian-portfolio' ),
+			'label'       => __( 'Print Design', 'kriztian-portfolio' ),
+		),
+		'apparel-merchandise-graphics' => array(
+			'description' => __( 'T-shirt graphics, merchandise visuals, and product-based design applications presented through polished mockups.', 'kriztian-portfolio' ),
+			'label'       => __( 'Apparel + Merch', 'kriztian-portfolio' ),
+		),
+	);
+}
+
+/**
  * Register the Portfolio Projects post type and Work Categories taxonomy.
  */
 function kriztian_portfolio_register_portfolio_project() {
@@ -249,6 +283,68 @@ function kriztian_portfolio_register_portfolio_acf_fields() {
 			'show_in_rest'          => 1,
 		)
 	);
+
+	acf_add_local_field_group(
+		array(
+			'key'                   => 'group_kriztian_work_category_details',
+			'title'                 => __( 'Work Category Details', 'kriztian-portfolio' ),
+			'fields'                => array(
+				array(
+					'key'           => 'field_kriztian_category_featured_image',
+					'label'         => __( 'Category Featured Image', 'kriztian-portfolio' ),
+					'name'          => 'category_featured_image',
+					'type'          => 'image',
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+					'library'       => 'all',
+				),
+				array(
+					'key'   => 'field_kriztian_category_short_description',
+					'label' => __( 'Category Short Description', 'kriztian-portfolio' ),
+					'name'  => 'category_short_description',
+					'type'  => 'textarea',
+					'rows'  => 3,
+				),
+				array(
+					'key'           => 'field_kriztian_category_display_order',
+					'label'         => __( 'Category Display Order', 'kriztian-portfolio' ),
+					'name'          => 'category_display_order',
+					'type'          => 'number',
+					'default_value' => 0,
+				),
+				array(
+					'key'          => 'field_kriztian_category_card_label',
+					'label'        => __( 'Category Card Label', 'kriztian-portfolio' ),
+					'name'         => 'category_card_label',
+					'type'         => 'text',
+					'instructions' => __( 'Example: Web Design + Development', 'kriztian-portfolio' ),
+				),
+				array(
+					'key'           => 'field_kriztian_category_cta_label',
+					'label'         => __( 'Category CTA Label', 'kriztian-portfolio' ),
+					'name'          => 'category_cta_label',
+					'type'          => 'text',
+					'default_value' => __( 'View Work', 'kriztian-portfolio' ),
+				),
+			),
+			'location'              => array(
+				array(
+					array(
+						'param'    => 'taxonomy',
+						'operator' => '==',
+						'value'    => 'work_category',
+					),
+				),
+			),
+			'menu_order'            => 0,
+			'position'              => 'normal',
+			'style'                 => 'default',
+			'label_placement'       => 'top',
+			'instruction_placement' => 'label',
+			'active'                => true,
+			'show_in_rest'          => 1,
+		)
+	);
 }
 add_action( 'acf/init', 'kriztian_portfolio_register_portfolio_acf_fields' );
 
@@ -267,6 +363,32 @@ function kriztian_portfolio_get_project_field( $field_name, $post_id = null, $de
 		$value = get_field( $field_name, $post_id );
 	} else {
 		$value = get_post_meta( $post_id, $field_name, true );
+	}
+
+	if ( '' === $value || null === $value || false === $value ) {
+		return $default;
+	}
+
+	return $value;
+}
+
+/**
+ * Safely get an ACF-backed taxonomy field value without requiring ACF.
+ *
+ * @param string  $field_name Field name.
+ * @param WP_Term $term Term object.
+ * @param mixed   $default Default value.
+ * @return mixed
+ */
+function kriztian_portfolio_get_work_category_field( $field_name, $term, $default = '' ) {
+	if ( ! $term instanceof WP_Term ) {
+		return $default;
+	}
+
+	if ( function_exists( 'get_field' ) ) {
+		$value = get_field( $field_name, $term );
+	} else {
+		$value = get_term_meta( $term->term_id, $field_name, true );
 	}
 
 	if ( '' === $value || null === $value || false === $value ) {
@@ -312,4 +434,72 @@ function kriztian_portfolio_get_featured_portfolio_projects( $limit = 3 ) {
 			),
 		)
 	);
+}
+
+/**
+ * Get approved Work Categories for the homepage Featured Work section.
+ *
+ * @return array
+ */
+function kriztian_get_work_categories_for_homepage() {
+	$default_categories = kriztian_portfolio_get_default_work_categories();
+	$fallbacks          = kriztian_portfolio_get_work_category_fallbacks();
+	$categories         = array();
+	$default_position   = 0;
+
+	foreach ( $default_categories as $slug => $fallback_name ) {
+		$term = get_term_by( 'slug', $slug, 'work_category' );
+
+		if ( ! $term || is_wp_error( $term ) ) {
+			continue;
+		}
+
+		$featured_image = kriztian_portfolio_get_work_category_field( 'category_featured_image', $term, array() );
+		$description    = kriztian_portfolio_get_work_category_field( 'category_short_description', $term );
+		$display_order  = kriztian_portfolio_get_work_category_field( 'category_display_order', $term, '' );
+		$card_label     = kriztian_portfolio_get_work_category_field( 'category_card_label', $term );
+		$cta_label      = kriztian_portfolio_get_work_category_field( 'category_cta_label', $term );
+		$term_link      = get_term_link( $term );
+
+		if ( ! $description && isset( $fallbacks[ $slug ]['description'] ) ) {
+			$description = $fallbacks[ $slug ]['description'];
+		}
+
+		if ( ! $card_label && isset( $fallbacks[ $slug ]['label'] ) ) {
+			$card_label = $fallbacks[ $slug ]['label'];
+		}
+
+		if ( ! $cta_label ) {
+			$cta_label = __( 'View Work', 'kriztian-portfolio' );
+		}
+
+		$sort_order = is_numeric( $display_order ) && 0 < (int) $display_order ? (int) $display_order : 1000 + $default_position;
+
+		$categories[] = array(
+			'term'           => $term,
+			'archive_link'   => is_wp_error( $term_link ) ? '' : $term_link,
+			'featured_image' => $featured_image,
+			'description'    => $description,
+			'card_label'     => $card_label,
+			'cta_label'      => $cta_label,
+			'project_count'  => (int) $term->count,
+			'sort_order'     => $sort_order,
+			'default_order'  => $default_position,
+		);
+
+		$default_position++;
+	}
+
+	usort(
+		$categories,
+		function ( $left, $right ) {
+			if ( $left['sort_order'] === $right['sort_order'] ) {
+				return $left['default_order'] <=> $right['default_order'];
+			}
+
+			return $left['sort_order'] <=> $right['sort_order'];
+		}
+	);
+
+	return $categories;
 }

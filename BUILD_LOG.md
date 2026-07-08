@@ -1,5 +1,50 @@
 # Build Log
 
+## 2026-07-08: Dynamic Homepage Featured Work Categories
+
+### Files Changed
+
+- `inc/portfolio.php`
+- `template-parts/featured-work.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added a second ACF local field group named `Work Category Details` for `work_category` terms.
+- Added taxonomy fields:
+  - `category_featured_image`
+  - `category_short_description`
+  - `category_display_order`
+  - `category_card_label`
+  - `category_cta_label`
+- Added safe fallback descriptions, card labels, and CTA text for the six approved Work Categories.
+- Added `kriztian_get_work_categories_for_homepage()` to return only the six approved Work Categories for the homepage.
+- Preserved the required default category order while allowing `category_display_order` to override it when set.
+- Replaced the hardcoded Featured Work card array with dynamic Work Category cards.
+- Added support for uploaded ACF category thumbnails with `wp_get_attachment_image`.
+- Added a premium CSS-only placeholder state when no category image is uploaded.
+- Added dynamic category archive links, project count display, labels, descriptions, and CTA text.
+- Added focused styling for the dynamic homepage category cards while keeping the approved dark premium visual system.
+
+### Admin Notes
+
+- To add homepage category thumbnails:
+  - WP Admin -> Portfolio Projects -> Work Categories -> Edit category -> upload Category Featured Image.
+- If the Work Category Details fields do not appear, confirm Advanced Custom Fields is active.
+
+### Verification Performed
+
+- Confirmed the Work Category Details ACF field group was added behind an ACF availability check.
+- Confirmed `category_featured_image`, `category_short_description`, `category_display_order`, `category_card_label`, and `category_cta_label` fields exist in code.
+- Confirmed the homepage Featured Work template now uses `kriztian_get_work_categories_for_homepage()`.
+- Confirmed the homepage helper only uses the six required Work Category slugs.
+- Confirmed cards link to `get_term_link()` category archive URLs.
+- Confirmed uploaded category thumbnails are rendered with `wp_get_attachment_image` when an image ID exists.
+- Confirmed the placeholder state works without uploaded images and does not use fake screenshots, fake logos, stock images, or fake client content.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, Process, Testimonials, Contact, and Footer files were not intentionally modified.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugins, database exports, uploads outside the theme, LocalWP config, or other themes were intentionally modified.
+
 ## 2026-07-08: ACF Dynamic Portfolio System
 
 ### Files Changed
