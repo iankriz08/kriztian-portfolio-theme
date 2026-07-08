@@ -1,0 +1,315 @@
+<?php
+/**
+ * Portfolio project backend architecture.
+ *
+ * @package KriztianPortfolio
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Get the default portfolio work categories.
+ *
+ * @return array
+ */
+function kriztian_portfolio_get_default_work_categories() {
+	return array(
+		'business-websites'            => __( 'Business Websites', 'kriztian-portfolio' ),
+		'landing-pages'                => __( 'Landing Pages', 'kriztian-portfolio' ),
+		'branding-systems'             => __( 'Branding Systems', 'kriztian-portfolio' ),
+		'social-media-creatives'       => __( 'Social Media Creatives', 'kriztian-portfolio' ),
+		'print-ready-layouts'          => __( 'Print-Ready Layouts', 'kriztian-portfolio' ),
+		'apparel-merchandise-graphics' => __( 'Apparel & Merchandise Graphics', 'kriztian-portfolio' ),
+	);
+}
+
+/**
+ * Register the Portfolio Projects post type and Work Categories taxonomy.
+ */
+function kriztian_portfolio_register_portfolio_project() {
+	register_post_type(
+		'portfolio_project',
+		array(
+			'labels'       => array(
+				'name'               => __( 'Portfolio Projects', 'kriztian-portfolio' ),
+				'singular_name'      => __( 'Portfolio Project', 'kriztian-portfolio' ),
+				'add_new_item'       => __( 'Add New Portfolio Project', 'kriztian-portfolio' ),
+				'edit_item'          => __( 'Edit Portfolio Project', 'kriztian-portfolio' ),
+				'new_item'           => __( 'New Portfolio Project', 'kriztian-portfolio' ),
+				'view_item'          => __( 'View Portfolio Project', 'kriztian-portfolio' ),
+				'search_items'       => __( 'Search Portfolio Projects', 'kriztian-portfolio' ),
+				'not_found'          => __( 'No portfolio projects found.', 'kriztian-portfolio' ),
+				'not_found_in_trash' => __( 'No portfolio projects found in Trash.', 'kriztian-portfolio' ),
+			),
+			'public'       => true,
+			'show_ui'      => true,
+			'show_in_menu' => true,
+			'show_in_rest' => true,
+			'has_archive'  => 'work',
+			'rewrite'      => array(
+				'slug'       => 'work',
+				'with_front' => false,
+			),
+			'menu_icon'    => 'dashicons-portfolio',
+			'supports'     => array(
+				'title',
+				'editor',
+				'excerpt',
+				'thumbnail',
+				'revisions',
+				'page-attributes',
+			),
+		)
+	);
+
+	register_taxonomy(
+		'work_category',
+		'portfolio_project',
+		array(
+			'labels'            => array(
+				'name'          => __( 'Work Categories', 'kriztian-portfolio' ),
+				'singular_name' => __( 'Work Category', 'kriztian-portfolio' ),
+				'search_items'  => __( 'Search Work Categories', 'kriztian-portfolio' ),
+				'all_items'     => __( 'All Work Categories', 'kriztian-portfolio' ),
+				'edit_item'     => __( 'Edit Work Category', 'kriztian-portfolio' ),
+				'update_item'   => __( 'Update Work Category', 'kriztian-portfolio' ),
+				'add_new_item'  => __( 'Add New Work Category', 'kriztian-portfolio' ),
+				'new_item_name' => __( 'New Work Category Name', 'kriztian-portfolio' ),
+				'menu_name'     => __( 'Work Categories', 'kriztian-portfolio' ),
+			),
+			'hierarchical'      => true,
+			'public'            => true,
+			'show_ui'           => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rewrite'           => array(
+				'slug'       => 'work-category',
+				'with_front' => false,
+			),
+		)
+	);
+
+	foreach ( kriztian_portfolio_get_default_work_categories() as $slug => $name ) {
+		if ( ! term_exists( $slug, 'work_category' ) ) {
+			wp_insert_term(
+				$name,
+				'work_category',
+				array(
+					'slug' => $slug,
+				)
+			);
+		}
+	}
+}
+add_action( 'init', 'kriztian_portfolio_register_portfolio_project' );
+
+/**
+ * Register ACF fields for portfolio projects when ACF is active.
+ */
+function kriztian_portfolio_register_portfolio_acf_fields() {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
+
+	acf_add_local_field_group(
+		array(
+			'key'                   => 'group_kriztian_portfolio_project_details',
+			'title'                 => __( 'Portfolio Project Details', 'kriztian-portfolio' ),
+			'fields'                => array(
+				array(
+					'key'   => 'field_kriztian_project_subtitle',
+					'label' => __( 'Project Subtitle', 'kriztian-portfolio' ),
+					'name'  => 'project_subtitle',
+					'type'  => 'text',
+				),
+				array(
+					'key'  => 'field_kriztian_short_description',
+					'label' => __( 'Short Description', 'kriztian-portfolio' ),
+					'name' => 'short_description',
+					'type' => 'textarea',
+					'rows' => 3,
+				),
+				array(
+					'key'           => 'field_kriztian_project_role',
+					'label'         => __( 'Role', 'kriztian-portfolio' ),
+					'name'          => 'project_role',
+					'type'          => 'text',
+					'instructions'  => __( 'Example: Web Design, Front-End Development, Branding', 'kriztian-portfolio' ),
+				),
+				array(
+					'key'           => 'field_kriztian_tools_used',
+					'label'         => __( 'Tools Used', 'kriztian-portfolio' ),
+					'name'          => 'tools_used',
+					'type'          => 'text',
+					'instructions'  => __( 'Example: WordPress, PHP, CSS, Photoshop, Illustrator', 'kriztian-portfolio' ),
+				),
+				array(
+					'key'   => 'field_kriztian_project_year',
+					'label' => __( 'Project Year', 'kriztian-portfolio' ),
+					'name'  => 'project_year',
+					'type'  => 'text',
+				),
+				array(
+					'key'   => 'field_kriztian_project_type',
+					'label' => __( 'Project Type', 'kriztian-portfolio' ),
+					'name'  => 'project_type',
+					'type'  => 'text',
+				),
+				array(
+					'key'   => 'field_kriztian_external_link',
+					'label' => __( 'External Link', 'kriztian-portfolio' ),
+					'name'  => 'external_link',
+					'type'  => 'url',
+				),
+				array(
+					'key' => 'field_kriztian_featured_project',
+					'label' => __( 'Featured Project', 'kriztian-portfolio' ),
+					'name' => 'featured_project',
+					'type' => 'true_false',
+					'ui' => 1,
+				),
+				array(
+					'key'           => 'field_kriztian_thumbnail_label',
+					'label'         => __( 'Thumbnail Label', 'kriztian-portfolio' ),
+					'name'          => 'thumbnail_label',
+					'type'          => 'text',
+					'instructions'  => __( 'Example: Website Design, Branding, Print Design', 'kriztian-portfolio' ),
+				),
+				array(
+					'key'           => 'field_kriztian_thumbnail_style',
+					'label'         => __( 'Thumbnail Style', 'kriztian-portfolio' ),
+					'name'          => 'thumbnail_style',
+					'type'          => 'select',
+					'choices'       => array(
+						'device_mockup'  => __( 'Device Mockup', 'kriztian-portfolio' ),
+						'brand_board'    => __( 'Brand Board', 'kriztian-portfolio' ),
+						'social_grid'    => __( 'Social Grid', 'kriztian-portfolio' ),
+						'print_mockup'   => __( 'Print Mockup', 'kriztian-portfolio' ),
+						'apparel_mockup' => __( 'Apparel Mockup', 'kriztian-portfolio' ),
+						'standard'       => __( 'Standard', 'kriztian-portfolio' ),
+					),
+					'default_value' => 'standard',
+					'return_format' => 'value',
+				),
+				array(
+					'key'           => 'field_kriztian_project_gallery',
+					'label'         => __( 'Project Gallery', 'kriztian-portfolio' ),
+					'name'          => 'project_gallery',
+					'type'          => 'gallery',
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+					'library'       => 'all',
+				),
+				array(
+					'key'   => 'field_kriztian_project_problem',
+					'label' => __( 'Problem', 'kriztian-portfolio' ),
+					'name'  => 'project_problem',
+					'type'  => 'textarea',
+					'rows'  => 4,
+				),
+				array(
+					'key'   => 'field_kriztian_project_goal',
+					'label' => __( 'Goal', 'kriztian-portfolio' ),
+					'name'  => 'project_goal',
+					'type'  => 'textarea',
+					'rows'  => 4,
+				),
+				array(
+					'key'   => 'field_kriztian_project_solution',
+					'label' => __( 'Solution', 'kriztian-portfolio' ),
+					'name'  => 'project_solution',
+					'type'  => 'textarea',
+					'rows'  => 4,
+				),
+				array(
+					'key'   => 'field_kriztian_project_outcome',
+					'label' => __( 'Outcome', 'kriztian-portfolio' ),
+					'name'  => 'project_outcome',
+					'type'  => 'textarea',
+					'rows'  => 4,
+				),
+			),
+			'location'              => array(
+				array(
+					array(
+						'param'    => 'post_type',
+						'operator' => '==',
+						'value'    => 'portfolio_project',
+					),
+				),
+			),
+			'menu_order'            => 0,
+			'position'              => 'normal',
+			'style'                 => 'default',
+			'label_placement'       => 'top',
+			'instruction_placement' => 'label',
+			'active'                => true,
+			'show_in_rest'          => 1,
+		)
+	);
+}
+add_action( 'acf/init', 'kriztian_portfolio_register_portfolio_acf_fields' );
+
+/**
+ * Safely get an ACF-backed field value without requiring ACF.
+ *
+ * @param string   $field_name Field name.
+ * @param int|null $post_id Post ID.
+ * @param mixed    $default Default value.
+ * @return mixed
+ */
+function kriztian_portfolio_get_project_field( $field_name, $post_id = null, $default = '' ) {
+	$post_id = $post_id ? absint( $post_id ) : get_the_ID();
+
+	if ( function_exists( 'get_field' ) ) {
+		$value = get_field( $field_name, $post_id );
+	} else {
+		$value = get_post_meta( $post_id, $field_name, true );
+	}
+
+	if ( '' === $value || null === $value || false === $value ) {
+		return $default;
+	}
+
+	return $value;
+}
+
+/**
+ * Get the first work category for a portfolio project.
+ *
+ * @param int|null $post_id Post ID.
+ * @return WP_Term|null
+ */
+function kriztian_portfolio_get_first_work_category( $post_id = null ) {
+	$post_id = $post_id ? absint( $post_id ) : get_the_ID();
+	$terms   = get_the_terms( $post_id, 'work_category' );
+
+	if ( empty( $terms ) || is_wp_error( $terms ) ) {
+		return null;
+	}
+
+	return array_shift( $terms );
+}
+
+/**
+ * Query featured portfolio projects.
+ *
+ * @param int $limit Number of projects to return.
+ * @return WP_Query
+ */
+function kriztian_portfolio_get_featured_portfolio_projects( $limit = 3 ) {
+	return new WP_Query(
+		array(
+			'post_type'      => 'portfolio_project',
+			'posts_per_page' => absint( $limit ),
+			'meta_key'       => 'featured_project',
+			'meta_value'     => '1',
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'date'       => 'DESC',
+			),
+		)
+	);
+}

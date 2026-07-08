@@ -1,5 +1,56 @@
 # Build Log
 
+## 2026-07-08: ACF Dynamic Portfolio System
+
+### Files Changed
+
+- `functions.php`
+- `inc/portfolio.php`
+- `archive-portfolio_project.php`
+- `taxonomy-work_category.php`
+- `single-portfolio_project.php`
+- `template-parts/portfolio-card.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the `portfolio_project` custom post type for backend-managed portfolio projects.
+- Added the `work_category` custom taxonomy for portfolio categories.
+- Added six default Work Category terms without duplicating existing terms:
+  - Business Websites
+  - Landing Pages
+  - Branding Systems
+  - Social Media Creatives
+  - Print-Ready Layouts
+  - Apparel & Merchandise Graphics
+- Added a version-controlled ACF local field group named `Portfolio Project Details`.
+- Wrapped ACF registration with `function_exists( 'acf_add_local_field_group' )` so the theme does not fatal error if ACF is inactive.
+- Added safe helper functions for ACF-backed field values, first work category lookup, and future featured portfolio project queries.
+- Added dynamic archive, taxonomy, single project, and card templates.
+- Added polished empty states for archive/category pages when no projects exist.
+- Added dark premium portfolio archive, card, single project, gallery, case study, and CTA styling.
+
+### Notes
+
+- The Project Gallery field uses ACF's `gallery` field type, which requires ACF Pro in standard ACF setups. If ACF Free is active without gallery support, the theme will not fatal error, but gallery editing/display depends on ACF Pro support.
+- After registering the custom post type and taxonomy, WordPress permalinks may need to be refreshed:
+  - WP Admin -> Settings -> Permalinks -> Save Changes
+
+### Verification Performed
+
+- Confirmed `inc/portfolio.php` was created.
+- Confirmed `inc/portfolio.php` is loaded from `functions.php`.
+- Confirmed `portfolio_project` CPT registration exists with REST support, archive slug `work`, rewrite slug `work`, featured image support, excerpt support, revisions, and page attributes.
+- Confirmed `work_category` taxonomy registration exists with REST support, admin column support, hierarchy, and rewrite slug `work-category`.
+- Confirmed the six required category slugs are present.
+- Confirmed ACF field group registration is guarded by `function_exists`.
+- Confirmed archive, taxonomy, single, and portfolio card template files exist.
+- Confirmed no final fake portfolio projects, fake screenshots, fake client names, fake results, or hardcoded final portfolio cards were added.
+- Confirmed no JavaScript, external libraries, WordPress core, `wp-admin`, `wp-includes`, plugins, database exports, uploads outside the theme, LocalWP config, or other themes were intentionally modified.
+- Confirmed CSS brace balance is clean.
+- PHP CLI is not available in this local environment, so PHP linting could not be run.
+
 ## 2026-07-08: GitHub Public Repository Preparation
 
 ### Files Changed
