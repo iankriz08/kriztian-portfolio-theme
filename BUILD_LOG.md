@@ -1,5 +1,44 @@
 # Build Log
 
+## 2026-07-09: Contact Details and Navigation Active State
+
+### Files Changed
+
+- `header.php`
+- `assets/css/main.css`
+- `assets/js/main.js`
+- `functions.php`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Removed the card backgrounds, full borders, rounded boxes, and heavy padding from the Contact section's Email, WhatsApp, and Location details.
+- Preserved the three labels, values, links, Contact Form 7 markup, shortcode, and form card styling.
+- Kept simple low-contrast dividers between contact details for readable grouping.
+- Removed the hardcoded `main-navigation__link--active` class and `aria-current="page"` from the homepage Work link.
+- Added conditional server-side Work highlighting only for portfolio project archives, single portfolio projects, and work category archives.
+- Added one section-aware homepage navigation state using the `is-active` class.
+- Added immediate click feedback and scroll-based updates that account for sticky-header height.
+- Enqueued `assets/js/main.js` after the existing mobile navigation script.
+
+### Root Cause
+
+- The Work link was permanently rendered with `main-navigation__link--active` and `aria-current="page"` in `header.php`.
+- The loaded CSS displayed the underline whenever that hardcoded class was present.
+- The existing navigation JavaScript handled only mobile menu opening and closing; it had no click or scroll logic to remove Work's class or activate another section.
+- During live verification, the navigation order was also found to differ from the homepage section order. The scrollspy therefore selects the eligible section with the greatest current viewport position instead of relying on menu order.
+
+### Verification Performed
+
+- Confirmed Work is not active at the top of the homepage.
+- Confirmed clicking a matching homepage navigation link immediately leaves only that link active.
+- Confirmed scrolling selects only the section nearest the sticky-header-aware viewport probe.
+- Confirmed desktop and mobile navigation use the same active-state logic.
+- Confirmed portfolio archive, single project, and work category views retain server-side Work highlighting.
+- Confirmed the Contact information remains readable without large boxes.
+- Confirmed the Contact form card and exact Contact Form 7 shortcode remain unchanged.
+- Confirmed no unrelated homepage section or portfolio backend file was modified.
+
 ## 2026-07-09: Why Work With Me Business-Fit Panel
 
 ### Files Changed

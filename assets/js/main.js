@@ -1,4 +1,75 @@
 /**
- * Main JavaScript placeholder.
- * No homepage interactions are implemented in the foundation sprint.
+ * Homepage section-aware navigation state.
  */
+(function () {
+	'use strict';
+
+	var navigation = document.getElementById('site-navigation');
+
+	if (!navigation) {
+		return;
+	}
+
+	var links = Array.prototype.slice.call(
+		navigation.querySelectorAll('.main-navigation__link[href^="#"]')
+	);
+	var sectionLinks = links.map(function (link) {
+		var section = document.querySelector(link.getAttribute('href'));
+
+		return section ? { link: link, section: section } : null;
+	}).filter(Boolean);
+	var updateQueued = false;
+
+	if (!sectionLinks.length) {
+		return;
+	}
+
+	function setActiveLink(activeLink) {
+		links.forEach(function (link) {
+			link.classList.toggle('is-active', link === activeLink);
+		});
+	}
+
+	function getHeaderOffset() {
+		var header = document.getElementById('masthead');
+
+		return header ? header.getBoundingClientRect().height : 0;
+	}
+
+	function updateActiveLink() {
+		var probe = getHeaderOffset() + (window.innerHeight * 0.32);
+		var activeLink = null;
+		var activeSectionTop = -Infinity;
+
+		sectionLinks.forEach(function (item) {
+			var sectionTop = item.section.getBoundingClientRect().top;
+
+			if (sectionTop <= probe && sectionTop > activeSectionTop) {
+				activeLink = item.link;
+				activeSectionTop = sectionTop;
+			}
+		});
+
+		setActiveLink(activeLink);
+		updateQueued = false;
+	}
+
+	function queueActiveUpdate() {
+		if (updateQueued) {
+			return;
+		}
+
+		updateQueued = true;
+		window.requestAnimationFrame(updateActiveLink);
+	}
+
+	sectionLinks.forEach(function (item) {
+		item.link.addEventListener('click', function () {
+			setActiveLink(item.link);
+		});
+	});
+
+	window.addEventListener('scroll', queueActiveUpdate, { passive: true });
+	window.addEventListener('resize', queueActiveUpdate);
+	updateActiveLink();
+}());

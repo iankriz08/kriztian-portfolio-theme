@@ -5,6 +5,10 @@
  * @package KriztianPortfolio
  */
 
+$is_portfolio_context = is_post_type_archive( 'portfolio_project' )
+	|| is_singular( 'portfolio_project' )
+	|| is_tax( 'work_category' );
+
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -44,7 +48,13 @@
 
 				<div id="primary-navigation-panel" class="main-navigation__panel">
 					<ul id="primary-menu" class="main-navigation__menu">
-						<li class="main-navigation__item"><a class="main-navigation__link main-navigation__link--active" href="#work" aria-current="page"><?php esc_html_e( 'Work', 'kriztian-portfolio' ); ?></a></li>
+						<li class="main-navigation__item">
+							<a
+								class="main-navigation__link<?php echo $is_portfolio_context ? ' is-active' : ''; ?>"
+								href="#work"
+								<?php echo $is_portfolio_context ? 'aria-current="page"' : ''; ?>
+							><?php esc_html_e( 'Work', 'kriztian-portfolio' ); ?></a>
+						</li>
 						<li class="main-navigation__item"><a class="main-navigation__link" href="#solutions"><?php esc_html_e( 'Solutions', 'kriztian-portfolio' ); ?></a></li>
 						<li class="main-navigation__item"><a class="main-navigation__link" href="#process"><?php esc_html_e( 'Process', 'kriztian-portfolio' ); ?></a></li>
 						<li class="main-navigation__item"><a class="main-navigation__link" href="#testimonials"><?php esc_html_e( 'Testimonials', 'kriztian-portfolio' ); ?></a></li>
