@@ -19,6 +19,16 @@
 - Confirmed the working folder is the theme folder:
   - `wp-content/themes/kriztian-portfolio`
 - Confirmed Git is available locally.
+- Initialized Git inside the theme folder only.
+- Created the local commit:
+  - `Initial custom portfolio theme`
+- Set the branch to:
+  - `main`
+- Added the GitHub remote:
+  - `https://github.com/iankriz08/kriztian-portfolio-theme.git`
+- Attempted to push to GitHub, but the environment could not resolve `github.com`:
+  - `fatal: unable to access 'https://github.com/iankriz08/kriztian-portfolio-theme.git/': Could not resolve host: github.com`
+- Push remains pending until network/DNS access to GitHub is available.
 - Scanned the theme for sensitive strings:
   - `password`
   - `secret`
