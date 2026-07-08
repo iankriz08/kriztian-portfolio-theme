@@ -1,0 +1,83 @@
+/*
+Initial layout foundation only.
+*/
+
+.site {
+	min-height: 100vh;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: calc(var(--site-header-height) + var(--space-4));
+}
+
+.site-header__inner,
+.site-footer__inner {
+	margin-inline: auto;
+	max-width: var(--container-wide);
+	padding-inline: var(--space-4);
+}
+
+.site-header__inner {
+	align-items: center;
+	display: flex;
+	gap: var(--space-4);
+	justify-content: space-between;
+	min-height: var(--site-header-height-mobile);
+	padding-block: var(--space-2);
+}
+
+.site-main {
+	min-height: 50vh;
+}
+
+.hero-section__inner {
+	margin-inline: auto;
+	max-width: var(--container-wide);
+	padding: var(--space-6) var(--space-4) var(--space-8);
+}
+
+.hero-section__content {
+	max-width: 720px;
+}
+
+.hero-section__media {
+	margin-block-start: var(--space-10);
+}
+
+@media (min-width: 900px) {
+	html {
+		scroll-padding-top: calc(var(--site-header-height) + var(--space-6));
+	}
+
+	.site-header__inner {
+		min-height: var(--site-header-height);
+		padding-block: var(--space-3);
+		padding-inline: var(--space-8);
+	}
+
+	.hero-section__inner {
+		align-items: center;
+		display: grid;
+		gap: var(--space-8);
+		grid-template-columns: minmax(0, 0.54fr) minmax(0, 0.46fr);
+		min-height: calc(100svh - var(--site-header-height));
+		padding: var(--space-6) var(--space-8) var(--space-6);
+	}
+
+	.hero-section__content {
+		align-self: center;
+		padding-block: var(--space-4) var(--space-6);
+	}
+
+	.hero-section__media {
+		align-self: center;
+		margin-block-start: 0;
+	}
+}
+
+@media (min-width: 1200px) {
+	.hero-section__inner {
+		gap: var(--space-10);
+	}
+}

@@ -1,0 +1,2538 @@
+# Build Log
+
+## 2026-07-08: GitHub Public Repository Preparation
+
+### Files Changed
+
+- `.gitignore`
+- `README.md`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Added repository ignore rules for operating system files, local environment files, archives, logs, SQL/database exports, dependency folders, build output, editor settings, and cache/coverage folders.
+- Replaced the early placeholder README with public-facing theme documentation.
+- Documented the current WordPress theme scope, tech stack, homepage features, Contact Form 7 shortcode, LocalWP email testing note, and portfolio roadmap.
+
+### Verification Performed
+
+- Confirmed the working folder is the theme folder:
+  - `wp-content/themes/kriztian-portfolio`
+- Confirmed Git is available locally.
+- Scanned the theme for sensitive strings:
+  - `password`
+  - `secret`
+  - `smtp`
+  - `api_key`
+  - `token`
+  - `DB_PASSWORD`
+  - `AUTH_KEY`
+  - `SECURE_AUTH_KEY`
+- The scan found only non-secret documentation/build-log references such as design tokens and SMTP testing notes; no credentials, keys, database passwords, API keys, tokens, `.env` files, or database exports were found in the theme.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugins, uploads outside the theme, LocalWP config, or other themes were intentionally prepared for this repository.
+
+## 2026-07-08: Contact Form Simplification Polish
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Refined only the Contact Form 7 styling for the simplified project inquiry form.
+- Kept the exact shortcode unchanged:
+  - `[contact-form-7 id="9defb21" title="Portfolio Project Inquiry"]`
+- Adjusted the desktop form grid so the simplified field set stays balanced:
+  - Name and Email can sit on the first row.
+  - Phone / WhatsApp and project type can sit on the second row.
+  - Project Details and submit stay full width.
+- Added select field right padding and ellipsis handling so longer options do not feel cramped.
+- Kept the Project Details textarea compact with a 7rem to 9rem height range.
+- Reduced the submit button font weight to `400` so it feels lighter and more premium.
+
+### Verification Performed
+
+- Confirmed the Contact Form 7 shortcode remains exact in `template-parts/contact.php`.
+- Confirmed Budget Range and Timeline are no longer expected by the CSS layout.
+- Confirmed the submit button no longer uses a 600, 700, 800, or bold font weight in the final contact override.
+- Confirmed mobile still switches the form to one column and keeps the submit button full width.
+- Confirmed no Header, Hero, other homepage sections, contact details, JavaScript, popup, modal, SMTP code, external libraries, WordPress core, plugins, or other themes were intentionally modified.
+
+## 2026-07-08: Contact Section Layout Fix - Compact Premium Form
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Refined only the Contact / Start a Project section styling.
+- Reduced the visual weight of the form card with subtler background, border, shadow, and compact padding.
+- Tightened the desktop contact layout so the left column and form column align near the top.
+- Added compact Contact Form 7 grid styling:
+  - Two-column desktop field layout where possible.
+  - Full-width textarea and submit row.
+  - Single-column mobile layout.
+- Reduced field height, textarea height, and submit button size.
+- Made Contact Form 7 response and validation messages more compact while keeping them visible.
+- Kept the exact shortcode unchanged:
+  - `[contact-form-7 id="9defb21" title="Portfolio Project Inquiry"]`
+
+### Local Contact Form 7 Testing Note
+
+- The form may show a mail sending error on LocalWP because local environments may not send real emails.
+- For local testing, focus on layout, validation, and form behavior.
+- Mail delivery should be tested on the live domain later using domain-based sender email and SMTP.
+- Optional local workaround: use `skip_mail: on` during layout testing or use LocalWP Mailpit.
+- No SMTP code, plugin installation, JavaScript, popup, or modal behavior was added.
+
+### Verification Performed
+
+- Confirmed the Contact section still uses `id="contact"`.
+- Confirmed the Contact Form 7 shortcode remains exact.
+- Confirmed scoped `.contact-section .wpcf7` styling exists for fields, labels, submit, validation tips, and response output.
+- Confirmed the desktop form uses a two-column CSS grid where possible.
+- Confirmed textarea and submit button sizing were reduced.
+- Confirmed validation messages and response output remain visible.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, Testimonials, and Footer files were not intentionally modified.
+- Confirmed no JavaScript, popup, modal, SMTP code, external libraries, WordPress core, plugins, or other themes were intentionally modified.
+
+## 2026-07-08: Theme Foundation
+
+### Created
+
+- `wp-content/themes/kriztian-portfolio/style.css`
+- `wp-content/themes/kriztian-portfolio/functions.php`
+- `wp-content/themes/kriztian-portfolio/index.php`
+- `wp-content/themes/kriztian-portfolio/front-page.php`
+- `wp-content/themes/kriztian-portfolio/header.php`
+- `wp-content/themes/kriztian-portfolio/footer.php`
+- `wp-content/themes/kriztian-portfolio/README.md`
+- `wp-content/themes/kriztian-portfolio/assets/`
+- `wp-content/themes/kriztian-portfolio/inc/`
+- `wp-content/themes/kriztian-portfolio/template-parts/`
+- `wp-content/themes/kriztian-portfolio/partials/`
+
+### What Changed
+
+- Added a lightweight WordPress theme foundation named `kriztian-portfolio`.
+- Added WordPress theme headers and bootstrap loading.
+- Added focused include files for setup, enqueueing, cleanup, helpers, and performance.
+- Added semantic header/footer shell.
+- Added front-page placeholders for the approved one-page section order.
+- Added placeholder-only template part and partial files.
+- Added CSS variable placeholders based on `docs/DESIGN_TOKENS.md`.
+- Added minimal JavaScript scaffolding for future navigation, FAQ, and scroll behavior.
+
+### Verification
+
+- WordPress core is not present in this workspace, so theme activation was not possible here.
+- WP-CLI is not available in this environment.
+- PHP CLI is not available in this environment, so PHP linting could not be run locally.
+- The official asset filenames `Kriztian-Beltran.png` and `Kriztian Beltran Logo.png` were not found in the local workspace during this foundation pass.
+- No WordPress core, `wp-admin`, or `wp-includes` files were modified.
+
+### Next Sprint
+
+- Add the official logo and hero image to the approved asset location or confirm media-library usage.
+- Build the real hero section using `Kriztian-Beltran.png` and `Kriztian Beltran Logo.png`.
+- Implement primary navigation behavior and accessible mobile menu.
+- Add the first pass of dark-first base styling using the approved tokens.
+- Continue with one section at a time, starting with Hero and Business Problems.
+
+## 2026-07-08: Sprint 2 - Header + Navigation
+
+### Files Changed
+
+- `header.php`
+- `assets/css/variables.css`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `assets/css/main.css`
+- `assets/js/navigation.js`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Rebuilt the site header as a semantic dark-first header.
+- Added the official local logo reference:
+  - `assets/images/logo-kriztian-beltran.png`
+- Added logo alt text:
+  - `Kriztian Beltran`
+- Added fixed one-page navigation links:
+  - Work -> `#work`
+  - Solutions -> `#solutions`
+  - Process -> `#process`
+  - Testimonials -> `#testimonials`
+  - Contact -> `#contact`
+- Added primary header CTA:
+  - Text: `Start a Project`
+  - Link: `#contact`
+- Added compact desktop layout with logo, nav links, and CTA.
+- Added mobile menu button with `aria-controls` and `aria-expanded`.
+- Added lightweight vanilla JavaScript for mobile menu behavior.
+- Added mobile menu close behavior when:
+  - Clicking a navigation link.
+  - Pressing Escape.
+- Added visible focus states using the approved blue focus token.
+- Added scroll padding to help sticky header avoid covering anchor targets.
+- Kept the hero image unused, as required for this sprint.
+
+### Verification Performed
+
+- Confirmed changed files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no `wp-admin` or `wp-includes` files exist in this workspace or were modified.
+- Confirmed no plugin or other theme files were modified.
+- Confirmed `assets/js/navigation.js` passes `node --check`.
+- Confirmed the header references `assets/images/logo-kriztian-beltran.png`.
+- Confirmed navigation links and CTA use the required anchors.
+- Confirmed mobile menu JavaScript updates `aria-expanded`.
+- Confirmed mobile menu JavaScript closes on Escape.
+- Confirmed mobile menu JavaScript closes when clicking a navigation link.
+
+### Issues Or Limitations
+
+- WordPress core is not present in this workspace, so the theme could not be activated locally here.
+- WP-CLI is not available in this environment.
+- PHP CLI is not available in this environment, so PHP linting could not be run locally.
+- The local file `assets/images/logo-kriztian-beltran.png` was not found during verification, so actual logo rendering could not be confirmed here.
+- Because no local WordPress runtime is present, visual confirmation of desktop navigation, mobile menu behavior, keyboard focus, and PHP runtime errors must be completed in a WordPress environment.
+
+### Recommended Next Sprint
+
+- Sprint 3 - Hero Section.
+
+## 2026-07-08: Sprint 3 - Hero Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/hero.php`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the homepage hero section immediately after the header.
+- Added one clear H1:
+  - `Helping Businesses Grow Through Websites, Branding & Creative Solutions`
+- Added the approved eyebrow, supporting copy, CTA group, and trust cue.
+- Added CTA links:
+  - `Start a Project` -> `#contact`
+  - `View Work` -> `#work`
+- Added the official local hero image:
+  - `assets/images/hero-kriztian-beltran.png`
+- Added meaningful hero image alt text:
+  - `Kriztian Beltran, creative business growth partner`
+- Added explicit hero image width and height attributes using the local image dimensions.
+- Used eager loading and high fetch priority for the above-the-fold hero image.
+- Added responsive dark-first hero styling with a desktop two-column layout and mobile stacked layout.
+- Added subtle CSS-only content entry motion with `prefers-reduced-motion` support.
+- Kept JavaScript unchanged.
+
+### Verification Performed
+
+- Read all requested documentation files before implementation:
+  - `docs/PROJECT.md`
+  - `docs/DESIGN_BIBLE.md`
+  - `docs/WIREFRAMES.md`
+  - `docs/UI_SPEC.md`
+  - `docs/DESIGN_TOKENS.md`
+  - `docs/COMPONENT_SYSTEM.md`
+  - `docs/ANIMATION_SYSTEM.md`
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no `wp-admin`, `wp-includes`, WordPress core, plugin, or other theme files were modified.
+- Confirmed the official hero image exists at `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the official hero image dimensions are `563x737`.
+- Confirmed `front-page.php` loads `template-parts/hero.php` after the header.
+- Confirmed the hero template references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the header files were not changed during this sprint.
+- Confirmed the hero DOM order supports the required mobile stack: eyebrow, headline, supporting copy, CTA group, trust cue, hero image.
+- Confirmed CSS uses a stacked hero layout by default and switches to two columns at the desktop breakpoint.
+- Confirmed no JavaScript files were changed or added.
+- Attempted to reach the LocalWP homepage at `http://kriztianbeltran.local/`, `http://kriztianbeltran-local.local/`, and `http://localhost/`.
+- Confirmed `http://kriztianbeltran.local/` did not resolve from this environment.
+- Confirmed `http://kriztianbeltran-local.local/` and `http://localhost/` did not connect from this environment.
+- Attempted PHP syntax checks for `front-page.php` and `template-parts/hero.php`.
+
+### Issues Or Limitations
+
+- The LocalWP site was not reachable from this environment, so visual confirmation on the live local homepage could not be completed here.
+- PHP CLI and WP-CLI were not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+- Only the Hero section was implemented; the remaining homepage sections are still placeholders for later sprints.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Sprint 3 - Hero Section Visual Refinement
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Reduced the visual footprint of the header logo.
+- Set logo display constraints to approximately `44px` max height on desktop and `36px` max height on mobile.
+- Made the header more compact with balanced desktop and mobile heights.
+- Reworked the desktop hero grid so the content column is wider and the headline breaks into fewer, more readable lines.
+- Reduced the desktop hero headline size from the previous maximum hero size to a calmer premium scale.
+- Reduced top hero spacing so the first screen feels tighter and more balanced.
+- Replaced CTA text arrows from `->` to `→`.
+- Removed the heavy boxed/card treatment around the hero image.
+- Added a lightweight CSS-only radial blue/dark gradient treatment behind the hero image.
+- Increased desktop hero image sizing while keeping the image undistorted.
+- Preserved the approved hero content, H1, CTA links, trust cue, and hero image alt text.
+- Kept JavaScript unchanged.
+
+### Verification Performed
+
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed header structure and navigation markup were not changed.
+- Confirmed existing navigation JavaScript was not changed.
+- Confirmed hero template still loads the official image from `assets/images/hero-kriztian-beltran.png`.
+- Confirmed logo and hero image CSS use `height: auto`, constrained widths, and `object-fit: contain` or `object-fit: cover` to avoid distortion.
+- Confirmed mobile DOM order still stacks as required: eyebrow, headline, copy, CTA group, trust cue, hero image.
+- Confirmed `prefers-reduced-motion` support remains in place.
+
+### Issues Or Limitations
+
+- LocalWP/browser runtime verification was not available from this environment, so visual confirmation must be completed in the running LocalWP site.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+- The logo asset appears to include a white canvas/background; this sprint reduces and balances its display without forcing a fake dark background over the image file.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Header + Hero Mockup Reference Refinement
+
+### Files Changed
+
+- `header.php`
+- `template-parts/hero.php`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Used the located mockup reference at `assets/images/references/hero-mockup-reference.png.png`.
+- Updated desktop navigation labels and anchors:
+  - `Home` -> `#`
+  - `Services` -> `#solutions`
+  - `Projects` -> `#work`
+  - `About` -> `#about`
+  - `Process` -> `#process`
+  - `Testimonials` -> `#testimonials`
+  - `Resources` -> `#resources`
+- Updated the header CTA to `Let’s Talk` -> `#contact`.
+- Added a visible active-state treatment to the Home navigation item.
+- Updated the eyebrow to `CREATIVE BUSINESS PARTNER`.
+- Reworked the H1 into deliberate line breaks closer to the visual reference:
+  - `I Help Businesses`
+  - `Grow With Websites,`
+  - `Branding & Creative`
+  - `Solutions.`
+- Preserved blue emphasis on `Websites,` and `Branding & Creative`.
+- Added the trust intro line:
+  - `Trusted by business owners and entrepreneurs.`
+- Converted the trust proof area from card-like boxes into an inline metrics row with lightweight inline SVG icons and subtle desktop dividers.
+- Added CSS-only decorative preview card shapes behind the portrait.
+- Reworked the hero layout toward a 46-50% content column and 50-54% visual column on desktop.
+- Enlarged and bottom-anchored the real hero portrait while keeping it undistorted.
+- Strengthened the dark navy background and electric-blue glow treatment using CSS only.
+- Kept the approved real logo and hero image assets.
+- Kept JavaScript unchanged.
+
+### Verification Performed
+
+- Read all requested documents before implementation:
+  - `docs/PROJECT.md`
+  - `docs/DESIGN_BIBLE.md`
+  - `docs/WIREFRAMES.md`
+  - `docs/UI_SPEC.md`
+  - `docs/DESIGN_TOKENS.md`
+  - `docs/COMPONENT_SYSTEM.md`
+  - `docs/ANIMATION_SYSTEM.md`
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed the official logo image is still referenced from `assets/images/logo-kriztian-beltran.png`.
+- Confirmed the official hero image is still referenced from `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the hero image alt text remains `Kriztian Beltran, creative business growth partner`.
+- Confirmed the hero still has one H1.
+- Confirmed the decorative preview cards are marked with `aria-hidden="true"`.
+- Confirmed the trust row includes icons and no external icon library.
+- Confirmed no fake clients, fake logos, fake awards, fake reviews, fake testimonials, or fake results were added.
+- Confirmed the mobile DOM order remains: eyebrow, headline, supporting copy, CTA buttons, trust intro, trust row, hero image.
+- Confirmed existing navigation JavaScript was not changed.
+- Confirmed focus state and `prefers-reduced-motion` support remain in place.
+
+### Issues Or Limitations
+
+- The reference image was not found at `assets/references/hero-mockup-reference.png`; it was found at `assets/images/references/hero-mockup-reference.png.png` and used from there.
+- LocalWP/browser runtime verification was not available from this environment, so final visual confirmation must be completed in the running LocalWP site.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Sprint 3 - Header + Hero Refinement
+
+### Files Changed
+
+- `header.php`
+- `template-parts/hero.php`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Updated the header logo image width and height attributes to match the actual local logo asset dimensions.
+- Reduced the displayed logo size again so the non-transparent white logo canvas feels less heavy on the dark header.
+- Reduced header height on mobile and desktop for a more compact presentation.
+- Kept the header structure ready for a transparent logo swap later by preserving the same `site-logo__image` asset hook.
+- Split the H1 into controlled text spans so desktop line breaks can follow the preferred rhythm:
+  - `Helping Businesses Grow`
+  - `Through Websites, Branding`
+  - `& Creative Solutions`
+- Preserved the same H1 text content and semantic heading.
+- Replaced CTA arrows with the proper `→` character.
+- Reworked the desktop hero grid so the image area anchors to the bottom of the hero.
+- Removed the remaining heavy card feeling from the hero image treatment.
+- Added lightweight CSS-only radial blue and dark gradient support behind the hero image.
+- Let the desktop hero image visually extend toward the hero bottom edge with a small transform.
+- Kept the mobile hero order unchanged and stacked.
+- Kept the real hero image and meaningful alt text intact.
+- Kept JavaScript unchanged.
+
+### Verification Performed
+
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed the header navigation markup remains in place.
+- Confirmed the existing navigation JavaScript still passes `node --check`.
+- Confirmed the hero section still loads from `template-parts/hero.php`.
+- Confirmed the official logo image is still referenced from `assets/images/logo-kriztian-beltran.png`.
+- Confirmed the official hero image is still referenced from `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the logo asset dimensions are `1913x560` and the hero image dimensions are `563x737`.
+- Confirmed the logo and hero image CSS preserve image proportions with `height: auto`, constrained widths, and object-fit settings.
+- Confirmed the mobile DOM order remains: eyebrow, headline, supporting copy, CTA group, trust cue, hero image.
+- Confirmed the existing focus state rules remain in place.
+- Confirmed `prefers-reduced-motion` support remains in place.
+- Attempted to reach `http://kriztianbeltran-local.local/` and `http://kriztianbeltran.local/`.
+
+### Issues Or Limitations
+
+- The logo asset still appears to include a white canvas/background; this refinement reduces its visual weight without using fake transparency hacks.
+- LocalWP/browser runtime verification was not available from this environment, so final visual confirmation must be completed in the running LocalWP site.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Header + Hero Mockup Color Refinement
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/variables.css`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Updated the theme color tokens to the mockup-inspired direction:
+  - Primary Blue: `#0A84FF`
+  - Primary Hover: `#2F9BFF`
+  - Primary Active: `#0068D9`
+  - Dark Base: `#030712`
+  - Dark Surface: `#07111F`
+  - Elevated Surface: `#0B1320`
+  - Text Primary: `#FFFFFF`
+  - Text Secondary: `#B9C2D0`
+  - Focus: `#2F9BFF`
+- Updated the hero headline to:
+  - `I Help Businesses Grow With Websites, Branding & Creative Solutions.`
+- Added blue emphasis to `Websites` and `Branding & Creative`.
+- Updated supporting copy to the mockup-inspired business-growth message.
+- Updated hero CTA labels:
+  - `Let’s Grow Your Business →`
+  - `View My Work →`
+- Added a four-item trust row with lightweight inline SVG icons:
+  - `5+ / Years Experience`
+  - `Websites / Design + Development`
+  - `Branding / Identity + Print`
+  - `Fast / Clear, Strategic Delivery`
+- Strengthened the hero background with lightweight electric-blue radial accents.
+- Refined the portrait composition with CSS-only glow and layered dark-blue shape support.
+- Kept the real hero image and logo assets.
+- Kept JavaScript unchanged.
+
+### Verification Performed
+
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed `variables.css` now uses the updated mockup-inspired color direction.
+- Confirmed no old Sprint 3 blue token values remain in the theme CSS.
+- Confirmed the official logo image is still referenced from `assets/images/logo-kriztian-beltran.png`.
+- Confirmed the official hero image is still referenced from `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the hero image alt text remains `Kriztian Beltran, creative business growth partner`.
+- Confirmed the hero still has one H1.
+- Confirmed the mobile DOM order remains: eyebrow, headline, supporting copy, CTA group, trust row, hero image.
+- Confirmed the trust row uses inline SVG icons and no external icon library.
+- Confirmed focus state and `prefers-reduced-motion` support remain in place.
+
+### Issues Or Limitations
+
+- LocalWP/browser runtime verification was not available from this environment, so final visual confirmation must be completed in the running LocalWP site.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Header + Hero Clean Premium Rework
+
+### Files Changed
+
+- `header.php`
+- `template-parts/hero.php`
+- `assets/css/variables.css`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Updated the header navigation to `Work`, `Solutions`, `Process`, `Testimonials`, and `Contact`.
+- Updated the header CTA to `Start a Project`.
+- Restored the requested hero headline and supporting copy.
+- Kept blue emphasis only on `Websites`, `Branding`, and `Creative Solutions`.
+- Updated hero CTA labels to `Start a Project →` and `View Work →`.
+- Removed the floating portrait card shapes and the trust intro line.
+- Kept the trust row inside the hero left column under the CTAs, using compact inline items with blue SVG icons and subtle desktop dividers.
+- Simplified the portrait treatment to the real hero image with a subtle CSS-only blue glow and soft bottom integration.
+- Tightened header sizing, logo display, hero spacing, and desktop column balance.
+- Updated header height tokens to match the compact header.
+
+### Verification Performed
+
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed `Resources`, old CTA labels, forced title-line spans, trust intro markup, and preview-card markup/selectors are no longer present in `header.php`, `template-parts/hero.php`, or theme CSS.
+- Confirmed the trust row remains inside `template-parts/hero.php` before the portrait figure.
+- Confirmed the official logo image is still referenced from `assets/images/logo-kriztian-beltran.png`.
+- Confirmed the official hero image is still referenced from `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the hero image alt text remains `Kriztian Beltran, creative business growth partner`.
+- Confirmed the hero still has one H1.
+- Confirmed the mobile DOM order remains: eyebrow, headline, supporting copy, CTA group, trust row, hero image.
+- Confirmed the responsive CSS keeps the trust row as a compact two-column grid on mobile and inline four-column row on desktop.
+- Confirmed focus state and `prefers-reduced-motion` support remain in place.
+- Confirmed the existing header navigation JavaScript still passes syntax checking.
+
+### Issues Or Limitations
+
+- LocalWP was not reachable from this environment at `http://kriztianbeltran-local.local/` or `http://kriztianbeltran.local/`, so browser-level visual confirmation must be completed in the running LocalWP app.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Header + Hero Final Polish Pass
+
+### Files Changed
+
+- `assets/css/variables.css`
+- `assets/css/layout.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Increased the header logo display size while preserving `height: auto` and undistorted proportions.
+- Updated header height tokens to `78px` desktop and `68px` mobile.
+- Added more intentional header padding, subtle depth, and a cleaner premium dark treatment.
+- Improved desktop navigation click areas with real link padding, rounded hover surfaces, and a cleaner active state.
+- Strengthened the header CTA with better padding, radius, alignment, and blue fill.
+- Widened the main container to `1360px` for a more balanced desktop hero.
+- Reduced top hero spacing so the hero starts higher under the header.
+- Increased headline and supporting-copy scale slightly for stronger first-screen impact.
+- Improved CTA button padding without making the buttons oversized.
+- Enlarged the portrait slightly while keeping the real image unboxed, undistorted, and supported by a subtle blue glow only.
+- Increased trust-row text readability and reduced icon emphasis so the icons act as small blue accents.
+- Preserved the trust row as inline content with desktop dividers and a mobile two-column layout.
+
+### Verification Performed
+
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed no old floating-card, preview-card, forced title-line, or trust-intro selectors remain in the live header, hero, or theme CSS files.
+- Confirmed the header logo uses constrained width with `height: auto`.
+- Confirmed desktop nav links now have padded clickable areas.
+- Confirmed the header CTA remains `Start a Project` and keeps the primary blue fill.
+- Confirmed the trust row remains inside the hero under the CTA group and is not styled as cards.
+- Confirmed the trust row icons are smaller than the main labels and remain blue.
+- Confirmed the hero image still uses `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the official logo asset still exists at `assets/images/logo-kriztian-beltran.png`.
+- Confirmed the official hero image asset still exists at `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the existing mobile navigation JavaScript still passes syntax checking.
+- Confirmed `prefers-reduced-motion` support remains in place.
+
+### Issues Or Limitations
+
+- LocalWP was not reachable from this environment at `http://kriztianbeltran-local.local/`, so browser-level visual confirmation must be completed in the running LocalWP app.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Header + Hero Micro Polish
+
+### Files Changed
+
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Changed the blue `Start a Project` CTA text to white for the header and matching hero primary CTA.
+- Removed the eyebrow dot so the eyebrow displays only `CREATIVE BUSINESS PARTNER`.
+- Increased trust-row SVG icon sizing while keeping icons blue, unboxed, and secondary to the text.
+- Preserved the trust row as inline content on desktop with subtle dividers and a clean mobile layout.
+
+### Verification Performed
+
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed the header CTA and hero primary CTA use white text on the blue background.
+- Confirmed the eyebrow pseudo-element rule was removed.
+- Confirmed the trust-row icon SVGs are larger while remaining unboxed and blue.
+- Confirmed no floating-card, preview-card, forced title-line, or trust-intro selectors remain in the live header, hero, or theme CSS files.
+
+### Issues Or Limitations
+
+- LocalWP was not reachable from this environment, so browser-level visual confirmation must be completed in the running LocalWP app.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Header + Hero Typography and Navigation Refinement
+
+### Files Changed
+
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Reduced hero headline weight from `800` to `700` for a cleaner premium look.
+- Added subtle negative headline letter spacing and tightened line-height for a more modern rhythm.
+- Kept supporting copy lighter with `font-weight: 400`.
+- Removed pill/background styling from header nav active and hover states.
+- Kept nav links padded for click area while making the visible style blue text plus underline.
+- Increased trust-row icon sizing to make icons clearer while keeping them blue and unboxed.
+- Reduced trust-row main label weight to `700` for readable but less chunky emphasis.
+
+### Verification Performed
+
+- Confirmed all edited files are inside `wp-content/themes/kriztian-portfolio`.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were edited.
+- Confirmed the hero headline remains unchanged and uses `font-weight: 700`.
+- Confirmed nav active state no longer uses a pill/background style.
+- Confirmed nav active and hover states use blue text with the existing blue underline.
+- Confirmed trust-row SVG icons are larger while remaining unboxed and blue.
+- Confirmed CTA text remains white.
+- Confirmed the hero still has one H1 and the hero image alt text remains intact.
+- Confirmed the existing mobile navigation JavaScript still passes syntax checking.
+- Confirmed no `800` or `900` font weights remain in `assets/css/components.css`.
+
+### Issues Or Limitations
+
+- LocalWP was not reachable from this environment, so browser-level visual confirmation must be completed in the running LocalWP app.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Precision Header Typography + Trust Icon Fix
+
+### Files Changed
+
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Set the rendered header nav selector `.main-navigation__link` to `font-weight: 500`, `font-size: 0.9375rem`, `letter-spacing: 0`, and `line-height: 1`.
+- Removed nav font weight from the shared `.main-navigation__link, .site-header__cta` rule so the CTA styling no longer affects nav typography.
+- Kept `.site-header__cta` independently weighted and preserved its blue background with white text.
+- Reworked `.main-navigation__link::after` into a centered fixed-width underline: `2px` tall and `40px` wide.
+- Kept `.main-navigation__link--active` as blue text only, with no pill or background style.
+- Set `.hero-section__trust-icon svg` to `24px` base/mobile size and `30px` at the desktop breakpoint.
+- Kept trust icons blue via `.hero-section__trust-icon` and `.hero-section__trust-icon svg`.
+- Set trust item spacing to a clear `12px` icon/text gap.
+- Set trust main labels to `font-weight: 600` and supporting labels to `font-weight: 400`.
+
+### Verification Performed
+
+- Confirmed the actual header nav markup uses `.main-navigation__link` and `.main-navigation__link--active`.
+- Confirmed the exact selector for header nav font weight is `.main-navigation__link`.
+- Confirmed the exact selector for the active nav underline is `.main-navigation__link::after`, activated by `.main-navigation__link--active::after`.
+- Confirmed the exact selector for trust icon size is `.hero-section__trust-icon svg`.
+- Confirmed no nav `font-weight: 700`, `800`, `900`, or `bold` rule remains.
+- Confirmed no active nav background/pill rule remains.
+- Confirmed trust SVG icons use CSS-equivalent `30px` width and height on desktop.
+- Confirmed trust SVG icons use CSS-equivalent `24px` width and height on base/mobile.
+- Confirmed CTA text remains white.
+- Confirmed no new fake content was added.
+- Confirmed the existing mobile navigation JavaScript still passes syntax checking.
+
+### Issues Or Limitations
+
+- LocalWP was not reachable from this environment, so browser-level visual confirmation must be completed in the running LocalWP app.
+- PHP CLI and WP-CLI are not available in this environment, so PHP linting and runtime PHP error checks could not be completed here.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Final Header Typography Override
+
+### Files Changed
+
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Refined
+
+- Added the requested final override block near the end of `assets/css/components.css`.
+- Set normal header nav links to `font-weight: 400`.
+- Set active header nav links to `font-weight: 500`.
+- Reduced the active nav underline width to `34px`.
+- Set the hero headline to `font-weight: 650`.
+- Reduced desktop hero title size to `3.55rem`.
+- Set trust icons to `2rem` base and `2.125rem` desktop.
+- Added stronger trust icon SVG stroke width with `.hero-section__trust-icon svg *`.
+
+### Verification Performed
+
+- Confirmed only `assets/css/components.css` and `BUILD_LOG.md` were edited.
+- Confirmed normal nav font weight is overridden to `400`.
+- Confirmed active nav font weight is overridden to `500`.
+- Confirmed hero title font weight is overridden to `650`.
+- Confirmed trust icons are overridden to `32px` base and `34px` desktop.
+- Confirmed trust icon SVG descendants receive `stroke-width: 2.75`.
+- Confirmed no hero copy, header copy, hero image, or layout files were changed.
+
+### Issues Or Limitations
+
+- LocalWP was not reachable from this environment, so browser-level visual confirmation must be completed in the running LocalWP app.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: CSS Loading Debug Test
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Inspected
+
+- Confirmed `inc/enqueue.php` enqueues theme CSS in this order:
+  1. `assets/css/reset.css`
+  2. `assets/css/variables.css`
+  3. `assets/css/typography.css`
+  4. `assets/css/layout.css`
+  5. `assets/css/components.css`
+  6. `assets/css/main.css`
+- Confirmed each stylesheet is enqueued with dependencies on the previously enqueued stylesheet, so the order above is enforced.
+- Confirmed asset versions are generated by `kriztian_portfolio_asset_version()` in `inc/helpers.php`.
+- Confirmed the version/cache-busting method uses `filemtime()` when the asset file exists, with the theme version as fallback.
+- Confirmed header nav markup uses `.main-navigation__link` and active state uses `.main-navigation__link--active`.
+- Confirmed hero title markup uses `.hero-section__title`.
+- Confirmed trust icon wrappers use `.hero-section__trust-icon`.
+- Confirmed trust SVGs are inline `<svg viewBox="0 0 24 24" focusable="false">` elements with no explicit width or height attributes.
+
+### Duplicate Or Conflicting Rules
+
+- Confirmed the inspected selectors appear only in `assets/css/components.css` among the requested CSS files.
+- Confirmed `assets/css/main.css` is the last-loaded stylesheet and did not previously contain these Header/Hero selectors.
+- Confirmed `assets/css/components.css` contains multiple repeated override blocks for:
+  - `.main-navigation__link`
+  - `.main-navigation__link--active`
+  - `.main-navigation__link::after`
+  - `.hero-section__title`
+  - `.hero-section__trust-icon`
+  - `.hero-section__trust-icon svg`
+- Confirmed the latest final Header/Hero overrides are currently near the bottom of `assets/css/components.css`, but `assets/css/main.css` still loads after it.
+
+### Temporary Test Rule
+
+- Added the requested temporary visible CSS test rule to the bottom of `assets/css/main.css`.
+- The rule is:
+  - `body::before`
+  - content: `CSS TEST LOADED`
+  - fixed red badge at bottom-left
+- The test rule was intentionally not removed.
+
+### Issues Or Limitations
+
+- LocalWP was not reachable from this environment, so I could not visually confirm whether the red `CSS TEST LOADED` badge appears in the browser.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Final CSS Cleanup + Main Overrides
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Removed the temporary `body::before` CSS test rule from `assets/css/main.css`.
+- Added the final Header + Hero visual override block to the bottom of `assets/css/main.css`.
+- Moved the reliable final override target to `main.css` because `main.css` is the last-loaded stylesheet after `components.css`.
+- Kept header copy, hero copy, hero image, layout, trust row content, and section structure unchanged.
+
+### Verification Performed
+
+- Confirmed the temporary `CSS TEST LOADED` rule is no longer present in `assets/css/main.css`.
+- Confirmed final Header + Hero overrides are present at the bottom of `assets/css/main.css`.
+- Confirmed `main.css` contains the final nav, CTA, hero title, trust icon, and trust label override selectors.
+- Confirmed no WordPress core, `wp-admin`, `wp-includes`, plugin, or other theme files were modified.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Trust Row Icon Replacement
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Replaced the `5+ / Years Experience` star icon with a stroke-based medal/badge icon.
+- Replaced the `Websites / Design + Development` filled monitor icon with a cleaner stroke-based monitor icon.
+- Replaced the `Branding / Identity + Print` document/file icon with a stroke-based brand mark icon.
+- Replaced the `Fast / Clear, Strategic Delivery` filled lightning icon with a stroke-based lightning icon.
+- Updated all trust row SVGs to use:
+  - `viewBox="0 0 24 24"`
+  - `fill="none"`
+  - `stroke="currentColor"`
+  - `stroke-linecap="round"`
+  - `stroke-linejoin="round"`
+- Reduced the final trust SVG stroke override in `assets/css/main.css` from `2.75` to `2` for cleaner line-icon rendering.
+
+### Verification Performed
+
+- Confirmed the star icon was replaced.
+- Confirmed the document/file icon was replaced.
+- Confirmed all four trust icons now use consistent stroke-based inline SVG markup.
+- Confirmed trust icon sizing remains controlled by CSS in `assets/css/main.css`.
+- Confirmed trust row text content was not changed.
+- Confirmed the trust row remains inline and was not converted into cards.
+- Confirmed no header layout, hero layout, hero image, headline, supporting copy, CTA labels, or section structure was changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Portrait Effects + Line Icon Polish
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Refined the portrait background treatment using `main.css` overrides on `.hero-section__media::before` and `.hero-section__media::after`.
+- Added a larger soft electric-blue radial glow behind the portrait upper body.
+- Added a darker outer radial/elliptical halo behind the glow for cinematic depth.
+- Added a subtle secondary blue glow near the upper portrait area.
+- Kept the portrait image file and image markup unchanged.
+- Replaced the trust row icon drawings with cleaner, consistent line-only SVGs:
+  - Medal/badge outline for `5+ / Years Experience`
+  - Monitor/browser outline for `Websites / Design + Development`
+  - Brand mark outline for `Branding / Identity + Print`
+  - Lightning outline for `Fast / Clear, Strategic Delivery`
+- Kept icon sizing controlled by CSS and reduced stroke weight to `2` for a cleaner premium line style.
+
+### Verification Performed
+
+- Confirmed all four trust icons use inline SVG with `fill="none"` and `stroke="currentColor"`.
+- Confirmed all four trust icons use `stroke-linecap="round"` and `stroke-linejoin="round"`.
+- Confirmed no solid, filled, boxed, star, or document/file icons remain in the trust row.
+- Confirmed trust row text content was not changed.
+- Confirmed the trust row remains inline and was not converted into cards.
+- Confirmed the hero portrait still references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed no header layout, hero layout, hero image file, headline, supporting copy, CTA text, trust row text, or nav labels were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Screen Panels + Large-Screen Spacing Revision
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Added decorative screen panel markup inside `.hero-section__media` before the portrait image:
+  - `.hero-section__screen-panels`
+  - `.hero-section__screen-panel`
+  - `.hero-section__screen-panel--one`
+  - `.hero-section__screen-panel--two`
+  - `.hero-section__screen-panel--three`
+- Marked the decorative screen panel wrapper with `aria-hidden="true"`.
+- Added CSS-only dark-blue translucent website/browser-style panels behind the portrait.
+- Positioned screen panels above the glow layers and below the portrait image.
+- Added internal panel line/block details with `::before` and `::after`.
+- Hid screen panels below `900px` to keep mobile clean.
+- Refined large-screen spacing in `main.css` by overriding `.hero-section__inner` at `1200px+`.
+- Reduced the large-screen top gap by setting `.hero-section__inner` to `align-items: start`, `min-height: auto`, and a smaller `padding-block-start`.
+- Added a tall-screen spacing cap for `1200px+` and `850px+` viewport height.
+- Kept trust icons outline-only with consistent inline SVG markup and `stroke-width: 2.1`.
+
+### Verification Performed
+
+- Confirmed screen panels were added with the exact classes listed above.
+- Confirmed screen panels are `aria-hidden`.
+- Confirmed screen panels are before the portrait image in the markup, with CSS placing them behind the portrait.
+- Confirmed no fake screenshots, fake logos, external images, floating cards, parallax, or animation were added.
+- Confirmed panels are hidden on mobile with `@media (max-width: 899px)`.
+- Confirmed the spacing driver was the desktop `.hero-section__inner` `min-height: calc(100svh - var(--site-header-height))`, `align-items: center`, and content padding from `layout.css`.
+- Confirmed large-screen spacing is reduced through final overrides in `assets/css/main.css`.
+- Confirmed all four trust icons remain outline-only with `fill="none"` and `stroke="currentColor"`.
+- Confirmed no solid fills or boxed icons were added.
+- Confirmed trust row remains inline and was not converted into cards.
+- Confirmed the portrait image still references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed no hero layout redesign, fake content, header layout changes, hero headline changes, copy changes, CTA changes, trust text changes, or nav label changes were made.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Visual Correction - Website Panels, Outline Icons, Lighter Buttons
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Expanded the decorative screen panel markup with abstract website/browser details:
+  - `.hero-section__screen-bar`
+  - `.hero-section__screen-line`
+  - `.hero-section__screen-line--a`
+  - `.hero-section__screen-line--b`
+  - `.hero-section__screen-block`
+- Refined screen panel CSS so the panels read more like premium floating browser cards:
+  - browser/header bar
+  - subtle abstract content lines
+  - soft content blocks
+  - dark-blue translucent surface
+  - subtle blue border and lightweight blue shadow
+- Replaced all four trust icon SVGs with the requested true outline icon structures:
+  - outline award medal
+  - outline browser/monitor
+  - outline layers/brand mark
+  - outline lightning
+- Updated all trust SVGs to include `aria-hidden="true"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="2"`, `stroke-linecap="round"`, and `stroke-linejoin="round"`.
+- Added final CSS forcing trust icon SVG fills to `none !important`.
+- Kept trust icon stroke at `2`, avoiding chunky `2.75` strokes.
+- Set header CTA and hero CTA button font weights to `600` in final overrides.
+- Aligned the older component button and trust icon CSS with the final override intent to avoid stale conflicting rules.
+
+### Verification Performed
+
+- Confirmed screen panels include browser bars, abstract content lines, and content blocks.
+- Confirmed screen panels remain decorative and `aria-hidden`.
+- Confirmed no fake screenshots, fake logos, readable fake text, external images, animation, or parallax were added.
+- Confirmed screen panels remain behind the portrait and hidden on mobile.
+- Confirmed all four trust icons are true outline-only SVGs.
+- Confirmed all trust SVGs use `fill="none"` and `stroke="currentColor"`.
+- Confirmed CSS forces trust icon SVG fill to `none`.
+- Confirmed no solid-looking star, document/file, solid diamond, filled monitor, or filled lightning icons remain in the trust row markup.
+- Confirmed desktop trust icon size remains controlled by CSS at `2.25rem`.
+- Confirmed mobile trust icon size remains controlled by CSS at `1.75rem`.
+- Confirmed CTA button font weight is `600` in the final loaded CSS.
+- Confirmed primary button text remains white.
+- Confirmed the portrait image still references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed no hero/header layout redesign, hero copy change, header copy change, CTA text change, trust text change, nav label change, or hero image change was made.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Final Correction - Thin Icons, Lighter Buttons, Real Screenshot Panels
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `assets/css/components.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Replaced the generic hero panel placeholder paths with real local screenshot assets:
+  - `assets/images/hero-panels/ADC.jpg`
+  - `assets/images/hero-panels/Carissa Hills.jpeg`
+  - `assets/images/hero-panels/Vector-Vest.jpg`
+- Kept the hero panel rendering gated by `file_exists()` so no broken image panels display if assets are missing.
+- Kept the screenshot panels decorative with `aria-hidden="true"` and hidden on mobile.
+- Removed the abstract line/block panel treatment from the rendered hero markup.
+- Kept all four trust icons as inline SVG, outline-only, unboxed icons.
+- Set all trust SVG markup to `fill="none"`, `stroke="currentColor"`, and `stroke-width="1.5"`.
+- Forced final trust icon CSS in `assets/css/main.css` to use `fill: none !important`, `stroke: currentColor !important`, `stroke-width: 1.5 !important`, and `vector-effect: non-scaling-stroke`.
+- Aligned the older component-level trust icon fallback stroke from `2` to `1.5`.
+- Kept final hero CTA button font weight light at `400`, while keeping the header CTA at `500`.
+- Confirmed primary CTA text remains white.
+
+### Verification Performed
+
+- Confirmed the local hero image still references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed the portrait image file was not changed.
+- Confirmed no hero text, CTA text, trust row text, nav labels, or hero layout redesign was introduced.
+- Confirmed no `stroke-width: 2.75`, `stroke-width: 2.1`, `stroke-width: 2;`, or SVG `stroke-width="2"` remains in the checked hero trust icon CSS/markup.
+- Confirmed all four trust SVGs use `fill="none"`, `stroke="currentColor"`, and `stroke-width="1.5"`.
+- Confirmed the real screenshot panel paths exist locally.
+- Confirmed no abstract `.hero-section__screen-bar`, `.hero-section__screen-line`, or `.hero-section__screen-block` markup remains.
+- Could not run PHP lint because the local shell does not have a `php` executable available.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Micro-Polish - Smaller Slanted Screenshot Cards and Arc Lines
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Increased the decorative portrait background screenshots from three to five cards.
+- Kept the cards using real local screenshot assets, with reuse where needed:
+  - `assets/images/hero-panels/ADC.jpg`
+  - `assets/images/hero-panels/Carissa Hills.jpeg`
+  - `assets/images/hero-panels/Vector-Vest.jpg`
+- Reduced screenshot card sizing to smaller `clamp()` widths around the requested range.
+- Increased card rotation variety with slanted placements at `-12deg`, `10deg`, `-8deg`, `14deg`, and `-6deg`.
+- Added decorative `.hero-section__line-effects` markup with three subtle ellipse/arc line spans.
+- Layered effects so glow remains deepest, arc lines sit above the glow, screenshot cards sit above the lines, and the portrait remains on top.
+- Hid both screenshot cards and arc line effects on mobile below `900px`.
+
+### Verification Performed
+
+- Confirmed five screenshot card classes are present:
+  - `.hero-section__screen-panel--one`
+  - `.hero-section__screen-panel--two`
+  - `.hero-section__screen-panel--three`
+  - `.hero-section__screen-panel--four`
+  - `.hero-section__screen-panel--five`
+- Confirmed `.hero-section__line-effects` is decorative and uses `aria-hidden="true"`.
+- Confirmed the line effects use thin blue borders, transparent backgrounds, and low opacity.
+- Confirmed the portrait image still references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed no hero headline, supporting copy, CTA text, trust text, header, nav labels, colors, or overall hero layout were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Panels Correction - Mockup-Style Placement
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Confirmed the mockup reference exists at `assets/images/references/hero-mockup-reference.png.png`.
+- Reworked only the portrait background effects to move away from sticker-like thumbnails.
+- Kept five real screenshot panels behind the portrait using the approved local assets:
+  - `assets/images/hero-panels/ADC.jpg`
+  - `assets/images/hero-panels/Carissa Hills.jpeg`
+  - `assets/images/hero-panels/Vector-Vest.jpg`
+- Enlarged the screenshot panels so they read more like dark background website screens.
+- Reduced panel visibility with lower opacity, darker brightness, and lower saturation.
+- Distributed panels around the portrait:
+  - upper-left behind shoulder
+  - upper-right behind head/shoulder
+  - mid-left behind torso
+  - mid-right behind body/arm area
+  - lower-right partially visible
+- Reduced panel rotations to calmer cinematic angles:
+  - `-6deg`
+  - `4deg`
+  - `-4deg`
+  - `6deg`
+  - `-3deg`
+- Added a fourth subtle orbit/arc line behind the portrait.
+- Kept layering as glow, arc lines, screenshot panels, then portrait.
+- Kept panels and arc lines hidden on mobile below `900px`.
+
+### Verification Performed
+
+- Confirmed the panels use larger `clamp()` widths instead of small thumbnail sizing.
+- Confirmed the screenshot image filter is darker and more desaturated with `brightness(0.38)` and `saturate(0.55)`.
+- Confirmed panel opacity is within the requested subtle range.
+- Confirmed `.hero-section__image` remains above panels with a higher `z-index`.
+- Confirmed four arc lines exist in `.hero-section__line-effects`.
+- Confirmed `.hero-section__line-effects` is decorative and uses `aria-hidden="true"`.
+- Confirmed the mobile media query hides both `.hero-section__screen-panels` and `.hero-section__line-effects`.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA text, trust row, nav labels, or broader colors were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Thumbnails Rework - Three Embedded UI Screens
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Reduced the portrait background screenshot panels from five to three.
+- Kept only the approved real local screenshot assets:
+  - `assets/images/hero-panels/ADC.jpg`
+  - `assets/images/hero-panels/Carissa Hills.jpeg`
+  - `assets/images/hero-panels/Vector-Vest.jpg`
+- Reduced orbit/arc lines from four to three.
+- Reworked panel styling so the screenshots feel like dark embedded background UI screens instead of readable sticker thumbnails.
+- Increased panel sizing to larger `clamp()` widths:
+  - Panel 1: `20rem` to `22.5rem`
+  - Panel 2: `21.25rem` to `23.75rem`
+  - Panel 3: `18.75rem` to `21.25rem`
+- Darkened and muted screenshots with `brightness(0.32)`, `contrast(0.95)`, and `saturate(0.45)`.
+- Added a subtle dark overlay to each panel with `.hero-section__screen-panel::after`.
+- Adjusted panel placement:
+  - upper-left behind the subject
+  - upper-right behind the head/shoulder
+  - lower-right behind the arms/body
+- Kept panels behind the portrait and hidden on mobile below `900px`.
+
+### Verification Performed
+
+- Confirmed only three screenshot image paths remain in `template-parts/hero.php`.
+- Confirmed only `.hero-section__screen-panel--one`, `.hero-section__screen-panel--two`, and `.hero-section__screen-panel--three` remain in the checked markup/CSS.
+- Confirmed no `.hero-section__screen-panel--four` or `.hero-section__screen-panel--five` selectors remain.
+- Confirmed three arc line spans remain in `.hero-section__line-effects`.
+- Confirmed the panel image filter uses `brightness(0.32) contrast(0.95) saturate(0.45)`.
+- Confirmed panels use a subtle `rgba(10, 132, 255, 0.12)` border and `1.125rem` border radius.
+- Confirmed `.hero-section__screen-panels` remains below `.hero-section__image` in the layer order.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA buttons, trust row, or nav labels were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Effects Rebuild - Perspective Panels and Glowing Orbits
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Confirmed the mockup reference exists at `assets/images/references/hero-mockup-reference.png.png`.
+- Kept the portrait background panel count to three using the approved real local assets:
+  - `assets/images/hero-panels/ADC.jpg`
+  - `assets/images/hero-panels/Carissa Hills.jpeg`
+  - `assets/images/hero-panels/Vector-Vest.jpg`
+- Rebuilt the panel presentation from flat rotated cards to perspective-tilted UI screens.
+- Added `perspective: 1100px` and `transform-style: preserve-3d` to `.hero-section__screen-panels`.
+- Updated each panel to use `translate3d()`, `rotateX()`, `rotateY()`, and `rotateZ()`.
+- Darkened panel imagery with `brightness(0.3)`, `contrast(0.95)`, and `saturate(0.45)`.
+- Added stronger dark/blue overlay treatment to `.hero-section__screen-panel::after`.
+- Rebuilt the orbit line layer with four large glowing elliptical lines.
+- Added glow to orbit lines with outer and inset blue `box-shadow`.
+- Set explicit layer order:
+  - hero media glow: `z-index: 0`
+  - orbit lines: `z-index: 1`
+  - perspective panels: `z-index: 2`
+  - portrait image: `z-index: 3`
+- Kept `.hero-section__media` positioned, isolated, and overflow-visible.
+- Kept panels and orbit lines hidden on mobile below `900px`.
+
+### Verification Performed
+
+- Confirmed no five-panel setup is present in the checked markup.
+- Confirmed the panel wrapper uses `perspective` and `preserve-3d`.
+- Confirmed all three panels use `rotateX()`, `rotateY()`, and `rotateZ()`.
+- Confirmed panels remain dark, muted, and behind the portrait.
+- Confirmed four orbit line spans exist in `template-parts/hero.php`.
+- Confirmed orbit lines use large elliptical dimensions, low opacity, and blue glow via `box-shadow`.
+- Confirmed the layer order is glow, orbit lines, panels, portrait.
+- Confirmed the mobile media query hides `.hero-section__screen-panels` and `.hero-section__line-effects`.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA buttons, trust row, nav labels, or broader colors were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Effects Cleanup - Minimal Panels and Lines
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Kept only three perspective screenshot panels using the approved real local assets:
+  - `assets/images/hero-panels/ADC.jpg`
+  - `assets/images/hero-panels/Carissa Hills.jpeg`
+  - `assets/images/hero-panels/Vector-Vest.jpg`
+- Reduced orbit line markup from four spans to two spans.
+- Removed the `.hero-section__line--three` and `.hero-section__line--four` CSS selectors.
+- Moved panels farther outward from the portrait center:
+  - Panel 1: `left: -18%`, `top: 20%`
+  - Panel 2: `right: -10%`, `top: 11%`
+  - Panel 3: `right: -16%`, `bottom: 7%`
+- Kept perspective transforms while pushing panels deeper with `translate3d()` values of `-60px`, `-50px`, and `-70px`.
+- Darkened panel images further with `brightness(0.26)`, `contrast(0.9)`, and `saturate(0.38)`.
+- Reduced panel opacity to `0.16`, `0.18`, and `0.15`.
+- Reduced orbit line visibility with a thinner blue border, softer glow, and lower opacity.
+- Preserved the existing layer order: glow, orbit lines, panels, portrait.
+
+### Verification Performed
+
+- Confirmed only three panel image paths remain in `template-parts/hero.php`.
+- Confirmed only `.hero-section__line--one` and `.hero-section__line--two` remain in the checked markup/CSS.
+- Confirmed `.hero-section__line--three` and `.hero-section__line--four` are no longer present.
+- Confirmed the panel transforms still use `translate3d()`, `rotateX()`, `rotateY()`, and `rotateZ()`.
+- Confirmed the mobile media query still hides `.hero-section__screen-panels` and `.hero-section__line-effects`.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA buttons, trust row, nav labels, or broader colors were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Effects Asset Swap - Optimized WebP
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Confirmed `assets/images/hero-bg-effects.webp` exists.
+- Removed the CSS-generated hero screen panel markup from `template-parts/hero.php`.
+- Removed the CSS-generated orbit line markup from `template-parts/hero.php`.
+- Removed the unused `$hero_panel_images` setup from `template-parts/hero.php`.
+- Added the decorative `.hero-section__visual-effects` wrapper before the portrait image.
+- Added the optimized WebP effect image:
+  - `assets/images/hero-bg-effects.webp`
+- Removed the old `.hero-section__screen-panels`, `.hero-section__screen-panel`, `.hero-section__line-effects`, and `.hero-section__line` CSS from `assets/css/main.css`.
+- Added CSS positioning for `.hero-section__visual-effects` behind the portrait.
+- Kept `.hero-section__image` above the effect layer with `z-index: 3`.
+- Updated the mobile media query to hide `.hero-section__visual-effects` below `900px`.
+
+### Verification Performed
+
+- Confirmed only `.hero-section__visual-effects` remains in the checked hero background effect markup/CSS.
+- Confirmed no `.hero-section__screen-panels`, `.hero-section__screen-panel`, `.hero-section__line-effects`, or `.hero-section__line` selectors remain in `template-parts/hero.php` or `assets/css/main.css`.
+- Confirmed the WebP effect layer is decorative with `aria-hidden="true"` and empty image alt text.
+- Confirmed the effect image uses `decoding="async"`.
+- Confirmed the portrait image still references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA buttons, trust row, or nav labels were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Effects PNG Placement Fix
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Temporarily changed the hero background effect image reference to a PNG filename during this pass.
+- Kept the decorative `.hero-section__visual-effects` wrapper before the portrait image.
+- Updated `.hero-section__visual-effects` placement to `inset: -18% -24% -10% -22%`.
+- Added `opacity: 0.92` to the visual effects layer.
+- Added `object-position: center` to the effect image.
+- Kept `.hero-section__image` positioned above the effect layer with `z-index: 3`.
+- Kept the mobile rule hiding `.hero-section__visual-effects` below `900px`.
+- Did not reintroduce CSS-generated screen panels or orbit lines.
+
+### Verification Performed
+
+- Confirmed the temporary PNG filename was not present in the theme assets folder.
+- Confirmed `assets/images/hero-bg-effects.webp` is still present.
+- Confirmed no `.hero-section__screen-panels`, `.hero-section__screen-panel`, `.hero-section__line-effects`, or `.hero-section__line` selectors remain in `template-parts/hero.php` or `assets/css/main.css`.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA buttons, trust row, or nav labels were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Effects Final Filename Fix
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Corrected the decorative hero background effects image back to `assets/images/hero-bg-effects.webp`.
+- Kept the `.hero-section__visual-effects` wrapper before the portrait image.
+- Updated `.hero-section__visual-effects` placement to `inset: -22% -34% -14% -28%`.
+- Updated `.hero-section__visual-effects` opacity to `0.9`.
+- Kept the effects image set to `object-fit: contain`, `object-position: center`, and `display: block`.
+- Kept `.hero-section__image` above the effects layer with `z-index: 3`.
+- Kept the mobile rule hiding `.hero-section__visual-effects` below `900px`.
+- Did not reintroduce CSS-generated screen panels or orbit lines.
+
+### Verification Performed
+
+- Confirmed `assets/images/hero-bg-effects.webp` exists.
+- Confirmed the temporary PNG filename is no longer referenced in the checked theme files.
+- Confirmed `.hero-section__visual-effects` remains behind the portrait at `z-index: 1`.
+- Confirmed `.hero-section__image` remains on top at `z-index: 3`.
+- Confirmed no `.hero-section__screen-panels`, `.hero-section__screen-panel`, `.hero-section__line-effects`, or `.hero-section__line` selectors remain in `template-parts/hero.php` or `assets/css/main.css`.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA buttons, trust row, or nav labels were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Hero Background Final Cleanup - CSS-Only Glow
+
+### Files Changed
+
+- `template-parts/hero.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Removed the `.hero-section__visual-effects` image markup from `template-parts/hero.php`.
+- Removed the `.hero-section__visual-effects` and `.hero-section__visual-effects img` CSS from `assets/css/main.css`.
+- Removed active references to the hero background effects image asset.
+- Kept the portrait supported only by CSS pseudo-element glow layers on `.hero-section__media`.
+- Updated `.hero-section__media::before` to a premium blue radial glow.
+- Updated `.hero-section__media::after` to a subtle dark radial depth layer.
+- Kept `.hero-section__image` above the CSS glow layers with `z-index: 3`.
+- Did not reintroduce screenshot panels, orbit line markup, fake UI cards, or background image files.
+
+### Verification Performed
+
+- Confirmed `.hero-section__visual-effects` markup is removed from `template-parts/hero.php`.
+- Confirmed no `hero-bg-effects` image asset is referenced in `template-parts/hero.php` or `assets/css/main.css`.
+- Confirmed no `.hero-section__screen-panels`, `.hero-section__screen-panel`, `.hero-section__line-effects`, or `.hero-section__line` selectors remain in `template-parts/hero.php` or `assets/css/main.css`.
+- Confirmed `.hero-section__media::before` and `.hero-section__media::after` provide the active CSS-only portrait background support.
+- Confirmed no header, hero layout, portrait image, headline, supporting copy, CTA buttons, trust row, or nav labels were changed.
+
+### Recommended Next Sprint
+
+- Sprint 4 - Business Problems Section.
+
+## 2026-07-08: Sprint 4 - Business Problems Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/business-problems.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the Business Problems section immediately after the Hero section on the homepage.
+- Created `template-parts/business-problems.php`.
+- Added the section ID `solutions`.
+- Added one clear section H2:
+  - `Your business deserves more than just a good-looking website.`
+- Added the approved eyebrow and supporting copy.
+- Added six business problem cards:
+  - Outdated Online Presence
+  - Weak Brand Identity
+  - Unclear Message
+  - Slow Creative Execution
+  - Low Trust and Credibility
+  - No Clear Creative System
+- Added inline SVG outline icons for all six cards.
+- Added responsive dark premium styling in `assets/css/main.css`.
+- Added a 3-column desktop grid, 2-column tablet grid, and 1-column mobile stack.
+- Kept the section CSS lightweight with no JavaScript and no external libraries.
+
+### Verification Performed
+
+- Read the requested project/design docs before implementation.
+- Confirmed `front-page.php` loads `template-parts/business-problems` immediately after `template-parts/hero`.
+- Confirmed the section uses `id="solutions"` and `aria-labelledby`.
+- Confirmed there is one H2 in `template-parts/business-problems.php`.
+- Confirmed the problem data contains six titles, six descriptions, and six icon keys.
+- Confirmed cards render as `article` elements from the six-item problem array.
+- Confirmed icons are inline SVG output inside an `aria-hidden="true"` wrapper.
+- Confirmed no JavaScript files were edited or added.
+- Confirmed no CSS-generated hero panels, orbit lines, or hero background image effects were reintroduced.
+- Confirmed this sprint did not edit `header.php` or `template-parts/hero.php`.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 5 - Why Work With Me Section.
+
+## 2026-07-08: Sprint 4 Micro Polish - Business Problems Section
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Slightly reduced the Business Problems heading measure from `760px` to `700px`.
+- Slightly reduced the desktop heading size from `2.5rem` to `2.375rem`.
+- Kept the supporting paragraph aligned with the heading by tightening its max width to `680px`.
+- Added more bottom spacing to the section:
+  - Mobile/default bottom padding now uses `var(--space-20)`.
+  - Desktop bottom padding now uses `var(--space-24)`.
+- Kept the existing dark card style and 3-column desktop grid.
+
+### Verification Performed
+
+- Confirmed the section ID remains `solutions`.
+- Confirmed the section still has one H2.
+- Confirmed the problem data still contains six card titles.
+- Confirmed `front-page.php` still loads Business Problems immediately after Hero.
+- Confirmed no content, card count, icons, Header, Hero, navigation, or layout structure were intentionally changed.
+
+### Recommended Next Sprint
+
+- Sprint 5 - Why Work With Me Section.
+
+## 2026-07-08: Sprint 5 - Services / Solutions Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/services.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the Services / Solutions section immediately after the Business Problems section on the homepage.
+- Created `template-parts/services.php`.
+- Added the section ID `services`.
+- Added one clear section H2:
+  - `Creative solutions built to help your business look credible and grow.`
+- Added the approved eyebrow and supporting copy.
+- Added six service cards:
+  - Website Design & Development
+  - Branding & Visual Identity
+  - UI/UX & Digital Experience
+  - Marketing & Social Media Creatives
+  - Print-Ready Creative Work
+  - Creative Systems & Support
+- Added inline SVG outline icons for all six service cards.
+- Added semantic `ul` / `li` includes lists for each service card.
+- Added responsive dark premium styling in `assets/css/main.css`.
+- Added a 3-column desktop grid, 2-column tablet grid, and 1-column mobile stack.
+- Kept the section CSS lightweight with no JavaScript, no images, and no external libraries.
+
+### Verification Performed
+
+- Read the requested project/design docs before implementation.
+- Confirmed `front-page.php` loads `template-parts/services` immediately after `template-parts/business-problems`.
+- Confirmed the section uses `id="services"` and `aria-labelledby`.
+- Confirmed there is one H2 in `template-parts/services.php`.
+- Confirmed the service data contains six titles, six descriptions, six icon entries, and six includes arrays.
+- Confirmed cards render as `article` elements from the six-item service array.
+- Confirmed icons are inline SVG output inside an `aria-hidden="true"` wrapper.
+- Confirmed includes lists use semantic `ul` and `li` markup.
+- Confirmed no JavaScript files were edited or added.
+- Confirmed no external icon libraries, images, fake results, fake logos, or fake content were added.
+- Confirmed this sprint did not edit `header.php`, `template-parts/hero.php`, or `template-parts/business-problems.php`.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+- Could not run PHP lint because the local shell does not have a `php` executable available.
+
+### Recommended Next Sprint
+
+- Sprint 6 - Why Work With Me Section.
+
+## 2026-07-08: Sprint 9 - Real Testimonials Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/testimonials.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the Testimonials section immediately after Featured Work on the homepage.
+- Added the section ID `testimonials`.
+- Replaced the previous testimonials placeholder with three real client testimonials:
+  - Bob Herring, Responsive Design Studio
+  - Annette Tonkin, Thinking Physio
+  - Nicolene Steward, Let's Revamp
+- Added semantic testimonial markup using `section`, `article`, `blockquote`, `footer`, and `cite`.
+- Added a subtle inline SVG quote icon for each card with `aria-hidden="true"`.
+- Added dark premium responsive styling:
+  - 3 testimonial cards on desktop
+  - 2-column tablet layout
+  - 1-column mobile layout
+- Avoided fake stars, ratings, logos, avatars, screenshots, client names, or results.
+- Added no JavaScript, external libraries, or new images.
+
+### Verification Performed
+
+- Confirmed `front-page.php` loads `template-parts/testimonials.php` immediately after `template-parts/featured-work.php`.
+- Confirmed the section ID is `testimonials`.
+- Confirmed the section has one H2.
+- Confirmed three real testimonial data entries were added.
+- Confirmed testimonial markup uses `blockquote`, `footer`, and `cite`.
+- Confirmed no fake star, rating, logo, avatar, image, or asset references exist in `template-parts/testimonials.php`.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, Process, and Featured Work files were not intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+- PHP lint was not run because the local shell does not currently expose a `php` executable.
+
+### Recommended Next Sprint
+
+- Sprint 10 - Contact / Start a Project Section.
+
+## 2026-07-08: Testimonials Revision - Final 4 Real Testimonials
+
+### Files Changed
+
+- `template-parts/testimonials.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Updated the Testimonials section to use exactly four real testimonials.
+- Added Jay Jackson's testimonial as the fourth homepage testimonial.
+- Added local testimonial photos from `assets/images/testimonials/`:
+  - `bob-herring.jpg`
+  - `annette-tonkin.jpg`
+  - `nicolene-steward.jpg`
+  - `jay-jackson.jpg`
+- Updated the author row to include a circular local photo, name, and role/company.
+- Added image accessibility/performance attributes:
+  - meaningful `alt` text using the person's name
+  - `width="64"`
+  - `height="64"`
+  - `loading="lazy"`
+  - `decoding="async"`
+- Updated the testimonials grid to a clean 2-column layout on tablet and desktop, creating a 2x2 desktop composition.
+- Kept mobile at one column.
+- Kept cards equal height and preserved the dark premium card style.
+
+### Verification Performed
+
+- Confirmed the Testimonials section data contains exactly four testimonial entries.
+- Confirmed the desktop/tablet CSS uses `grid-template-columns: repeat(2, minmax(0, 1fr))`.
+- Confirmed all four expected local photo files exist in `assets/images/testimonials/`.
+- Confirmed photos are loaded through `get_template_directory_uri() . '/assets/images/testimonials/'`.
+- Confirmed no external image URLs are used in `template-parts/testimonials.php`.
+- Confirmed no fake stars, ratings, logos, avatars, fake names, or fake testimonials were added.
+- Confirmed testimonial text, names, and role/company values match the requested content.
+- Confirmed the image markup includes alt text, width, height, lazy loading, and async decoding.
+- Confirmed no JavaScript or external libraries were added.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, Process, and Featured Work files were not intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Sprint 10 - Contact / Start a Project Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/contact.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the Contact / Start a Project section immediately after Testimonials.
+- Added the section ID `contact`.
+- Replaced the previous contact placeholder template with the final CTA section.
+- Added one clear H2:
+  - `Need a website, brand visuals, or creative support for your business?`
+- Added the requested supporting copy, primary CTA, secondary CTA, email, location, and services note.
+- Added the primary CTA mailto link:
+  - `mailto:hello@kriztianbeltran.com?subject=Project%20Inquiry%20from%20Portfolio%20Website`
+- Added the secondary CTA link to `#work`.
+- Added a dark premium final conversion panel with:
+  - two-column desktop layout
+  - stacked mobile layout
+  - subtle CSS-only blue glow
+  - right-side contact details panel
+- Added no JavaScript, external libraries, or new image assets.
+
+### Verification Performed
+
+- Confirmed `front-page.php` loads `template-parts/contact.php` immediately after `template-parts/testimonials.php`.
+- Confirmed the section ID is `contact`.
+- Confirmed the section has one H2.
+- Confirmed the primary CTA uses the requested mailto project inquiry link.
+- Confirmed the secondary CTA links to `#work`.
+- Confirmed decorative glow markup is marked `aria-hidden="true"`.
+- Confirmed no `<img>`, new image assets, JavaScript, external URLs, or external libraries were added for this section.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, and Testimonials files were not intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Contact Section Revision - Email and Location
+
+### Files Changed
+
+- `template-parts/contact.php`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Updated the contact email from `hello@kriztianbeltran.com` to `iankriz08@gmail.com`.
+- Updated the primary Start a Project mailto target to use `iankriz08@gmail.com`.
+- Updated the displayed location to:
+  - `Quezon City, Metro Manila, Philippines 1121 · Available for remote projects`
+- Kept the contact section layout, styling, CTA text, secondary CTA link, and services note unchanged.
+
+### Verification Performed
+
+- Confirmed `template-parts/contact.php` contains `iankriz08@gmail.com`.
+- Confirmed `template-parts/contact.php` no longer contains `hello@kriztianbeltran.com`.
+- Confirmed the Start a Project mailto is generated from `iankriz08@gmail.com`.
+- Confirmed the displayed location is `Quezon City, Metro Manila, Philippines 1121 · Available for remote projects`.
+- Confirmed the secondary CTA still links to `#work`.
+- Confirmed no Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, or Testimonials files were intentionally modified.
+
+## 2026-07-08: Sprint 11 - Footer Section
+
+### Files Changed
+
+- `footer.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Rebuilt the site footer as a clean premium dark footer.
+- Used the existing local logo asset from `assets/images/logo-kriztian-beltran.png`.
+- Added the requested brand description:
+  - `Web Designer, Graphic Designer, and Front-End Developer helping businesses build credible websites, brand visuals, and creative systems.`
+- Added footer navigation links:
+  - Work -> `#work`
+  - Services -> `#services`
+  - Process -> `#process`
+  - Testimonials -> `#testimonials`
+  - Contact -> `#contact`
+- Added contact details:
+  - `iankriz08@gmail.com`
+  - `Quezon City, Metro Manila, Philippines`
+- Added text social links for LinkedIn, Facebook, and Portfolio using `href="#"` because no real URLs are defined in the theme.
+- Added the optional line `Design + Dev + Tech`.
+- Added the copyright line:
+  - `© 2026 Kriztian Beltran. All rights reserved.`
+- Added responsive footer styling:
+  - 3-column desktop layout
+  - stacked mobile layout
+  - subtle top border
+  - consistent blue accent and focus states
+- Added no JavaScript, external libraries, or new image assets.
+
+### Verification Performed
+
+- Confirmed `footer.php` contains one semantic `<footer>` element.
+- Confirmed the footer includes brand/logo, description, navigation, contact, social links, and copyright.
+- Confirmed the footer navigation links point to the requested page anchors.
+- Confirmed no external social URLs were invented.
+- Confirmed no JavaScript or external libraries were added.
+- Confirmed no Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, Testimonials, or Contact files were intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+- PHP lint was not run because the local shell does not currently expose a `php` executable.
+
+## 2026-07-08: Sprint 11 Revision - Contact CTA and Footer Visual Quality
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Refined the Contact section styling so it no longer reads as a heavy boxed dashboard card.
+- Removed the outer card background, border, rounded container, and heavy shadow from the contact panel styling.
+- Kept the two-column desktop layout with content on the left and contact details on the right.
+- Kept the subtle CSS-only blue glow/background treatment.
+- Converted the right-side contact details into a lightweight divided list instead of a heavy card.
+- Reduced contact detail value weights so email, location, and services use normal readable typography.
+- Kept the Start a Project CTA and View My Work CTA unchanged.
+- Improved the Footer visual quality with:
+  - more vertical padding
+  - wider, cleaner 3-column desktop layout
+  - wider brand column
+  - properly sized logo
+  - lighter body/link typography
+  - more balanced footer bottom spacing
+- Kept existing footer content and placeholder social `href="#"` values because no real social URLs are defined in the theme.
+
+### Verification Performed
+
+- Confirmed the contact panel CSS no longer applies a heavy outer background, border, border radius, or box shadow.
+- Confirmed the Contact section uses subtle background/glow styling only.
+- Confirmed contact detail values use `font-weight: 400`.
+- Confirmed Start a Project still uses the `iankriz08@gmail.com` project inquiry mailto generated in `template-parts/contact.php`.
+- Confirmed View My Work still links to `#work`.
+- Confirmed the footer still uses one semantic `<footer>` element.
+- Confirmed footer spacing and desktop grid were improved in `assets/css/main.css`.
+- Confirmed no fake social URLs were invented.
+- Confirmed no JavaScript or external libraries were added.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, and Testimonials files were not intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Footer Revision - Real Social Links and Inline SVG Icons
+
+### Files Changed
+
+- `footer.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Replaced placeholder footer social links with real links:
+  - LinkedIn: `https://www.linkedin.com/in/kriztianbeltran/?skipRedirect=true`
+  - Facebook: `https://www.facebook.com/nomadkriztian`
+  - TikTok: `https://www.tiktok.com/@zirk_1208`
+  - WhatsApp: `https://wa.me/639173146983`
+- Added WhatsApp contact number under the footer contact details:
+  - `+63 917 314 6983`
+- Kept footer email as `iankriz08@gmail.com`.
+- Added small inline SVG icons before each social/contact label.
+- Marked SVG icon wrappers with `aria-hidden="true"`.
+- Added `target="_blank"` and `rel="noopener noreferrer"` to external social/contact links.
+- Added lightweight CSS for social icon sizing, alignment, wrapping, and hover color.
+- Added no JavaScript, image icons, Font Awesome, or external icon libraries.
+
+### Verification Performed
+
+- Confirmed the LinkedIn link uses the real requested URL.
+- Confirmed the Facebook link uses the real requested URL.
+- Confirmed the TikTok link uses the real requested URL.
+- Confirmed WhatsApp links use `https://wa.me/639173146983`.
+- Confirmed footer social/contact links include inline SVG icons.
+- Confirmed no `href="#"` placeholder social links remain in `footer.php`.
+- Confirmed no Font Awesome or external icon library references were added.
+- Confirmed no JavaScript was added.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, Testimonials, and Contact CTA layout were not intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Footer Contact/Social Polish - Spacing and Contact Icons
+
+### Files Changed
+
+- `footer.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Reworked the footer contact area into three consistent icon/text rows:
+  - email
+  - WhatsApp number
+  - location
+- Added an inline SVG email icon.
+- Kept the inline SVG WhatsApp icon in the contact area.
+- Added an inline SVG location pin icon for the address row.
+- Removed WhatsApp from the Social links list.
+- Kept Social links limited to:
+  - LinkedIn
+  - Facebook
+  - TikTok
+- Added clearer spacing between the contact details and the Social heading.
+- Improved contact/social icon alignment and spacing.
+- Kept all icons inline SVG with decorative wrappers marked `aria-hidden="true"`.
+- Added no JavaScript, image icons, Font Awesome, or external icon libraries.
+
+### Verification Performed
+
+- Confirmed WhatsApp was removed from the Social links list.
+- Confirmed WhatsApp remains only in the contact details.
+- Confirmed the address/location row has an inline SVG location icon.
+- Confirmed the email row has an inline SVG email icon.
+- Confirmed the WhatsApp row has an inline SVG WhatsApp icon.
+- Confirmed the Social area has additional spacing below the contact rows.
+- Confirmed Social links only include LinkedIn, Facebook, and TikTok.
+- Confirmed all Social links use the requested real URLs.
+- Confirmed no `href="#"` placeholder links remain in `footer.php`.
+- Confirmed no external icon library, image icons, or JavaScript were added.
+- Confirmed no Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, Testimonials, or Contact CTA section files were intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Footer Social Polish - Icon-Only Links
+
+### Files Changed
+
+- `footer.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Converted Footer Social links to icon-only links.
+- Removed visible LinkedIn, Facebook, and TikTok text labels from the Social list.
+- Added accessible `aria-label` values to each icon-only social link:
+  - `LinkedIn`
+  - `Facebook`
+  - `TikTok`
+- Kept the existing real social URLs.
+- Kept `target="_blank"` and `rel="noopener noreferrer"` on external social links.
+- Kept WhatsApp out of the Social links list.
+- Added circular icon button styling:
+  - 40px button size
+  - subtle border
+  - muted default icon color
+  - blue hover/focus border, icon color, glow, and background
+- Added no JavaScript, image icons, Font Awesome, or external icon libraries.
+
+### Verification Performed
+
+- Confirmed the Social links are icon-only.
+- Confirmed visible LinkedIn, Facebook, and TikTok text labels were removed from the Social list.
+- Confirmed each Social link has an accessible `aria-label`.
+- Confirmed Social links use the real requested URLs.
+- Confirmed WhatsApp is not in the Social links list.
+- Confirmed Social icons remain inline SVG.
+- Confirmed no external icon library, image icons, or JavaScript were added.
+- Confirmed no Header, Hero, Contact CTA, Footer brand column, Footer navigation column, Footer contact details, or other section files were intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Featured Work Thumbnail Polish
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Expanded the Featured Work visual placeholder areas so they fill the top width of each card more like portfolio thumbnail canvases.
+- Reworked the placeholder backgrounds with full-area dark blue gradients and subtle grid texture.
+- Enlarged and redistributed the abstract CSS-only shapes so they no longer feel like tiny floating objects.
+- Kept each Featured Work visual variation unique:
+  - Business Websites: wider browser-style frame with larger content blocks
+  - Landing Pages: taller central page mockup with wider internal blocks
+  - Branding Systems: wider brand board with larger mark/swatch shapes
+  - Social Media Creatives: larger post/grid block composition
+  - Print-Ready Layouts: larger flyer/document shape with internal layout marks
+  - Apparel & Merchandise Graphics: larger shirt/merch abstraction with supporting label/tag shape
+- Kept the visuals decorative and CSS-only.
+
+### Verification Performed
+
+- Confirmed the Featured Work section ID remains `work`.
+- Confirmed all six Featured Work cards remain.
+- Confirmed all six Featured Work tag lists remain.
+- Confirmed no real images were added to `template-parts/featured-work.php`.
+- Confirmed no fake screenshots, fake logos, fake client names, or readable fake UI text were added.
+- Confirmed Featured Work text content, card titles, tags, and section markup were not intentionally changed.
+- Confirmed CSS brace balance in `assets/css/main.css`.
+- Confirmed no Header, Hero, Business Problems, Services, Why Work With Me, Process, Testimonials, Contact, or Footer files were intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Featured Work Hard Fix - Full-Bleed Thumbnail Canvas
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Added a final Featured Work-only override block for true full-bleed thumbnail canvases.
+- Increased the visual area height to `min-block-size: clamp(12rem, 17vw, 15rem)`.
+- Ensured each visual area spans the full card width and touches the card top, left, and right edges.
+- Added full-area dark blue gradient backgrounds.
+- Added full-area grid texture with a soft mask so the entire thumbnail area feels designed.
+- Added full-area depth overlay using pseudo-elements.
+- Enlarged and redistributed internal CSS-only shapes so they no longer read as tiny floating mockups.
+- Kept all six visual variations unique:
+  - Business Websites
+  - Landing Pages
+  - Branding Systems
+  - Social Media Creatives
+  - Print-Ready Layouts
+  - Apparel & Merchandise Graphics
+- Kept the solution CSS-only with no images, fake screenshots, fake logos, readable fake UI text, fake clients, JavaScript, or external libraries.
+
+### Verification Performed
+
+- Confirmed Featured Work section ID remains `work`.
+- Confirmed Featured Work still has six cards.
+- Confirmed Featured Work still has six tag lists.
+- Confirmed the visual container remains outside `.featured-work__body`, so card body padding does not wrap the thumbnail area.
+- Confirmed no real images were added to `template-parts/featured-work.php`.
+- Confirmed no fake screenshots, fake logos, fake client names, or readable fake UI text were added.
+- Confirmed Featured Work text content, card titles, categories, descriptions, tags, and section markup were not intentionally changed.
+- Confirmed CSS brace balance in `assets/css/main.css`.
+- Confirmed no other homepage section files were intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Final Production QA - Homepage Ready Check
+
+### Files Changed
+
+- `inc/enqueue.php`
+- `inc/performance.php`
+- `BUILD_LOG.md`
+
+### What Was Checked
+
+- Verified approved homepage template order:
+  - Header
+  - Hero
+  - Business Problems
+  - Services
+  - Why Work With Me
+  - Process
+  - Featured Work
+  - Testimonials
+  - Contact
+  - Footer
+- Verified required anchors exist:
+  - `#work`
+  - `#solutions`
+  - `#services`
+  - `#process`
+  - `#testimonials`
+  - `#contact`
+- Verified key links:
+  - Header Start a Project -> `#contact`
+  - Hero Start a Project -> `#contact`
+  - Hero View Work -> `#work`
+  - Contact Start a Project mailto uses `iankriz08@gmail.com`
+  - Contact View My Work -> `#work`
+  - Footer email uses `mailto:iankriz08@gmail.com`
+  - Footer WhatsApp uses `https://wa.me/639173146983`
+  - Footer social links use the approved LinkedIn, Facebook, and TikTok URLs
+- Verified accessibility basics:
+  - one homepage H1
+  - one H2 in each main homepage section after Hero
+  - section `aria-labelledby` usage
+  - decorative icon wrappers use `aria-hidden="true"`
+  - social icon-only links have `aria-label`
+  - focus-visible styles exist for links/buttons
+  - mobile menu uses `aria-expanded`
+- Verified image basics:
+  - logo asset exists
+  - hero image asset exists
+  - testimonial image assets exist
+  - real images include alt text
+  - width and height attributes are present where used
+  - below-fold images use lazy loading
+  - images use async decoding where appropriate
+- Verified cleanup/performance basics:
+  - no external font or icon libraries detected
+  - no temporary CSS test rule detected
+  - no old hero panel/orbit/effects selectors detected
+  - no placeholder social `href="#"` links remain
+  - CSS brace balance is valid
+
+### What Was Fixed
+
+- Removed unused placeholder JavaScript files from the front-end enqueue list:
+  - `assets/js/faq.js`
+  - `assets/js/scroll.js`
+  - `assets/js/main.js`
+- Kept only the actual mobile navigation script enqueued:
+  - `assets/js/navigation.js`
+- Updated the performance defer handle list to match the remaining enqueued theme script.
+
+### Limitations
+
+- Live browser visual breakpoint testing could not be completed from this environment because the LocalWP URL/ports did not respond to HTTP checks.
+- Static responsive CSS checks were completed for the configured desktop/tablet/mobile breakpoints.
+- PHP lint was not run because the local shell does not currently expose a `php` executable.
+
+### Verification Performed
+
+- Confirmed no approved homepage copy was rewritten.
+- Confirmed no new sections were added.
+- Confirmed no approved sections were removed.
+- Confirmed no Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, Testimonials, Contact, or Footer templates were intentionally modified during this QA cleanup.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Contact Section Upgrade - Project Inquiry Form
+
+### Files Changed
+
+- `template-parts/contact.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Upgraded the Contact / Start a Project section into a visible project inquiry form section.
+- Added the exact Contact Form 7 shortcode:
+  - `[contact-form-7 id="9defb21" title="Portfolio Project Inquiry"]`
+- Updated Contact section copy:
+  - Eyebrow: `START A PROJECT`
+  - Heading: `Tell me what you’re building. I’ll help you turn it into a clear, polished creative solution.`
+  - Supporting copy: `Share a few details about your website, brand, design, or creative project so I can understand what you need and recommend the best next step.`
+- Reworked Contact layout:
+  - Left column: intro copy and contact details
+  - Right column: Project Inquiry form card
+- Kept contact details visible:
+  - Email: `iankriz08@gmail.com`
+  - WhatsApp: `+63 917 314 6983`
+  - Location: `Quezon City, Metro Manila, Philippines 1121`
+- Added form card title and helper text.
+- Styled Contact Form 7 output inside `.contact-section` for the approved dark premium visual system.
+- Added scoped styles for:
+  - `.wpcf7`
+  - `.wpcf7-form`
+  - `.wpcf7-form label`
+  - `.wpcf7 input[type="text"]`
+  - `.wpcf7 input[type="email"]`
+  - `.wpcf7 input[type="tel"]`
+  - `.wpcf7 select`
+  - `.wpcf7 textarea`
+  - `.wpcf7 input[type="submit"]`
+  - `.wpcf7-not-valid-tip`
+  - `.wpcf7-response-output`
+- Kept labels visible, focus states visible, validation messages readable, and response output visible.
+- Added no JavaScript, popup, modal, external library, or fake form behavior.
+
+### Verification Performed
+
+- Confirmed `template-parts/contact.php` contains the exact Contact Form 7 shortcode.
+- Confirmed Header Start a Project still links to `#contact`.
+- Confirmed Hero Start a Project still links to `#contact`.
+- Confirmed no popup or modal markup/CSS was added.
+- Confirmed the email link uses `mailto:iankriz08@gmail.com`.
+- Confirmed the WhatsApp link uses `https://wa.me/639173146983`.
+- Confirmed Contact Form 7 fields are styled for the dark premium theme.
+- Confirmed Contact Form 7 validation and response message selectors remain visible and styled.
+- Confirmed no JavaScript or external libraries were added.
+- Confirmed CSS brace balance in `assets/css/main.css`.
+- Confirmed no Header, Hero, Business Problems, Services, Why Work With Me, Process, Featured Work, Testimonials, or Footer files were intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+## 2026-07-08: Combined Revision - Process Copy and Featured Work Polish
+
+### Files Changed
+
+- `template-parts/process.php`
+- `template-parts/featured-work.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Updated Process copy to use first-person singular language:
+  - `We clarify...` changed to `I clarify...`
+  - `We review...` changed to `I review...`
+- Added `visual` modifier keys to the six Featured Work items.
+- Added modifier classes to the Featured Work placeholder element so each card can have a distinct CSS-only visual rhythm.
+- Added CSS-only placeholder variations for:
+  - Business Websites: browser-style frame with larger hero/content blocks.
+  - Landing Pages: tall landing page layout with headline/CTA/section strip shapes.
+  - Branding Systems: brand board style with mark, swatches, and type-line abstraction.
+  - Social Media Creatives: social post grid abstraction.
+  - Print-Ready Layouts: document/flyer layout abstraction.
+  - Apparel & Merchandise Graphics: shirt/merch silhouette abstraction.
+- Slightly reduced the Featured Work visual area with `block-size: clamp(10rem, 15vw, 13rem)`.
+- Slightly tightened Featured Work card body padding.
+- Added a subtle hover/focus-within border enhancement to Featured Work cards.
+
+### Verification Performed
+
+- Confirmed Process copy now uses first-person singular language.
+- Confirmed no `We`, `we`, `our`, or `us` language remains in `template-parts/process.php`.
+- Confirmed the Process section ID remains `process`.
+- Confirmed the Process data still contains six steps and step numbers `01` through `06`.
+- Confirmed the Featured Work section ID remains `work`.
+- Confirmed Featured Work still contains six project cards.
+- Confirmed each Featured Work item has a CSS-only visual modifier.
+- Confirmed placeholders remain decorative, CSS-only, and do not use image files.
+- Confirmed no fake screenshots, fake logos, fake client names, or fake results were added.
+- Confirmed no JavaScript files, external libraries, or new image assets were added.
+- Confirmed Header, Hero, Business Problems, Services, and Why Work With Me files were not intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 9 - Client Success / Testimonials Section.
+
+## 2026-07-08: Sprint 8 - Featured Projects / Work Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/featured-work.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the Featured Work section immediately after the Process section on the homepage.
+- Created `template-parts/featured-work.php`.
+- Added the section ID `work`.
+- Added one clear section H2:
+  - `Selected creative work across websites, branding, and digital design.`
+- Added the approved eyebrow and supporting copy.
+- Added six featured work cards:
+  - Business Websites
+  - Landing Pages
+  - Branding Systems
+  - Social Media Creatives
+  - Print-Ready Layouts
+  - Apparel & Merchandise Graphics
+- Added category labels, descriptions, and semantic tag lists for each card.
+- Added CSS-only decorative visual placeholder areas at the top of each card.
+- Added a dark premium portfolio-style grid in `assets/css/main.css`.
+- Added a 3-column desktop grid, 2-column tablet grid, and 1-column mobile stack.
+- Kept the section lightweight with no JavaScript, images, external libraries, fake screenshots, fake logos, fake client names, or fake results.
+
+### Verification Performed
+
+- Read the requested project/design docs before implementation.
+- Confirmed `front-page.php` loads `template-parts/featured-work` immediately after `template-parts/process`.
+- Confirmed the section uses `id="work"` and `aria-labelledby`.
+- Confirmed there is one H2 in `template-parts/featured-work.php`.
+- Confirmed the featured work data contains six titles, six categories, six descriptions, and six tag arrays.
+- Confirmed cards render as `article` elements from the six-item featured work array.
+- Confirmed each card includes a decorative `.featured-work__visual` placeholder with `aria-hidden="true"`.
+- Confirmed the visual placeholders are CSS-only and do not use image files.
+- Confirmed tags are rendered as semantic `ul` / `li` lists.
+- Confirmed no JavaScript files were edited or added.
+- Confirmed no external libraries, new image assets, fake screenshots, fake logos, fake client names, or fake results were added.
+- Confirmed Header, Hero, Business Problems, Services, Why Work With Me, and Process files were not intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+- Could not run PHP lint because the local shell does not have a `php` executable available.
+
+### Recommended Next Sprint
+
+- Sprint 9 - Client Success / Testimonials Section.
+
+## 2026-07-08: Sprint 7 Process Section Real Fix - Clean Timeline Rail
+
+### Files Changed
+
+- `template-parts/process.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Removed the failed inside-card badge connector approach.
+- Removed the active connector CSS for:
+  - `.process-section__number::after`
+  - `.process-section__steps::before`
+  - `.process-section__steps::after`
+  - `.process-section__step::before`
+- Split the six process steps into two rendered rows using `array_chunk( $process_steps, 3 )`.
+- Added a decorative `.process-section__rail` above each process row.
+- Added three decorative rail dots per row, aligned to the three desktop card columns.
+- Kept the cards below the rails so connector lines no longer cross card titles or body text.
+- Kept mobile clean by hiding `.process-section__rail` by default and only displaying it at the desktop breakpoint.
+- Kept the existing process content, six steps, step numbers, and section ID unchanged.
+
+### Verification Performed
+
+- Confirmed all inside-card connector lines were removed from active Process CSS.
+- Confirmed `.process-section__number::after` is no longer used for connectors.
+- Confirmed `.process-section__steps::before` and `.process-section__steps::after` are no longer used for connectors.
+- Confirmed `.process-section__step::before` is no longer used for connectors.
+- Confirmed the timeline rail appears above each rendered process row on desktop.
+- Confirmed each rail has three blue dot spans aligned with the three card columns.
+- Confirmed no line crosses card title or body text.
+- Confirmed the process data still contains six steps.
+- Confirmed step numbers `01`, `02`, `03`, `04`, `05`, and `06` remain.
+- Confirmed mobile remains clean because rails are hidden below the desktop breakpoint.
+- Confirmed Header, Hero, Business Problems, Services, and Why Work With Me files were not intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 8 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 7 Final Tiny Fix - Longer Badge Connector Lines
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Increased the desktop badge-to-badge connector line width from `clamp(9rem, 16vw, 15rem)` to `clamp(13rem, 20vw, 20rem)`.
+- Kept the connector attached to `.process-section__number::after`.
+- Kept no outgoing connector after every third step, so `03` and `06` remain endpoints.
+- Kept the mobile connector hide rule unchanged.
+
+### Verification Performed
+
+- Confirmed the section ID remains `process`.
+- Confirmed the process data still contains six steps.
+- Confirmed step numbers `01`, `02`, `03`, `04`, `05`, and `06` remain.
+- Confirmed badge connector width now uses `clamp(13rem, 20vw, 20rem)`.
+- Confirmed no connector appears after `03` or `06`.
+- Confirmed mobile connector lines remain disabled below `900px`.
+- Confirmed no content, layout structure, JavaScript, images, or external assets were changed.
+
+### Recommended Next Sprint
+
+- Sprint 8 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 7 Process Connector Fix - Badge-to-Badge Lines
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Replaced the old wrapper-level Process connector lines with badge-attached connector lines.
+- Removed the active `.process-section__steps::before`, `.process-section__steps::after`, and `.process-section__step::before` connector rules.
+- Added desktop-only connector lines from `.process-section__number::after`.
+- Applied connectors only to steps that are not the last item in a row:
+  - `01` connects toward `02`.
+  - `02` connects toward `03`.
+  - `04` connects toward `05`.
+  - `05` connects toward `06`.
+- Ensured `03` and `06` do not output outgoing connector lines.
+- Updated process steps to keep overflow visible so badge connectors can extend between cards.
+- Strengthened the number badges as timeline markers with a clearer blue border, blue surface, and subtle glow.
+- Added a mobile rule to disable all badge connector lines below `900px`.
+
+### Verification Performed
+
+- Confirmed the section ID remains `process`.
+- Confirmed the process data still contains six steps.
+- Confirmed step numbers `01`, `02`, `03`, `04`, `05`, and `06` remain.
+- Confirmed old wrapper connector selectors are no longer present in active CSS.
+- Confirmed connector lines are attached to `.process-section__number::after`.
+- Confirmed connector lines are disabled for every third step, so `03` and `06` have no outgoing connector.
+- Confirmed mobile has no connector lines through the `max-width: 899px` media query.
+- Confirmed no JavaScript files, images, animation libraries, or external assets were added.
+- Confirmed Header, Hero, Business Problems, Services, and Why Work With Me files were not intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 8 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 7 Final Process Connector Placement Polish
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Moved the Process connector lines higher so they align with the numbered badges instead of running through card titles or body text.
+- Updated the top row connector to `top: 2.45rem`.
+- Updated the second row connector to `top: calc(50% + 2.45rem)`.
+- Shortened the row connector lines from `8%` side offsets to `11%` side offsets.
+- Moved the per-step connector detail to the same `2.45rem` marker height.
+- Kept the connector treatment desktop-only inside the `min-width: 900px` media query.
+- Kept the cards and number badges layered above the connector line.
+
+### Verification Performed
+
+- Confirmed the section ID remains `process`.
+- Confirmed the process data still contains six steps.
+- Confirmed step numbers `01`, `02`, `03`, `04`, `05`, and `06` remain.
+- Confirmed connector lines now align with the number badge zone instead of the text area.
+- Confirmed mobile remains clean because connector rules are scoped to desktop.
+- Confirmed no JavaScript files, images, animation libraries, or external assets were added.
+- Confirmed Header, Hero, Business Problems, Services, and Why Work With Me files were not intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 8 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 7 Stronger Process Visual Polish
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Strengthened the Process section timeline treatment so it reads less like a standard card grid.
+- Added a more visible premium desktop connector line across the top row.
+- Added a second subtle desktop connector line for the lower row.
+- Increased the between-card flow detail with stronger blue/dark gradient connector rules.
+- Kept all connector details inside the desktop `min-width: 900px` media query so mobile stays clean.
+- Made cards sit above the connector line with existing z-index layering.
+- Made the number badges feel more like timeline markers with a cleaner blue radial surface, outline, and outer glow.
+- Slightly reduced card padding and tightened internal spacing.
+- Added a lightweight hover/focus-within card polish with a softer blue border and darker premium surface.
+
+### Verification Performed
+
+- Confirmed the section ID remains `process`.
+- Confirmed the process data still contains six steps.
+- Confirmed step numbers `01`, `02`, `03`, `04`, `05`, and `06` remain.
+- Confirmed desktop connector details are present through `.process-section__steps::before`, `.process-section__steps::after`, and `.process-section__step::before`.
+- Confirmed connector details are scoped inside the desktop media query.
+- Confirmed no JavaScript files, images, animation libraries, or external assets were added.
+- Confirmed Header, Hero, Business Problems, Services, and Why Work With Me files were not intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 8 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 7 Micro Polish - Process Section
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Refined the Process section to feel more like a premium timeline instead of a standard card grid.
+- Kept the 3-column by 2-row desktop layout.
+- Improved the desktop-only connector treatment:
+  - Kept the subtle wrapper line.
+  - Added faint per-step connector lines between cards on desktop.
+  - Hid connectors at the end of each desktop row.
+- Reduced visual heaviness of the process cards with softer borders, slightly lower surface opacity, and slightly tighter padding.
+- Made the numbered circles smaller and cleaner with a subtle blue outline/glow.
+- Tightened the vertical spacing inside each process card.
+- Kept mobile clean by limiting the connector details to the desktop media query.
+
+### Verification Performed
+
+- Confirmed the section ID remains `process`.
+- Confirmed the process data still contains six steps.
+- Confirmed step numbers `01`, `02`, `03`, `04`, `05`, and `06` remain.
+- Confirmed desktop connector details are CSS-only and scoped inside the `min-width: 900px` media query.
+- Confirmed no JavaScript files, images, animation libraries, or external assets were added.
+- Confirmed Header, Hero, Business Problems, Services, and Why Work With Me files were not intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 8 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 7 - Process Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/process.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the Process section immediately after the Why Work With Me section on the homepage.
+- Created `template-parts/process.php`.
+- Added the section ID `process`.
+- Added one clear section H2:
+  - `A clear creative process from idea to polished execution.`
+- Added the approved eyebrow and supporting copy.
+- Added six process steps:
+  - Discover
+  - Plan
+  - Design
+  - Build
+  - Refine
+  - Launch & Support
+- Added visible step numbers `01` through `06`.
+- Used a semantic ordered list with article content inside each step.
+- Added responsive dark premium styling in `assets/css/main.css`.
+- Added a lightweight 3-column desktop, 2-column tablet, and 1-column mobile layout.
+- Added a subtle desktop connector line using CSS only.
+- Kept the section lightweight with no JavaScript, no images, no icons, and no external libraries.
+
+### Verification Performed
+
+- Read the requested project/design docs before implementation.
+- Confirmed `front-page.php` loads `template-parts/process` immediately after `template-parts/why-work-with-me`.
+- Confirmed the section uses `id="process"` and `aria-labelledby`.
+- Confirmed there is one H2 in `template-parts/process.php`.
+- Confirmed the process data contains six step titles and six descriptions.
+- Confirmed visible step numbers `01`, `02`, `03`, `04`, `05`, and `06` exist.
+- Confirmed no JavaScript files were edited or added.
+- Confirmed no images, new assets, animation libraries, or external libraries were added.
+- Confirmed Header, Hero, Business Problems, Services, and Why Work With Me template files were not intentionally modified.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+- Could not run PHP lint because the local shell does not have a `php` executable available.
+
+### Recommended Next Sprint
+
+- Sprint 8 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 6 - Why Work With Me Section
+
+### Files Changed
+
+- `front-page.php`
+- `template-parts/why-work-with-me.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Implemented
+
+- Added the Why Work With Me section immediately after the Services section on the homepage.
+- Created `template-parts/why-work-with-me.php`.
+- Added the section ID `about`.
+- Added one clear section H2:
+  - `A creative partner who understands both design and business.`
+- Added the approved eyebrow and supporting copy.
+- Added four main partner-positioning points:
+  - Strategy before visuals
+  - Design and development mindset
+  - Consistent creative direction
+  - Practical execution
+- Added the optional side highlight panel for business-owner creative support needs.
+- Added inline SVG outline icons for all four main points.
+- Added responsive dark premium styling in `assets/css/main.css`.
+- Used a two-column desktop layout that differs from the previous grid-heavy sections while staying aligned with the approved visual system.
+- Kept the section CSS lightweight with no JavaScript, no images, and no external libraries.
+
+### Verification Performed
+
+- Read the requested project/design docs before implementation.
+- Confirmed `front-page.php` loads `template-parts/why-work-with-me` immediately after `template-parts/services`.
+- Confirmed the section uses `id="about"` and `aria-labelledby`.
+- Confirmed there is one H2 in `template-parts/why-work-with-me.php`.
+- Confirmed the point data contains four titles and four descriptions.
+- Confirmed feature points render as `article` elements from the four-item point array.
+- Confirmed icons are inline SVG output inside an `aria-hidden="true"` wrapper.
+- Confirmed the optional side highlight panel was implemented with a semantic list.
+- Confirmed no JavaScript files were edited or added.
+- Confirmed this sprint did not edit `header.php`, `template-parts/hero.php`, `template-parts/business-problems.php`, or `template-parts/services.php`.
+- Confirmed no WordPress core, plugin, `wp-admin`, `wp-includes`, or other theme files were intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 7 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Sprint 6 Micro Polish - Why Work With Me Section
+
+### Files Changed
+
+- `template-parts/why-work-with-me.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Changed the side highlight panel heading from:
+  - `Creative support for business owners who need:`
+  - to `Ideal for business owners who need:`
+- Slightly reduced the visual weight of the section heading by using a lighter `650` font weight and a tighter max width.
+- Slightly reduced the desktop heading size from `2.5rem` to `2.375rem`.
+- Tightened spacing inside the stacked feature cards.
+- Made the side highlight panel feel lighter and more premium with softer blue tinting, a subtler border, and reduced padding.
+- Kept the existing two-column desktop layout, four main points, side highlight list, and inline SVG outline icons.
+
+### Verification Performed
+
+- Confirmed the section ID remains `about`.
+- Confirmed the section still has one H2.
+- Confirmed the point data still contains four main points.
+- Confirmed the side highlight panel remains with the same five list items.
+- Confirmed icons remain inline SVG and marked `aria-hidden="true"`.
+- Confirmed no JavaScript files, images, animations, or external libraries were added.
+- Confirmed Header, Hero, Business Problems, and Services files were not intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 7 - Featured Work / Case Studies Section.
+
+## 2026-07-08: Hero Composite Resize and Sprint 5 Services Micro Polish
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Added final `main.css` overrides for the new composite hero image.
+- Increased the desktop hero image presentation with wider responsive widths.
+- Added a desktop media container min-height so the image sits larger on the right side.
+- Bottom-aligned the hero media with flex alignment.
+- Reduced the existing CSS glow layer opacity so it does not fight the composited image glow.
+- Kept the hero image undistorted with `height: auto` and `object-fit: contain`.
+- Added mobile overrides so the hero image returns to a contained, non-shifted layout.
+- Applied Services micro-polish:
+  - Reduced service card spacing slightly.
+  - Tightened service description line-height.
+  - Reduced includes top spacing to `1.25rem`.
+  - Tightened includes list gap to `0.5rem`.
+
+### Verification Performed
+
+- Confirmed the hero still references `assets/images/hero-kriztian-beltran.png`.
+- Confirmed no `hero-bg-effects` image is referenced in active hero markup/CSS.
+- Confirmed no `.hero-section__visual-effects`, `.hero-section__screen-panels`, `.hero-section__screen-panel`, `.hero-section__line-effects`, or `.hero-section__line` selectors were reintroduced in active hero markup/CSS.
+- Confirmed the hero image has larger desktop CSS widths and remains positioned above the glow with `z-index: 3`.
+- Confirmed the image is not distorted by CSS because width is responsive and height remains auto.
+- Confirmed six Services cards remain in the service data.
+- Confirmed Services includes lists remain semantic `ul` / `li` markup.
+- Confirmed the Services section ID remains `services`.
+- Confirmed the Business Problems data still contains six card titles.
+- Confirmed no Header, Hero text, Business Problems content, Services content, navigation labels, JavaScript, image assets, WordPress core, plugins, or other themes were intentionally modified.
+
+### Recommended Next Sprint
+
+- Sprint 6 - Why Work With Me Section.
