@@ -56,16 +56,22 @@ $why_work_points = array(
 				<?php endforeach; ?>
 			</div>
 
-			<figure class="why-work__image-panel">
-				<img
-					src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/why-work-with-me copy.webp' ); ?>"
-					alt="<?php esc_attr_e( 'Creative strategy workspace and design presentation for Kriztian Beltran portfolio', 'kriztian-portfolio' ); ?>"
-					width="1024"
-					height="1457"
-					loading="lazy"
-					decoding="async"
-				>
-			</figure>
+			<aside class="why-work__fit-panel" aria-labelledby="why-work-fit-title">
+				<span class="why-work__fit-accent" aria-hidden="true"></span>
+				<h3 id="why-work-fit-title" class="why-work__fit-title">
+					<?php esc_html_e( 'Ideal for businesses that need:', 'kriztian-portfolio' ); ?>
+				</h3>
+				<p class="why-work__fit-copy">
+					<?php esc_html_e( 'Practical creative support for businesses that need design, web, and brand assets to work together.', 'kriztian-portfolio' ); ?>
+				</p>
+				<ul class="why-work__fit-list">
+					<li><?php esc_html_e( 'A stronger website presence', 'kriztian-portfolio' ); ?></li>
+					<li><?php esc_html_e( 'Better branding consistency', 'kriztian-portfolio' ); ?></li>
+					<li><?php esc_html_e( 'Cleaner marketing materials', 'kriztian-portfolio' ); ?></li>
+					<li><?php esc_html_e( 'WordPress design and updates', 'kriztian-portfolio' ); ?></li>
+					<li><?php esc_html_e( 'A creative partner who understands execution', 'kriztian-portfolio' ); ?></li>
+				</ul>
+			</aside>
 		</div>
 	</div>
 </section>

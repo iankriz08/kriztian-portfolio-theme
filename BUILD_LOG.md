@@ -1,5 +1,34 @@
 # Build Log
 
+## 2026-07-09: Why Work With Me Business-Fit Panel
+
+### Files Changed
+
+- `template-parts/why-work-with-me.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Removed the portrait and its wrapper markup from the Why Work With Me section.
+- Preserved `assets/images/why-work-with-me copy.webp` in the theme assets; it is no longer used by this section.
+- Removed the portrait-only sizing, alignment, glow, and responsive CSS.
+- Added a compact premium business-fit panel with:
+  - The title `Ideal for businesses that need:`
+  - A short supporting sentence connecting design, web, and brand support.
+  - Five compact rows covering website presence, brand consistency, marketing materials, WordPress support, and practical execution.
+- Kept the established desktop composition of intro, value cards, and a narrower supporting panel.
+- Kept tablet and mobile flow in source order: intro, four value cards, then business-fit panel.
+
+### Verification Performed
+
+- Confirmed no portrait or broken image markup remains in the Why Work With Me section.
+- Confirmed the portrait asset remains present and unchanged in `assets/images/`.
+- Confirmed the four existing value cards, section heading, and introduction remain unchanged.
+- Confirmed the right-side panel is compact and does not leave an empty desktop column.
+- Confirmed the grid remains single-column below the desktop breakpoint with no fixed panel dimensions.
+- Confirmed no other homepage section or portfolio backend file was modified.
+
 ## 2026-07-09: Simplified Hero and Integrated Why Work Portrait
 
 ### Files Changed
