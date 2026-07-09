@@ -1,5 +1,39 @@
 # Build Log
 
+## 2026-07-09: Full Responsive Homepage QA
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### Viewports Checked
+
+- Mobile: `360px`, `375px`, `390px`, `430px`
+- Tablet: `768px`, `820px`, `1024px`
+- Laptop/Desktop: `1280px`, `1366px`, `1440px`, `1536px`, `1920px`
+- Breakpoint transitions: `400px`, `420px`, `421px`, `600px`, `899px`, `900px`, `1179px`, `1180px`
+
+### Issues Found and Fixed
+
+- Found a sharp Hero headline jump at `421px`: the title changed from `36px` to `52px`, making the headline disproportionately tall.
+- Replaced the abrupt mobile title sizing with a fluid clamp from `36px` to `52px`.
+- Smoothed the mobile Hero image width across the same range instead of jumping from `320px` to `380px`.
+- Found the two-column Hero too cramped immediately at the `900px` breakpoint, where the headline became over `425px` tall.
+- Added a `900px`–`1023px` Hero refinement with a wider text column, smaller `48px` title, tighter column gap, and controlled image positioning.
+
+### Verification Performed
+
+- Confirmed no horizontal page overflow at all requested mobile, tablet, laptop, and desktop widths.
+- Confirmed mobile cards stack to one column and tablet card grids use two columns where appropriate.
+- Confirmed the Process, Featured Work, Services, Business Problems, and Testimonials grids transition cleanly to their desktop layouts.
+- Confirmed Contact fields stay within the form card and the exact Contact Form 7 shortcode and field markup remain unchanged.
+- Confirmed footer copyright uses a safe `20px` gutter through tablet widths.
+- Confirmed the iPad/1024px header remains compact and vertically centered.
+- Confirmed Work is not active at the top of the homepage and only one navigation link receives the scroll state.
+- Confirmed Featured Work hover behavior and reduced-motion overrides remain present.
+- Confirmed images retain their existing object-fit behavior and no content or backend logic was changed.
+
 ## 2026-07-09: Responsive Header and Footer Spacing
 
 ### Files Changed
