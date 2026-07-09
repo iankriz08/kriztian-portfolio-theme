@@ -687,6 +687,19 @@ body.menu-open {
 	}
 }
 
+@media (min-width: 1024px) and (max-width: 1179px) and (min-height: 1000px) {
+	.hero-section__inner {
+		align-items: start;
+		min-height: auto;
+		padding-block: clamp(3.5rem, 6vh, 5rem) clamp(4rem, 7vh, 5.5rem);
+	}
+
+	.hero-section__content,
+	.hero-section__media {
+		align-self: start;
+	}
+}
+
 /* Sprint 6 - Why Work With Me */
 .why-work {
 	background:

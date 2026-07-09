@@ -1,5 +1,34 @@
 # Build Log
 
+## 2026-07-09: iPad Pro Hero Vertical Spacing
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### Root Cause
+
+- At `1024px × 1366px`, the base desktop Hero rule applied `min-height: calc(100svh - var(--site-header-height))` and vertically centered both columns.
+- The resulting Hero inner wrapper was `1288px` tall, placing the content approximately `337px` below the header.
+- The earlier tablet refinement ended at `1023px`, so iPad Pro portrait inherited the full desktop vertical-centering behavior.
+
+### What Was Updated
+
+- Added a targeted `1024px`–`1179px` and `min-height: 1000px` media query for portrait-oriented tablets.
+- Removed the viewport-based minimum height only within that range.
+- Top-aligned the Hero text and portrait columns.
+- Added controlled responsive top and bottom padding to preserve premium breathing room.
+- Kept the existing two-column layout, Hero text, CTAs, trust row, and image sizing unchanged.
+
+### Verification Performed
+
+- Checked `1024px × 1366px`: reduced the excessive header-to-content gap while keeping text and portrait balanced.
+- Checked `820px × 1180px` and `768px × 1024px`: existing stacked tablet behavior remains unchanged.
+- Checked `1280px × 720px` and `1440px × 900px`: desktop rules remain unchanged.
+- Confirmed no horizontal overflow or content overlap.
+- Confirmed no Header markup, Hero content, other section, backend logic, or Contact Form 7 code was modified.
+
 ## 2026-07-09: Full Responsive Homepage QA
 
 ### Files Changed
