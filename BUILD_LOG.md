@@ -1,5 +1,51 @@
 # Build Log
 
+## 2026-07-10: Portfolio Archive and Project Layout Polish
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Polished the `/work/` archive spacing so the hero and category filter pills have clearer sticky-header clearance.
+- Reduced excess vertical spacing in work category pages, especially for one-project categories.
+- Improved portfolio card consistency with:
+  - `4 / 3` media areas.
+  - `object-fit: cover` project thumbnails.
+  - Equal-height card structure.
+  - Consistent spacing for title, excerpt, and `View Project` link.
+- Controlled single project featured image sizing:
+  - Kept the image inside the content container.
+  - Capped desktop image height around `680px`.
+  - Preserved image proportions with centered, non-distorted display.
+- Tightened spacing between the single project hero, featured image, details, content cards, and CTA.
+- Improved mobile single project spacing and made the CTA button comfortable full-width on small screens.
+
+### Verification Performed
+
+- Confirmed `/work/` displays six portfolio cards.
+- Confirmed `/work-category/landing-pages/` displays one project card with reduced hero-to-grid spacing.
+- Confirmed a single project page renders Project Details and a controlled featured image.
+- Checked responsive behavior at:
+  - `390px`
+  - `430px`
+  - `768px`
+  - `820px`
+  - `1024px`
+  - `1280px`
+  - `1440px`
+- Confirmed no horizontal overflow in the checked archive, category, and single project pages.
+- Confirmed portfolio card media areas render at a consistent `4 / 3` ratio.
+- Confirmed single project featured image remains undistorted and caps at `680px` on desktop.
+- Confirmed no portfolio CPT registration, taxonomy registration, ACF field groups, project database content, admin content, Contact Form 7, homepage sections, footer content, WordPress core, plugins, or uploads were modified.
+
+### Notes
+
+- This pass was CSS-only aside from the build log.
+- Project content and temporary duplicate images were left unchanged as requested.
+
 ## 2026-07-09: Portfolio Category Image Asset Preparation
 
 ### Files Changed
