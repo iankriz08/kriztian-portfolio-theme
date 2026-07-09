@@ -1,5 +1,23 @@
 # Build Log
 
+## 2026-07-09: Portfolio Category Image Asset Preparation
+
+### Files Changed
+
+- `assets/images/portfolio/categories/README.md`
+- `BUILD_LOG.md`
+
+### What Was Prepared
+
+- Created the `assets/images/portfolio/categories/` folder.
+- Documented the six intended Featured Work category thumbnail filenames.
+- Documented the recommended 1600 x 1200 px, 4:3, WebP image specification.
+- Added guidance for a dark premium mockup style using anonymized or conceptual visuals only.
+- Explicitly excluded fake client logos and fake brand claims.
+- Confirmed no images were generated, added, or automatically assigned.
+- Confirmed final images will be uploaded and selected through the WordPress Admin Work Category ACF fields.
+- Confirmed no homepage layout or portfolio backend logic was modified.
+
 ## 2026-07-09: Surface Pro and Tablet Portrait Hero Spacing
 
 ### Files Changed
