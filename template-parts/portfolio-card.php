@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $project_id        = get_the_ID();
 $first_category   = kriztian_portfolio_get_first_work_category( $project_id );
-$thumbnail_label  = kriztian_portfolio_get_project_field( 'thumbnail_label', $project_id );
 $thumbnail_style  = kriztian_portfolio_get_project_field( 'thumbnail_style', $project_id, 'standard' );
 $short_description = kriztian_portfolio_get_project_field( 'short_description', $project_id );
 
@@ -51,10 +50,6 @@ if ( ! $short_description ) {
 				<a class="portfolio-card__category" href="<?php echo esc_url( get_term_link( $first_category ) ); ?>">
 					<?php echo esc_html( $first_category->name ); ?>
 				</a>
-			<?php endif; ?>
-
-			<?php if ( $thumbnail_label ) : ?>
-				<span class="portfolio-card__label"><?php echo esc_html( $thumbnail_label ); ?></span>
 			<?php endif; ?>
 		</div>
 

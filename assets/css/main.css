@@ -3163,8 +3163,7 @@ body.menu-open {
 	margin-block-end: var(--space-3);
 }
 
-.portfolio-card__category,
-.portfolio-card__label {
+.portfolio-card__category {
 	color: var(--color-brand-primary);
 	font-size: 0.72rem;
 	font-weight: 700;
@@ -3172,10 +3171,6 @@ body.menu-open {
 	line-height: 1;
 	text-decoration: none;
 	text-transform: uppercase;
-}
-
-.portfolio-card__label {
-	color: rgba(185, 194, 208, 0.78);
 }
 
 .portfolio-card__title {

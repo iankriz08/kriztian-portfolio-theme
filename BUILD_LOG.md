@@ -1,5 +1,27 @@
 # Build Log
 
+## 2026-07-10: Portfolio Card Label Cleanup
+
+### Files Changed
+
+- `template-parts/portfolio-card.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Simplified portfolio card meta output so frontend cards display only the main Work Category label.
+- Removed the visible Thumbnail Label / project label output from portfolio cards.
+- Removed unused `.portfolio-card__label` CSS since the second label is no longer displayed.
+- Kept the portfolio card layout and spacing clean with a single label.
+
+### Verification Performed
+
+- Confirmed `thumbnail_label` is no longer referenced in `template-parts/portfolio-card.php`.
+- Confirmed `.portfolio-card__label` is no longer used in `assets/css/main.css`.
+- Confirmed the Thumbnail Label ACF field remains registered in `inc/portfolio.php`.
+- Confirmed no portfolio CPT registration, taxonomy registration, ACF field groups, ACF values, project content, database content, homepage sections, Header, Footer, Contact Form 7, WordPress core, plugins, or uploads were modified.
+
 ## 2026-07-10: Portfolio Archive and Project Layout Polish
 
 ### Files Changed
