@@ -687,7 +687,7 @@ body.menu-open {
 	}
 }
 
-@media (min-width: 1024px) and (max-width: 1179px) and (min-height: 1000px) {
+@media (min-width: 900px) and (max-width: 1179px) and (min-height: 1000px) {
 	.hero-section__inner {
 		align-items: start;
 		min-height: auto;

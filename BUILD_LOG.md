@@ -1,5 +1,32 @@
 # Build Log
 
+## 2026-07-09: Surface Pro and Tablet Portrait Hero Spacing
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### Root Cause
+
+- The portrait-tablet Hero spacing override began at `1024px`, leaving widths from `900px` through `1023px` on the desktop viewport-height and vertical-centering rules.
+- At `912px × 1368px`, the Hero inner wrapper was `1290px` tall and placed the content approximately `356px` below the header.
+
+### What Was Updated
+
+- Extended the existing portrait-tablet Hero override to the complete `900px`–`1179px` range when viewport height is at least `1000px`.
+- Kept the existing narrower-tablet column proportions and `48px` title treatment from `900px` through `1023px`.
+- Removed viewport-height centering and top-aligned both Hero columns throughout the tablet portrait range.
+- Preserved the two-column layout, Hero copy, CTAs, trust row, and portrait asset.
+
+### Verification Performed
+
+- Checked `912px × 1368px`, `1024px × 1366px`, and `900px × 1200px`.
+- Checked `820px × 1180px` remains on the existing stacked tablet layout.
+- Checked `1280px × 720px` and `1440px × 900px` remain outside the portrait-tablet override.
+- Confirmed no horizontal overflow, content overlap, or console errors.
+- Confirmed no Header, other homepage section, backend logic, or Contact Form 7 code was changed.
+
 ## 2026-07-09: iPad Pro Hero Vertical Spacing
 
 ### Files Changed
