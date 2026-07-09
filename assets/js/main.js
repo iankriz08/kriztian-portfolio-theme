@@ -11,10 +11,26 @@
 	}
 
 	var links = Array.prototype.slice.call(
-		navigation.querySelectorAll('.main-navigation__link[href^="#"]')
+		navigation.querySelectorAll('.main-navigation__link')
 	);
+
+	function getSectionId(link) {
+		var explicitTarget = link.getAttribute('data-section-target');
+
+		if (explicitTarget) {
+			return explicitTarget;
+		}
+
+		if (link.hash) {
+			return link.hash.slice(1);
+		}
+
+		return '';
+	}
+
 	var sectionLinks = links.map(function (link) {
-		var section = document.querySelector(link.getAttribute('href'));
+		var sectionId = getSectionId(link);
+		var section = sectionId ? document.getElementById(sectionId) : null;
 
 		return section ? { link: link, section: section } : null;
 	}).filter(Boolean);

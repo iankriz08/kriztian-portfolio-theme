@@ -1,5 +1,46 @@
 # Build Log
 
+## 2026-07-10: Header Navigation URL Fix for Portfolio Pages
+
+### Files Changed
+
+- `header.php`
+- `footer.php`
+- `assets/js/main.js`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Converted header navigation from same-page anchors to multi-page-safe WordPress URLs.
+- Updated `Work` to link to `home_url( '/work/' )`.
+- Updated homepage section links to use anchored homepage URLs:
+  - `/#solutions`
+  - `/#process`
+  - `/#testimonials`
+  - `/#contact`
+- Updated the header `Start a Project` CTA to use `home_url( '/#contact' )`.
+- Updated footer navigation with the same safe destination pattern where it previously used same-page anchors.
+- Kept portfolio context logic so `Work` remains active on:
+  - portfolio archive pages
+  - work category pages
+  - single portfolio project pages
+- Updated homepage scrollspy logic so it can read section targets from full URLs via the hash, while also supporting the `Work` link through `data-section-target="work"`.
+- Kept non-homepage pages safe by letting scrollspy stop when the homepage sections are not present.
+
+### Verification Performed
+
+- Confirmed `header.php` now uses `home_url( '/work/' )` for `Work`.
+- Confirmed `header.php` now uses `home_url( '/#solutions' )`, `home_url( '/#process' )`, `home_url( '/#testimonials' )`, and `home_url( '/#contact' )` for homepage section links.
+- Confirmed the header CTA now uses `home_url( '/#contact' )`.
+- Confirmed footer navigation now uses safe portfolio/homepage URLs instead of broken same-page anchors.
+- Confirmed scrollspy no longer depends on `href^="#"` and can resolve full anchored URLs from `link.hash`.
+- Confirmed no homepage section IDs, portfolio CPT registration, taxonomy registration, ACF field groups, project content, WordPress admin content, Contact Form 7, homepage layouts, portfolio layouts, WordPress core, plugins, database, or uploads were modified.
+
+### Notes
+
+- LocalWP was not reachable from the shell during this pass, so live page fetch verification could not be completed in the terminal.
+- The fix was verified by inspecting the rendered-template source paths and JavaScript logic.
+
 ## 2026-07-10: Portfolio Card Label Cleanup
 
 ### Files Changed

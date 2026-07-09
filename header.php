@@ -51,17 +51,18 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 						<li class="main-navigation__item">
 							<a
 								class="main-navigation__link<?php echo $is_portfolio_context ? ' is-active' : ''; ?>"
-								href="#work"
+								href="<?php echo esc_url( home_url( '/work/' ) ); ?>"
+								data-section-target="work"
 								<?php echo $is_portfolio_context ? 'aria-current="page"' : ''; ?>
 							><?php esc_html_e( 'Work', 'kriztian-portfolio' ); ?></a>
 						</li>
-						<li class="main-navigation__item"><a class="main-navigation__link" href="#solutions"><?php esc_html_e( 'Solutions', 'kriztian-portfolio' ); ?></a></li>
-						<li class="main-navigation__item"><a class="main-navigation__link" href="#process"><?php esc_html_e( 'Process', 'kriztian-portfolio' ); ?></a></li>
-						<li class="main-navigation__item"><a class="main-navigation__link" href="#testimonials"><?php esc_html_e( 'Testimonials', 'kriztian-portfolio' ); ?></a></li>
-						<li class="main-navigation__item"><a class="main-navigation__link" href="#contact"><?php esc_html_e( 'Contact', 'kriztian-portfolio' ); ?></a></li>
+						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#solutions' ) ); ?>"><?php esc_html_e( 'Solutions', 'kriztian-portfolio' ); ?></a></li>
+						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#process' ) ); ?>"><?php esc_html_e( 'Process', 'kriztian-portfolio' ); ?></a></li>
+						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#testimonials' ) ); ?>"><?php esc_html_e( 'Testimonials', 'kriztian-portfolio' ); ?></a></li>
+						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Contact', 'kriztian-portfolio' ); ?></a></li>
 					</ul>
 
-					<a class="site-header__cta" href="#contact"><?php esc_html_e( 'Start a Project', 'kriztian-portfolio' ); ?></a>
+					<a class="site-header__cta" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Start a Project', 'kriztian-portfolio' ); ?></a>
 				</div>
 			</nav>
 		</div>
