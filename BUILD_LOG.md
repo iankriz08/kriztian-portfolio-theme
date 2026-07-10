@@ -1,5 +1,49 @@
 # Build Log
 
+## 2026-07-10: Modern Portfolio Case Study System Foundation
+
+### Files Changed
+
+- `inc/portfolio.php`
+- `single-portfolio_project.php`
+- `BUILD_LOG.md`
+
+### What Was Updated
+
+- Added new ACF local fields to the existing Portfolio Project Details field group:
+  - `project_hero_image`
+  - `project_origin`
+  - `project_industry`
+  - `case_study_level`
+- Kept all existing portfolio fields, including `thumbnail_label`.
+- Kept the WordPress Featured Image as the archive/category card thumbnail source.
+- Updated the single portfolio project image logic:
+  - Uses `project_hero_image` first when available.
+  - Falls back safely to the WordPress Featured Image when the project hero image is empty.
+  - Skips the image block safely when neither image exists.
+  - Uses attachment alt text when available and falls back to the project title.
+- Updated Project Details output to optionally include:
+  - Origin
+  - Industry
+- Kept `case_study_level` backend-only for now to avoid cluttering the detail UI.
+- Kept Problem, Goal, Solution, Outcome cards and the CTA section unchanged.
+
+### Verification Performed
+
+- Confirmed `/work/` renders with six portfolio cards.
+- Confirmed `/work-category/landing-pages/` renders with one portfolio card.
+- Confirmed one single project page renders the featured image fallback and Project Details.
+- Confirmed `/work/` and category cards still use the WordPress Featured Image as the card thumbnail.
+- Confirmed Project Details do not show empty Origin or Industry fields on existing sample content.
+- Confirmed no PHP fatal, warning, or parse error text appears in the checked LocalWP page responses.
+- Confirmed no portfolio CPT registration slug/name, Work Category taxonomy slug/name, existing ACF field names, project content, WordPress admin content, Contact Form 7, Header navigation, Footer navigation, homepage layout, archive layout, category layout, WordPress core, plugins, database, or uploads were modified.
+
+### Notes
+
+- `php` is not available on the shell path, so PHP linting could not be run.
+- LocalWP page responses were verified with local HTTP checks.
+- Headless responsive browser QA could not be completed because the installed Playwright package is missing its browser executable. The existing responsive CSS paths were left intact.
+
 ## 2026-07-10: Header Navigation URL Fix for Portfolio Pages
 
 ### Files Changed
