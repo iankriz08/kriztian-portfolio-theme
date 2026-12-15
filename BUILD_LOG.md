@@ -1,5 +1,13 @@
 # Build Log
 
+## 2026-12-15: Production release 1002dc4 live
+
+- Activated the approved theme on HTTPS after a successful selective import, live preview and actual Contact Form 7 inquiry receipt in the intended inbox. Kept existing SMTP settings, Divi, recovery copies and the staging rehearsal. Removed the temporary importer. Site-specific spam controls and Yoast defaults run separately from the theme.
+- Verified all 27 original media hashes, four project featured images, eight category assignments, ACF data including remapped media and defaults, and the ESB and MINC lightbox order (7 and 9 images respectively). Tested keyboard navigation and close.
+- Public QA: 17 routes returned 200, one H1 each, no horizontal overflow at 390, 430, 768, 820, 912, 1024, 1280, 1440 and 1920 pixels. Mobile menu and header targets checked. HTTP redirected to HTTPS. Verified canonical links and project and category sitemap entries in the sitemap index.
+- Managed cache refreshed on activation: fresh gateway responses followed by Cloudflare HIT on all 17 routes with the new theme and no Divi theme URLs or LocalWP hostname. No separate manual global purge confirmed.
+- Production homepage Lighthouse 12.8.2 mobile lab run: performance 99, accessibility 100, best practices 100, SEO 100. LCP 1.9 s, CLS 0, TBT 0 ms. These are lab results, not field measurements.
+
 ## 2026-12-15: Migration rehearsal, production cutover blocked
 
 - Restored the pre-upgrade production backup in isolated MySQL. Verified ZIP integrity, 68 tables, core content table checks and original attachment paths. Kept the restore database separate from the rehearsal. A second hosted backup before the WordPress 7.2 schema update was not independently restored.

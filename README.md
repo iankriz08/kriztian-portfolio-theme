@@ -45,7 +45,9 @@ Set positive category display orders to prioritize the homepage; exclude archive
 
 ## Deployment and rollback
 
-Release `1002dc4` passed an isolated migration rehearsal but has not replaced Divi in production. See [the build log](BUILD_LOG.md) for the tested scope and outstanding checks. The theme ZIP alone does not include database content, media uploads, form settings or site-specific spam and SEO configuration.
+Release `1002dc4` is live at [kriztianbeltran.com](https://kriztianbeltran.com/). See [the build log](BUILD_LOG.md) for production verification. A theme ZIP is not a site backup. Retain database content, uploads, ACF, Contact Form 7, authenticated mail, Yoast and the separate KB Portfolio Inquiry Guard and Yoast Defaults plugin. Do not rerun the one-time importer.
+
+For a theme-only rollback, reactivate the retained Divi theme, check the original static homepage, restore the previous privacy setting if appropriate, refresh permalinks and purge managed caches. Verify public pages and mail. Do not restore an old database over new submissions. Full recovery requires reconciling new records and matching the WordPress version to the snapshot.
 
 1. Git contains theme files only. Back up production database, files, settings and DNS separately; prove restoration on an isolated host. Do not overwrite a live WordPress database with LocalWP.
 2. In private staging, install this theme and compatible ACF, CF7 and Flamingo. Migrate approved projects, terms, privacy notice, form and uploads together. Preserve or remap attachment IDs in custom metadata including JSON. Use serialization-aware URL replacement with a dry run. Keep production users, inquiries, secrets and mail DNS intact.
