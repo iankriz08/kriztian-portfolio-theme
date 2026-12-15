@@ -6,7 +6,7 @@
 - Rehearsed theme 1002dc4 on a local WordPress 7.0 / PHP 8.2 copy using restored data. Imported 27 media files, eight categories, four portfolio projects, seven case study sections, privacy notice and inquiry form. Remapped attachment IDs; testimonials ship in the theme.
 - Tested 17 routes at nine widths from 390 through 1920 pixels. HTTP 200, one H1 per route and no horizontal overflow. Tested local spam filter controls and portfolio Yoast description fallbacks separately from the release theme.
 - Production WordPress 7.2 / PHP 8.3: activated ACF Free and Contact Form 7. SMTP test reached the inbox; this does not verify the portfolio inquiry form. Existing Divi homepage returned HTTPS 200.
-- Browser file picker lost focus repeatedly. No release upload or production content import confirmed. Keep Divi active until the correct ZIPs are verified, a fresh checkpoint exists and the new form, spam filter, routing, media, metadata and responsive layouts pass on production. Public portfolio Lighthouse pending.
+- WordPress confirmed the 1002dc4 theme installed inactive; its stylesheet returned HTTPS 200. The authenticated browser session reset during plugin upload. Production content import and spam/SEO support installation remain pending. Keep Divi active until the packages are verified, a fresh checkpoint exists and the new form, spam filter, routing, media, metadata and responsive layouts pass on production. Public portfolio Lighthouse pending.
 
 ## 2026-12-15: Local release candidate, not deployed
 
