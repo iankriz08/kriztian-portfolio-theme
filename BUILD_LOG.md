@@ -1,3 +1,9 @@
+## V3 production | 2026-12-16
+
+- Deployed theme 3.0.0 at 440bcb7 to https://kriztianbeltran.com/. WordPress confirmed 123 staged assets and 30 creative entries. NestBalance retained. Migration tool deactivated.
+- Public checks: 516 route/width combinations, 63 viewer entry points, 132 original preview URLs, 43 automated accessibility scans. Actual inquiry verified in Gmail inbox.
+- Lighthouse medians: mobile 99 / 1.824 s LCP, desktop 100 / 0.586 s LCP. CLS and TBT zero. [Full results and limitations](DEPLOYMENT-V3.md).
+
 ## V3 staging | 2026-12-16
 
 - Dark-only header and navigation, larger branding, direct hero preload, reduced-motion-aware atmosphere. Retained V2 history.

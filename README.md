@@ -4,6 +4,8 @@ A custom dark premium WordPress portfolio theme built for Kriztian Beltran, focu
 
 ## V3 showcase
 
+[Production verification, project URLs, measurements and rollback notes](DEPLOYMENT-V3.md)
+
 Dark only. The six original category covers are selected by term slug. Use Work Category display order and archive-only settings to manage homepage slots. The Software group switch places future application categories in the library. A category outside the six approved slugs uses its selected media or a project thumbnail.
 
 Use General gallery for the initial presentation, then add Desktop, Tablet and Mobile previews. Mixed collections can use `Direction | Item` captions to generate headings. Supply meaningful Media Library alt text. Only add authorized public links; mark reconstructions, proposals and studio visualizations accurately. WordPress content and uploads are separate from the theme.
