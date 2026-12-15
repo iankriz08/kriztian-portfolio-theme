@@ -35,12 +35,17 @@ The contact section uses Contact Form 7 shortcode:
 
 ## Local Testing Note
 
-Email delivery may not work in LocalWP. For local testing, focus on layout, validation, and form behavior. SMTP should be configured only after live deployment.
+LocalWP is not evidence of email delivery. Configure authenticated domain mail in staging, validate Reply-To and test actual receipt before switching traffic.
 
-## Portfolio Roadmap
+## Portfolio maintenance
 
-- Portfolio image system
-- Work category pages
-- Individual project/case study pages
-- Related projects by category
-- Start a similar project CTA
+Use Portfolio Projects and Work Categories with ACF Free. Assign a featured image, category, origin, project description and optional hero. For a detailed project use Case Study Sections; these take precedence over Project Gallery and legacy ACF data. Check the draft preview, keyboard lightbox and captions before publishing. Only publish approved work.
+
+Set positive category display orders to prioritize the homepage; exclude archive-only categories as needed. Six populated categories appear at most. The work library lists populated terms and paginated projects. Confirm thumbnails, category descriptions and alt text when adding work.
+
+## Deployment and rollback
+
+1. Git contains theme files only. Back up production database, files, settings and DNS separately; prove restoration on an isolated host. Do not overwrite a live WordPress database with LocalWP.
+2. In private staging, install this theme and compatible ACF, CF7 and Flamingo. Migrate approved projects, terms, privacy notice, form and uploads together. Preserve or remap attachment IDs in custom metadata including JSON. Use serialization-aware URL replacement with a dry run. Keep production users, inquiries, secrets and mail DNS intact.
+3. Check the privacy page setting, site icon, permalinks, sender domain, SMTP, spam protection and real inbox receipt. Remove local mail overrides. Test HTTPS, redirects, navigation, galleries, forms, sitemap, robots and caches. Disable public debugging.
+4. Snapshot again before switching. Verify critical public routes and mail before allowing indexing. On failure switch back to the previous site and its matching database/files, reconcile new inquiries, purge caches and repeat smoke tests. Never treat a Git revert as database recovery.

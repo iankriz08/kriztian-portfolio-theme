@@ -14,10 +14,10 @@
 						class="site-footer__logo-image"
 						src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-kriztian-beltran.png' ); ?>"
 						alt="<?php esc_attr_e( 'Kriztian Beltran', 'kriztian-portfolio' ); ?>"
-						width="1913"
-						height="560"
-						decoding="async"
+						width="1864"
+						height="489"
 						loading="lazy"
+						decoding="async"
 					>
 				</a>
 
@@ -111,6 +111,8 @@
 		</div>
 
 		<div class="site-footer__bottom">
+			<?php the_privacy_policy_link(); ?>
+			<button class="theme-switch" type="button" hidden aria-pressed="false">Light theme</button>
 			<p class="site-footer__copyright">
 				<?php esc_html_e( '© 2026 Kriztian Beltran. All rights reserved.', 'kriztian-portfolio' ); ?>
 			</p>

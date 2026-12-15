@@ -37,7 +37,7 @@ $project_email = 'iankriz08@gmail.com';
 
 					<div class="contact-section__detail">
 						<span class="contact-section__detail-label"><?php esc_html_e( 'Location', 'kriztian-portfolio' ); ?></span>
-						<span class="contact-section__detail-text"><?php esc_html_e( 'Quezon City, Metro Manila, Philippines 1121', 'kriztian-portfolio' ); ?></span>
+						<span class="contact-section__detail-text"><?php esc_html_e( 'Quezon City, Metro Manila, Philippines', 'kriztian-portfolio' ); ?></span>
 					</div>
 				</aside>
 			</div>
@@ -48,7 +48,16 @@ $project_email = 'iankriz08@gmail.com';
 					<p class="contact-section__form-copy"><?php esc_html_e( 'Send your project details and I’ll review your inquiry.', 'kriztian-portfolio' ); ?></p>
 				</div>
 
-				<?php echo do_shortcode( '[contact-form-7 id="9defb21" title="Portfolio Project Inquiry"]' ); ?>
+				<?php
+				$form = shortcode_exists( 'contact-form-7' ) ? do_shortcode( '[contact-form-7 id="9defb21" title="Portfolio Project Inquiry"]' ) : '';
+				if ( false !== strpos( $form, '<form' ) ) {
+					echo $form; // Trusted Contact Form 7 markup, including validation and accessibility output.
+				} else {
+					?>
+					<p>The form is unavailable. Please <a href="<?php echo esc_url( 'mailto:' . $project_email ); ?>">email me</a> or <a href="https://wa.me/639173146983">message me on WhatsApp</a>.</p>
+					<?php
+				}
+				?>
 			</div>
 		</div>
 	</div>

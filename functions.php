@@ -18,6 +18,7 @@ $kriztian_portfolio_includes = array(
 	'inc/cleanup.php',
 	'inc/performance.php',
 	'inc/portfolio.php',
+	'inc/discovery.php',
 );
 
 foreach ( $kriztian_portfolio_includes as $kriztian_portfolio_file ) {

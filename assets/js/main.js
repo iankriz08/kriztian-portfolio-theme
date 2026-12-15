@@ -5,6 +5,21 @@
 	'use strict';
 
 	var navigation = document.getElementById('site-navigation');
+	var toggle = document.querySelector('.theme-switch');
+	if (toggle) {
+		var root = document.documentElement;
+		toggle.hidden = false;
+		toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+		toggle.addEventListener('click', function () {
+			root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+			toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+			try {
+				localStorage.setItem('kb-theme', root.dataset.theme);
+			} catch (error) {
+				// The current page still works without persistent storage.
+			}
+		});
+	}
 
 	if (!navigation) {
 		return;
@@ -43,6 +58,11 @@
 	function setActiveLink(activeLink) {
 		links.forEach(function (link) {
 			link.classList.toggle('is-active', link === activeLink);
+			if (link === activeLink) {
+				link.setAttribute('aria-current', 'location');
+			} else {
+				link.removeAttribute('aria-current');
+			}
 		});
 	}
 

@@ -8,7 +8,7 @@
 $services = array(
 	array(
 		'title'       => __( 'Website Design & Development', 'kriztian-portfolio' ),
-		'description' => __( 'Custom websites built with clean structure, responsive layouts, and conversion-focused design.', 'kriztian-portfolio' ),
+		'description' => __( 'Responsive WordPress sites and web application prototypes, from interface design to front-end development.', 'kriztian-portfolio' ),
 		'icon'        => '<rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M3 8h18"></path><path d="M8 21h8"></path><path d="M12 17v4"></path>',
 		'includes'    => array(
 			__( 'Business websites', 'kriztian-portfolio' ),

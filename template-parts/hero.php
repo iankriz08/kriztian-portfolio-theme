@@ -5,7 +5,7 @@
  * @package KriztianPortfolio
  */
 
-$hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-beltran.png' );
+$hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-beltran.webp' );
 ?>
 
 <section class="hero-section" aria-labelledby="hero-title">
@@ -92,8 +92,8 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 				class="hero-section__image"
 				src="<?php echo esc_url( $hero_image_src ); ?>"
 				alt="<?php esc_attr_e( 'Kriztian Beltran, creative business growth partner', 'kriztian-portfolio' ); ?>"
-				width="563"
-				height="737"
+				width="425"
+				height="687"
 				loading="eager"
 				fetchpriority="high"
 				decoding="async"

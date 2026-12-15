@@ -1,5 +1,13 @@
 # Build Log
 
+## 2026-12-15: Local release candidate, not deployed
+
+- Checkpoint 6098013 preserved tested admin galleries and case studies. Added populated category discovery, ordering and homepage exclusion, six-card cap, archive CTA, metadata, privacy link, 404, light palette, contact fallback, WebP hero and corrected asset dimensions.
+- Local WordPress only: original MINC proposal PDF (import ZIP unavailable) converted to ten WebP boards, three directions in one concept. Added TCPI proposal and NestBalance prototype; retained ESB including Herb DC and Pizza Boli’s. Drafted five sample entries and default WordPress starter content. No mobile category without verified app material.
+- Chrome: 12 widths from 320 to 2560 on nine routes including the expected 404. Local crawl: 15 pages and 34 image URLs, no failures. Tested menu, invalid CF7 response, light preference, gallery keyboard, focus restoration and touch. Automated axe checks on home, archive and MINC in both palettes. Not a full manual accessibility audit.
+- Local HTTP Lighthouse mobile sample: Performance 98, Accessibility 100, Best Practices 79, SEO 100; LCP 2.3 s, CLS 0. HTTPS and HTTP redirect checks failed locally. No field INP or production score.
+- Private LocalWP backups outside the web root. Live site still Divi. Production hosting, staging, restore rehearsal, authenticated mail, spam controls, delivery and public cutover unverified. Do not deploy from Git alone.
+
 ## 2026-12-15: Portfolio responsive and editor QA
 
 - Follow-up in signed-in WP Admin: dragged the first Project Gallery thumbnail to third, saved the draft and reloaded. Confirmed Print, Mobile, Social order. Clicked Clear Gallery, saved and reloaded again: zero thumbnails, no native gallery meta, all three media attachments intact. Trashed the temporary draft.

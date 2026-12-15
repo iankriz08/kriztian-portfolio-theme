@@ -20,7 +20,7 @@ $featured_work_categories = function_exists( 'kriztian_get_work_categories_for_h
 
 		<?php if ( ! empty( $featured_work_categories ) ) : ?>
 			<div class="featured-work__grid" aria-label="<?php esc_attr_e( 'Featured work categories', 'kriztian-portfolio' ); ?>">
-				<?php foreach ( $featured_work_categories as $category ) : ?>
+				<?php foreach ( array_slice( $featured_work_categories, 0, 6 ) as $category ) : ?>
 					<?php
 					$term              = $category['term'];
 					$category_link     = $category['archive_link'];
@@ -36,7 +36,7 @@ $featured_work_categories = function_exists( 'kriztian_get_work_categories_for_h
 					?>
 
 					<article class="featured-work__card">
-						<a class="featured-work__card-link" href="<?php echo esc_url( $category_link ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'View %s work', 'kriztian-portfolio' ), $term->name ) ); ?>">
+						<a class="featured-work__card-link" href="<?php echo esc_url( $category_link ); ?>">
 							<div class="featured-work__visual featured-work__visual--dynamic">
 								<?php if ( $attachment_id ) : ?>
 									<?php
@@ -76,10 +76,9 @@ $featured_work_categories = function_exists( 'kriztian_get_work_categories_for_h
 					</article>
 				<?php endforeach; ?>
 			</div>
-		<?php else : ?>
-			<div class="featured-work__empty">
-				<p><?php esc_html_e( 'Portfolio categories are being prepared.', 'kriztian-portfolio' ); ?></p>
-			</div>
+			<?php if ( count( $featured_work_categories ) > 6 ) : ?>
+				<p class="work-library-link"><a class="hero-section__button hero-section__button--primary" href="<?php echo esc_url( get_post_type_archive_link( 'portfolio_project' ) ); ?>">View All Work</a></p>
+			<?php endif; ?>
 		<?php endif; ?>
 	</div>
 </section>

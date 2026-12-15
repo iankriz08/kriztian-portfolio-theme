@@ -125,6 +125,10 @@ function kriztian_portfolio_register_portfolio_project() {
 		)
 	);
 
+}
+add_action( 'init', 'kriztian_portfolio_register_portfolio_project' );
+
+function kriztian_seed_work_categories() {
 	foreach ( kriztian_portfolio_get_default_work_categories() as $slug => $name ) {
 		if ( ! term_exists( $slug, 'work_category' ) ) {
 			wp_insert_term(
@@ -137,7 +141,7 @@ function kriztian_portfolio_register_portfolio_project() {
 		}
 	}
 }
-add_action( 'init', 'kriztian_portfolio_register_portfolio_project' );
+add_action( 'after_switch_theme', 'kriztian_seed_work_categories' );
 
 /**
  * Register ACF fields for portfolio projects when ACF is active.
@@ -341,7 +345,14 @@ function kriztian_portfolio_register_portfolio_acf_fields() {
 					'rows'  => 3,
 				),
 				array(
+					'key'   => 'field_kriztian_category_archive_only',
+					'name'  => 'category_archive_only',
+					'label' => 'Exclude from homepage',
+					'type'  => 'true_false',
+				),
+				array(
 					'key'           => 'field_kriztian_category_display_order',
+					'instructions'  => 'Lower positive numbers appear first on the homepage. Leave at zero for automatic ordering.',
 					'label'         => __( 'Category Display Order', 'kriztian-portfolio' ),
 					'name'          => 'category_display_order',
 					'type'          => 'number',
@@ -431,7 +442,7 @@ function kriztian_portfolio_normalize_gallery_ids( $gallery_value ) {
 	foreach ( $gallery_value as $gallery_item ) {
 		$attachment_id = is_array( $gallery_item ) && ! empty( $gallery_item['ID'] ) ? absint( $gallery_item['ID'] ) : absint( $gallery_item );
 
-		if ( $attachment_id && 'attachment' === get_post_type( $attachment_id ) ) {
+		if ( $attachment_id && wp_attachment_is_image( $attachment_id ) ) {
 			$gallery_ids[] = $attachment_id;
 		}
 	}
@@ -500,7 +511,7 @@ function kriztian_portfolio_normalize_case_study_sections( $sections ) {
 
 				$attachment_id = ! empty( $item['attachment_id'] ) ? absint( $item['attachment_id'] ) : 0;
 
-				if ( ! $attachment_id || 'attachment' !== get_post_type( $attachment_id ) ) {
+				if ( ! $attachment_id || ! wp_attachment_is_image( $attachment_id ) ) {
 					continue;
 				}
 
@@ -557,7 +568,8 @@ add_action( 'add_meta_boxes_portfolio_project', 'kriztian_portfolio_register_pro
  * @param WP_Post $post Current post.
  */
 function kriztian_portfolio_render_project_gallery_meta_box( $post ) {
-	$gallery_ids = kriztian_portfolio_normalize_gallery_ids( get_post_meta( $post->ID, '_project_gallery_ids', true ) );
+	$key = metadata_exists( 'post', $post->ID, '_project_gallery_ids' ) ? '_project_gallery_ids' : 'project_gallery';
+	$gallery_ids = kriztian_portfolio_normalize_gallery_ids( get_post_meta( $post->ID, $key, true ) );
 
 	wp_nonce_field( 'kriztian_project_gallery_save', 'kriztian_project_gallery_nonce' );
 	?>
@@ -722,6 +734,12 @@ function kriztian_portfolio_save_project_gallery_meta( $post_id ) {
 	$raw_gallery_ids = isset( $_POST['kriztian_project_gallery_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['kriztian_project_gallery_ids'] ) ) : '';
 	$gallery_ids     = array_slice( kriztian_portfolio_normalize_gallery_ids( $raw_gallery_ids ), 0, 20 );
 
+	if ( empty( $gallery_ids ) && get_post_meta( $post_id, 'project_gallery', true ) ) {
+		// An explicit clear must not bring a legacy gallery back on the frontend.
+		update_post_meta( $post_id, '_project_gallery_ids', '' );
+		return;
+	}
+
 	if ( empty( $gallery_ids ) ) {
 		delete_post_meta( $post_id, '_project_gallery_ids' );
 		return;
@@ -836,15 +854,17 @@ function kriztian_portfolio_get_featured_portfolio_projects( $limit = 3 ) {
  * @return array
  */
 function kriztian_get_work_categories_for_homepage() {
-	$default_categories = kriztian_portfolio_get_default_work_categories();
+	$terms = get_terms( array( 'taxonomy' => 'work_category', 'hide_empty' => true ) );
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
 	$fallbacks          = kriztian_portfolio_get_work_category_fallbacks();
 	$categories         = array();
 	$default_position   = 0;
 
-	foreach ( $default_categories as $slug => $fallback_name ) {
-		$term = get_term_by( 'slug', $slug, 'work_category' );
-
-		if ( ! $term || is_wp_error( $term ) ) {
+	foreach ( $terms as $term ) {
+		$slug = $term->slug;
+		if ( get_term_meta( $term->term_id, 'category_archive_only', true ) ) {
 			continue;
 		}
 
@@ -873,7 +893,7 @@ function kriztian_get_work_categories_for_homepage() {
 			'term'           => $term,
 			'archive_link'   => is_wp_error( $term_link ) ? '' : $term_link,
 			'featured_image' => $featured_image,
-			'description'    => $description,
+			'description'    => $description ?: $term->description,
 			'card_label'     => $card_label,
 			'cta_label'      => $cta_label,
 			'project_count'  => (int) $term->count,

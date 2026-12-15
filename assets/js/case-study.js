@@ -75,7 +75,7 @@
 	function closeLightbox() {
 		dialog.hidden = true;
 		dialog.setAttribute('aria-hidden', 'true');
-		image.setAttribute('src', '');
+		image.removeAttribute('src');
 		image.setAttribute('alt', '');
 		document.body.classList.remove('case-study-lightbox-open');
 

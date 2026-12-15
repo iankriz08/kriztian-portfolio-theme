@@ -10,7 +10,7 @@ get_header();
 $work_categories = get_terms(
 	array(
 		'taxonomy'   => 'work_category',
-		'hide_empty' => false,
+		'hide_empty' => true,
 		'orderby'    => 'term_order',
 	)
 );

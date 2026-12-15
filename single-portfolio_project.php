@@ -20,7 +20,6 @@ get_header();
 		$short_description = kriztian_portfolio_get_project_field( 'short_description', $project_id );
 		$external_link     = kriztian_portfolio_get_project_field( 'external_link', $project_id );
 		$native_gallery    = get_post_meta( $project_id, '_project_gallery_ids', true );
-		$legacy_gallery    = kriztian_portfolio_get_project_field( 'project_gallery', $project_id, array() );
 		$case_sections     = kriztian_portfolio_normalize_case_study_sections( get_post_meta( $project_id, '_case_study_sections', true ) );
 		$hero_image        = kriztian_portfolio_get_project_field( 'project_hero_image', $project_id );
 		$hero_image_id     = is_array( $hero_image ) && ! empty( $hero_image['ID'] ) ? absint( $hero_image['ID'] ) : absint( $hero_image );
@@ -72,14 +71,15 @@ get_header();
 			}
 		}
 
-		if ( empty( $gallery_ids ) ) {
-			$gallery_ids = kriztian_portfolio_normalize_gallery_ids( $legacy_gallery );
+		if ( ! metadata_exists( 'post', $project_id, '_project_gallery_ids' ) ) {
+			$gallery_ids = kriztian_portfolio_normalize_gallery_ids( get_post_meta( $project_id, 'project_gallery', true ) );
 		}
 
 		$related_args = array(
 			'post_type'           => 'portfolio_project',
 			'post_status'         => 'publish',
 			'posts_per_page'      => 3,
+			'no_found_rows'       => true,
 			'post__not_in'        => array( $project_id ),
 			'ignore_sticky_posts' => true,
 		);
@@ -107,7 +107,9 @@ get_header();
 			<header class="portfolio-single__hero<?php echo $is_featured_case ? ' portfolio-single__hero--featured' : ''; ?>">
 				<div class="portfolio-single__inner portfolio-single__hero-grid">
 						<div class="portfolio-single__intro">
-							<p class="portfolio-single__eyebrow"><?php esc_html_e( 'PORTFOLIO PROJECT', 'kriztian-portfolio' ); ?></p>
+						<nav class="portfolio-single__eyebrow" aria-label="Breadcrumb">
+							<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> / <a href="<?php echo esc_url( get_post_type_archive_link( 'portfolio_project' ) ); ?>">Work</a> / Project
+						</nav>
 							<h1 class="portfolio-single__title"><?php echo $display_title; ?></h1>
 
 						<?php if ( $subtitle ) : ?>
@@ -417,7 +419,7 @@ get_header();
 						<button class="case-study-lightbox__nav case-study-lightbox__nav--prev" type="button" data-case-study-lightbox-prev aria-label="<?php esc_attr_e( 'Previous image', 'kriztian-portfolio' ); ?>">
 							<span aria-hidden="true">&larr;</span>
 						</button>
-						<img class="case-study-lightbox__image" src="" alt="" data-case-study-lightbox-image>
+						<img class="case-study-lightbox__image" alt="" data-case-study-lightbox-image>
 						<button class="case-study-lightbox__nav case-study-lightbox__nav--next" type="button" data-case-study-lightbox-next aria-label="<?php esc_attr_e( 'Next image', 'kriztian-portfolio' ); ?>">
 							<span aria-hidden="true">&rarr;</span>
 						</button>

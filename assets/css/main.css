@@ -4319,3 +4319,92 @@ body.menu-open {
 		transform: none;
 	}
 }
+
+.site-footer__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: center;
+	font-size: .875rem;
+}
+
+.site-footer__copyright { margin-inline-start: auto; }
+.work-library-link { margin: 2rem 0 0; text-align: center; }
+.reading-page, .privacy-policy .site-main {
+	width: min(100% - 2rem, 45rem);
+	margin: 5rem auto;
+	overflow-wrap: anywhere;
+}
+.privacy-policy .entry-content h2 { margin: 2rem 0 .75rem; }
+.theme-switch {
+	background: transparent;
+	border: 1px solid var(--color-border-strong);
+	border-radius: .5rem;
+	color: var(--color-text-primary);
+	padding: .65rem .9rem;
+	cursor: pointer;
+}
+.theme-switch[aria-pressed="true"] { border-color: var(--color-brand-primary); }
+.site-footer__bottom a, .reading-page a, .privacy-policy .entry-content a { color: var(--color-brand-primary-hover); text-decoration: underline; }
+body :is(.site-header__cta, .hero-section__button--primary, .portfolio-single__cta a),
+body .contact-section .wpcf7 input[type="submit"] {
+	background: #0068d9;
+	color: white;
+}
+body :is(.site-header__cta, .hero-section__button--primary, .portfolio-single__cta a):hover,
+body .contact-section .wpcf7 input[type="submit"]:hover { background: #0057b8; }
+body :focus-visible { outline: 3px solid var(--color-border-focus); outline-offset: 3px; }
+
+/* Optional light palette. Keep original artwork and the photo viewer dark. */
+html[data-theme="light"] {
+	color-scheme: light;
+	--color-surface-base: #f6f9fd;
+	--color-surface-raised: white;
+	--color-surface-raised-strong: #edf4ff;
+	--color-surface-soft: #eff5fc;
+	--color-text-primary: #0b192e;
+	--color-text-secondary: #394c65;
+	--color-text-muted: #495e76;
+	--color-brand-primary: #005fbf;
+	--color-brand-primary-hover: #004fa6;
+	--color-border-strong: #9aadc4;
+	--color-border-subtle: #d4dfeb;
+	--color-status-error: #a32132;
+}
+[data-theme="light"] :is(body, main, .site-footer, main > section, .portfolio-single__article) {
+	background: var(--color-surface-base);
+	color: var(--color-text-primary);
+}
+[data-theme="light"] :is(.site-header, .main-navigation__panel, .portfolio-card, .business-problems__card, .services-section__card, .why-work__point, .why-work__fit-panel, .process-section__step, .testimonials-section__card, .contact-section__panel, .contact-section__form-card, .featured-work__card, .portfolio-single__case-editorial, .portfolio-single__cta, .portfolio-single__details, .portfolio-single__overview, .hero-section__button--secondary) {
+	background: white;
+	border-color: var(--color-border-subtle);
+	color: var(--color-text-primary);
+}
+[data-theme="light"] :is(h1,h2,h3,strong, .testimonials-section__name, .contact-section__detail-link, .contact-section__detail-text, .main-navigation__toggle, .wpcf7 label) {
+	color: var(--color-text-primary);
+}
+[data-theme="light"] :is(.site-footer a, .site-footer span, .site-footer p, .main-navigation__link, .hero-section__trust-label, .testimonials-section__quote, .portfolio-single__terms a, .portfolio-single__origin-badge, .portfolio-single__detail span, .portfolio-single__work-section-header p, .featured-work__explore) {
+	color: var(--color-text-secondary);
+}
+[data-theme="light"] :is(.main-navigation__link.is-active, .main-navigation__link:hover, .site-footer a:hover, .hero-section__title-emphasis) { color: var(--color-brand-primary); }
+[data-theme="light"] .contact-section .wpcf7 :is(input:not([type="submit"]),select,textarea) {
+	background: white;
+	color: var(--color-text-primary);
+	border-color: #74869c;
+}
+[data-theme="light"] .case-study-lightbox {
+	--color-brand-primary: #62b4ff;
+	--color-text-secondary: #c9d6e6;
+}
+[data-theme="light"] :is(.site-logo__image,.site-footer__logo-image) {
+	background: #07111f;
+	border-radius: .375rem;
+	padding: .25rem;
+}
+[data-theme="light"] :is(.portfolio-card__title a, .why-work__fit-list li, .portfolio-archive__categories a, .site-footer__contact-link, .portfolio-single__work-item figcaption span, .portfolio-single__work-item figcaption strong) {
+	color: var(--color-text-primary);
+}
+[data-theme="light"] :is(.portfolio-single__work-item,.why-work__fit-list li,.portfolio-archive__categories a) {
+	background: #edf4ff;
+}
+.portfolio-card__image { object-position: center top; }

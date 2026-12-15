@@ -14,6 +14,7 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>try { if (localStorage.getItem('kb-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 	<?php wp_head(); ?>
 </head>
 
@@ -33,8 +34,8 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 						class="site-logo__image"
 						src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo-kriztian-beltran.png' ); ?>"
 						alt="<?php esc_attr_e( 'Kriztian Beltran', 'kriztian-portfolio' ); ?>"
-						width="1913"
-						height="560"
+						width="1864"
+						height="489"
 						decoding="async"
 					>
 				</a>
