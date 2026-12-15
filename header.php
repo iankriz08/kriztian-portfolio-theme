@@ -15,6 +15,20 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<script>try { if (localStorage.getItem('kb-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+	<?php if ( is_front_page() ) : ?>
+		<script>
+			(function () {
+				const link = document.createElement('link');
+				link.rel = 'preload';
+				link.as = 'image';
+				link.fetchPriority = 'high';
+				link.href = document.documentElement.dataset.theme === 'light'
+					? <?php echo wp_json_encode( kriztian_portfolio_asset_uri( 'assets/images/why-work-with-me copy.webp' ) ); ?>
+					: <?php echo wp_json_encode( kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-beltran.webp' ) ); ?>;
+				document.head.appendChild(link);
+			})();
+		</script>
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 

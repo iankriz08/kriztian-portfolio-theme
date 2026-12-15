@@ -2590,6 +2590,11 @@
 
 - Sprint 6 - Why Work With Me Section.
 
+## V2 production | 2284168
+- WordPress confirmed 31 new attachments and 19 showcases after correcting two conflicting source keys. Existing release media mapped by attachment IDs. Original metadata snapshot retained. No database replacement.
+- Public HTTPS: 744 route/width/theme checks, 48 gallery interactions, mobile menu, history, theme persistence and validation passed. Confirmed actual CF7 inquiry receipt in Gmail.
+- First mobile Lighthouse: 93/100/100/100, LCP 3.2s, CLS 0. Follow-up: preload only the selected portrait and increase light-theme archive back-link contrast.
+
 ## Portfolio V2 | LocalWP staging
 - Checkpoint c5f6806. Preserved original case sections and post slugs; selective media import and rollback snapshot kept outside Git.
 - Category-first library, dedicated project records, ordered device galleries, native dialog with zoom, keyboard pan, swipe and focus restoration. Updated light portrait, logo filter, trust spacing, select and theme control.
