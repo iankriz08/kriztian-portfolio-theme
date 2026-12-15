@@ -1,5 +1,13 @@
 # Build Log
 
+## 2026-12-15: Migration rehearsal, production cutover blocked
+
+- Restored the pre-upgrade production backup in isolated MySQL. Verified ZIP integrity, 68 tables, core content table checks and original attachment paths. Kept the restore database separate from the rehearsal. A second hosted backup before the WordPress 7.2 schema update was not independently restored.
+- Rehearsed theme 1002dc4 on a local WordPress 7.0 / PHP 8.2 copy using restored data. Imported 27 media files, eight categories, four portfolio projects, seven case study sections, privacy notice and inquiry form. Remapped attachment IDs; testimonials ship in the theme.
+- Tested 17 routes at nine widths from 390 through 1920 pixels. HTTP 200, one H1 per route and no horizontal overflow. Tested local spam filter controls and portfolio Yoast description fallbacks separately from the release theme.
+- Production WordPress 7.2 / PHP 8.3: activated ACF Free and Contact Form 7. SMTP test reached the inbox; this does not verify the portfolio inquiry form. Existing Divi homepage returned HTTPS 200.
+- Browser file picker lost focus repeatedly. No release upload or production content import confirmed. Keep Divi active until the correct ZIPs are verified, a fresh checkpoint exists and the new form, spam filter, routing, media, metadata and responsive layouts pass on production. Public portfolio Lighthouse pending.
+
 ## 2026-12-15: Local release candidate, not deployed
 
 - Checkpoint 6098013 preserved tested admin galleries and case studies. Added populated category discovery, ordering and homepage exclusion, six-card cap, archive CTA, metadata, privacy link, 404, light palette, contact fallback, WebP hero and corrected asset dimensions.

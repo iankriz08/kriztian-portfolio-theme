@@ -45,6 +45,8 @@ Set positive category display orders to prioritize the homepage; exclude archive
 
 ## Deployment and rollback
 
+Release `1002dc4` passed an isolated migration rehearsal but has not replaced Divi in production. See [the build log](BUILD_LOG.md) for the tested scope and outstanding checks. The theme ZIP alone does not include database content, media uploads, form settings or site-specific spam and SEO configuration.
+
 1. Git contains theme files only. Back up production database, files, settings and DNS separately; prove restoration on an isolated host. Do not overwrite a live WordPress database with LocalWP.
 2. In private staging, install this theme and compatible ACF, CF7 and Flamingo. Migrate approved projects, terms, privacy notice, form and uploads together. Preserve or remap attachment IDs in custom metadata including JSON. Use serialization-aware URL replacement with a dry run. Keep production users, inquiries, secrets and mail DNS intact.
 3. Check the privacy page setting, site icon, permalinks, sender domain, SMTP, spam protection and real inbox receipt. Remove local mail overrides. Test HTTPS, redirects, navigation, galleries, forms, sitemap, robots and caches. Disable public debugging.
