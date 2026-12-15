@@ -1,0 +1,54 @@
+.kriztian-project-gallery__description {
+	color: #50575e;
+	margin: 0 0 12px;
+}
+
+.kriztian-project-gallery__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block-end: 14px;
+}
+
+.kriztian-project-gallery__grid {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+	margin: 0;
+	max-width: 900px;
+}
+
+.kriztian-project-gallery__item {
+	background: #ffffff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	cursor: grab;
+	margin: 0;
+	padding: 8px;
+}
+
+.kriztian-project-gallery__item.is-dragging {
+	cursor: grabbing;
+	opacity: 0.55;
+}
+
+.kriztian-project-gallery__thumb {
+	aspect-ratio: 1;
+	background: #f6f7f7;
+	border-radius: 4px;
+	display: grid;
+	overflow: hidden;
+	place-items: center;
+}
+
+.kriztian-project-gallery__thumb img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.kriztian-project-gallery__remove {
+	display: inline-flex;
+	margin-block-start: 8px;
+}

@@ -272,15 +272,6 @@ function kriztian_portfolio_register_portfolio_acf_fields() {
 					'return_format' => 'value',
 				),
 				array(
-					'key'           => 'field_kriztian_project_gallery',
-					'label'         => __( 'Project Gallery', 'kriztian-portfolio' ),
-					'name'          => 'project_gallery',
-					'type'          => 'gallery',
-					'return_format' => 'array',
-					'preview_size'  => 'medium',
-					'library'       => 'all',
-				),
-				array(
 					'key'   => 'field_kriztian_project_problem',
 					'label' => __( 'Problem', 'kriztian-portfolio' ),
 					'name'  => 'project_problem',
@@ -415,6 +406,365 @@ function kriztian_portfolio_get_project_field( $field_name, $post_id = null, $de
 
 	return $value;
 }
+
+/**
+ * Normalize gallery values into ordered attachment IDs.
+ *
+ * @param mixed $gallery_value Gallery value from native meta or legacy ACF.
+ * @return int[]
+ */
+function kriztian_portfolio_normalize_gallery_ids( $gallery_value ) {
+	if ( empty( $gallery_value ) ) {
+		return array();
+	}
+
+	if ( is_string( $gallery_value ) ) {
+		$gallery_value = explode( ',', $gallery_value );
+	}
+
+	if ( ! is_array( $gallery_value ) ) {
+		return array();
+	}
+
+	$gallery_ids = array();
+
+	foreach ( $gallery_value as $gallery_item ) {
+		$attachment_id = is_array( $gallery_item ) && ! empty( $gallery_item['ID'] ) ? absint( $gallery_item['ID'] ) : absint( $gallery_item );
+
+		if ( $attachment_id && 'attachment' === get_post_type( $attachment_id ) ) {
+			$gallery_ids[] = $attachment_id;
+		}
+	}
+
+	return array_values( array_unique( $gallery_ids ) );
+}
+
+/**
+ * Get supported case study section layouts.
+ *
+ * @return array
+ */
+function kriztian_portfolio_get_case_study_layouts() {
+	return array(
+		'before_after'      => __( 'Before / After', 'kriztian-portfolio' ),
+		'desktop_mobile'    => __( 'Desktop + Mobile', 'kriztian-portfolio' ),
+		'featured_visual'   => __( 'Featured Visual', 'kriztian-portfolio' ),
+		'two_column_grid'   => __( 'Two-Column Grid', 'kriztian-portfolio' ),
+		'three_column_grid' => __( 'Three-Column Grid', 'kriztian-portfolio' ),
+		'thumbnail_gallery' => __( 'Thumbnail Gallery', 'kriztian-portfolio' ),
+		'full_width_image'  => __( 'Full-Width Image', 'kriztian-portfolio' ),
+	);
+}
+
+/**
+ * Normalize case study section data.
+ *
+ * @param mixed $sections Raw section data.
+ * @return array
+ */
+function kriztian_portfolio_normalize_case_study_sections( $sections ) {
+	if ( empty( $sections ) ) {
+		return array();
+	}
+
+	if ( is_string( $sections ) ) {
+		$decoded_sections = json_decode( $sections, true );
+		$sections         = is_array( $decoded_sections ) ? $decoded_sections : array();
+	}
+
+	if ( ! is_array( $sections ) ) {
+		return array();
+	}
+
+	$layouts             = kriztian_portfolio_get_case_study_layouts();
+	$normalized_sections = array();
+
+	foreach ( $sections as $section ) {
+		if ( ! is_array( $section ) ) {
+			continue;
+		}
+
+		$layout = isset( $section['layout'] ) ? sanitize_key( $section['layout'] ) : 'featured_visual';
+
+		if ( ! isset( $layouts[ $layout ] ) ) {
+			$layout = 'featured_visual';
+		}
+
+		$items = array();
+
+		if ( ! empty( $section['items'] ) && is_array( $section['items'] ) ) {
+			foreach ( $section['items'] as $item ) {
+				if ( ! is_array( $item ) ) {
+					continue;
+				}
+
+				$attachment_id = ! empty( $item['attachment_id'] ) ? absint( $item['attachment_id'] ) : 0;
+
+				if ( ! $attachment_id || 'attachment' !== get_post_type( $attachment_id ) ) {
+					continue;
+				}
+
+				$items[] = array(
+					'attachment_id' => $attachment_id,
+					'label'         => isset( $item['label'] ) ? sanitize_text_field( $item['label'] ) : '',
+					'caption'       => isset( $item['caption'] ) ? sanitize_textarea_field( $item['caption'] ) : '',
+				);
+			}
+		}
+
+		if ( empty( $items ) ) {
+			continue;
+		}
+
+		$normalized_sections[] = array(
+			'title'       => isset( $section['title'] ) ? sanitize_text_field( $section['title'] ) : '',
+			'description' => isset( $section['description'] ) ? sanitize_textarea_field( $section['description'] ) : '',
+			'layout'      => $layout,
+			'items'       => $items,
+		);
+	}
+
+	return $normalized_sections;
+}
+
+/**
+ * Register native Project Gallery meta box for portfolio projects.
+ */
+function kriztian_portfolio_register_project_gallery_meta_box() {
+	add_meta_box(
+		'kriztian-project-gallery',
+		__( 'Project Gallery', 'kriztian-portfolio' ),
+		'kriztian_portfolio_render_project_gallery_meta_box',
+		'portfolio_project',
+		'normal',
+		'default'
+	);
+
+	add_meta_box(
+		'kriztian-case-study-sections',
+		__( 'Case Study Sections', 'kriztian-portfolio' ),
+		'kriztian_portfolio_render_case_study_sections_meta_box',
+		'portfolio_project',
+		'normal',
+		'default'
+	);
+}
+add_action( 'add_meta_boxes_portfolio_project', 'kriztian_portfolio_register_project_gallery_meta_box' );
+
+/**
+ * Render native Project Gallery meta box.
+ *
+ * @param WP_Post $post Current post.
+ */
+function kriztian_portfolio_render_project_gallery_meta_box( $post ) {
+	$gallery_ids = kriztian_portfolio_normalize_gallery_ids( get_post_meta( $post->ID, '_project_gallery_ids', true ) );
+
+	wp_nonce_field( 'kriztian_project_gallery_save', 'kriztian_project_gallery_nonce' );
+	?>
+	<div class="kriztian-project-gallery" data-project-gallery>
+		<input
+			type="hidden"
+			name="kriztian_project_gallery_ids"
+			value="<?php echo esc_attr( implode( ',', $gallery_ids ) ); ?>"
+			data-project-gallery-input
+		>
+
+		<p class="kriztian-project-gallery__description">
+			<?php esc_html_e( 'Select up to 20 images for the single project case study gallery. Drag thumbnails to reorder them.', 'kriztian-portfolio' ); ?>
+		</p>
+
+		<div class="kriztian-project-gallery__actions">
+			<button type="button" class="button button-primary" data-project-gallery-add>
+				<?php esc_html_e( 'Add Images', 'kriztian-portfolio' ); ?>
+			</button>
+			<button type="button" class="button" data-project-gallery-clear>
+				<?php esc_html_e( 'Clear Gallery', 'kriztian-portfolio' ); ?>
+			</button>
+		</div>
+
+		<ul class="kriztian-project-gallery__grid" data-project-gallery-list>
+			<?php foreach ( $gallery_ids as $attachment_id ) : ?>
+				<li class="kriztian-project-gallery__item" draggable="true" data-attachment-id="<?php echo esc_attr( $attachment_id ); ?>">
+					<div class="kriztian-project-gallery__thumb">
+						<?php echo wp_get_attachment_image( $attachment_id, 'thumbnail', false, array( 'loading' => 'lazy' ) ); ?>
+					</div>
+					<button type="button" class="button-link-delete kriztian-project-gallery__remove" data-project-gallery-remove>
+						<?php esc_html_e( 'Remove', 'kriztian-portfolio' ); ?>
+					</button>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+	<?php
+}
+
+/**
+ * Render native Case Study Sections meta box.
+ *
+ * @param WP_Post $post Current post.
+ */
+function kriztian_portfolio_render_case_study_sections_meta_box( $post ) {
+	$sections = kriztian_portfolio_normalize_case_study_sections( get_post_meta( $post->ID, '_case_study_sections', true ) );
+	$layouts  = kriztian_portfolio_get_case_study_layouts();
+
+	wp_nonce_field( 'kriztian_case_study_sections_save', 'kriztian_case_study_sections_nonce' );
+	?>
+	<div class="kriztian-case-sections" data-case-study-sections>
+		<input
+			type="hidden"
+			name="kriztian_case_study_sections"
+			value="<?php echo esc_attr( wp_json_encode( $sections ) ); ?>"
+			data-case-study-sections-input
+		>
+
+		<p class="kriztian-case-sections__description">
+			<?php esc_html_e( 'Build modular visual sections for featured case studies. Add images, labels, captions, and choose a layout per section.', 'kriztian-portfolio' ); ?>
+		</p>
+
+		<div class="kriztian-case-sections__actions">
+			<button type="button" class="button button-primary" data-case-study-add-section>
+				<?php esc_html_e( 'Add Section', 'kriztian-portfolio' ); ?>
+			</button>
+		</div>
+
+		<div class="kriztian-case-sections__list" data-case-study-sections-list>
+			<?php foreach ( $sections as $section_index => $section ) : ?>
+				<div class="kriztian-case-section" data-case-study-section draggable="true">
+					<div class="kriztian-case-section__header">
+						<span class="kriztian-case-section__handle" aria-hidden="true">Drag</span>
+						<button type="button" class="button-link kriztian-case-section__toggle" data-case-study-toggle>
+							<span data-case-study-section-summary><?php echo esc_html( $section['title'] ? $section['title'] : sprintf( __( 'Section %d', 'kriztian-portfolio' ), $section_index + 1 ) ); ?></span>
+						</button>
+						<div class="kriztian-case-section__header-actions">
+							<button type="button" class="button" data-case-study-duplicate-section><?php esc_html_e( 'Duplicate', 'kriztian-portfolio' ); ?></button>
+							<button type="button" class="button-link-delete" data-case-study-remove-section><?php esc_html_e( 'Remove Section', 'kriztian-portfolio' ); ?></button>
+						</div>
+					</div>
+
+					<div class="kriztian-case-section__body">
+						<label>
+							<span><?php esc_html_e( 'Section Title', 'kriztian-portfolio' ); ?></span>
+							<input type="text" value="<?php echo esc_attr( $section['title'] ); ?>" data-case-study-title>
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Short Description', 'kriztian-portfolio' ); ?></span>
+							<textarea rows="3" data-case-study-description><?php echo esc_textarea( $section['description'] ); ?></textarea>
+						</label>
+
+						<label>
+							<span><?php esc_html_e( 'Layout', 'kriztian-portfolio' ); ?></span>
+							<select data-case-study-layout>
+								<?php foreach ( $layouts as $layout_value => $layout_label ) : ?>
+									<option value="<?php echo esc_attr( $layout_value ); ?>" <?php selected( $section['layout'], $layout_value ); ?>>
+										<?php echo esc_html( $layout_label ); ?>
+									</option>
+								<?php endforeach; ?>
+							</select>
+						</label>
+
+						<div class="kriztian-case-section__media">
+							<div class="kriztian-case-section__media-actions">
+								<button type="button" class="button" data-case-study-add-images><?php esc_html_e( 'Add Images', 'kriztian-portfolio' ); ?></button>
+							</div>
+							<ul class="kriztian-case-section__items" data-case-study-items>
+								<?php foreach ( $section['items'] as $item ) : ?>
+									<li class="kriztian-case-item" draggable="true" data-attachment-id="<?php echo esc_attr( $item['attachment_id'] ); ?>">
+										<span class="kriztian-case-item__handle" aria-hidden="true">Drag</span>
+										<div class="kriztian-case-item__thumb">
+											<?php echo wp_get_attachment_image( $item['attachment_id'], 'thumbnail', false, array( 'loading' => 'lazy' ) ); ?>
+										</div>
+										<div class="kriztian-case-item__fields">
+											<label>
+												<span><?php esc_html_e( 'Label', 'kriztian-portfolio' ); ?></span>
+												<input type="text" value="<?php echo esc_attr( $item['label'] ); ?>" data-case-study-item-label>
+											</label>
+											<label>
+												<span><?php esc_html_e( 'Caption', 'kriztian-portfolio' ); ?></span>
+												<textarea rows="2" data-case-study-item-caption><?php echo esc_textarea( $item['caption'] ); ?></textarea>
+											</label>
+											<button type="button" class="button-link-delete" data-case-study-remove-image><?php esc_html_e( 'Remove Image', 'kriztian-portfolio' ); ?></button>
+										</div>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					</div>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	</div>
+	<?php
+}
+
+/**
+ * Save native Project Gallery meta.
+ *
+ * @param int $post_id Current post ID.
+ */
+function kriztian_portfolio_save_project_gallery_meta( $post_id ) {
+	if ( ! isset( $_POST['kriztian_project_gallery_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['kriztian_project_gallery_nonce'] ) ), 'kriztian_project_gallery_save' ) ) {
+		return;
+	}
+
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+
+	if ( wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$raw_gallery_ids = isset( $_POST['kriztian_project_gallery_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['kriztian_project_gallery_ids'] ) ) : '';
+	$gallery_ids     = array_slice( kriztian_portfolio_normalize_gallery_ids( $raw_gallery_ids ), 0, 20 );
+
+	if ( empty( $gallery_ids ) ) {
+		delete_post_meta( $post_id, '_project_gallery_ids' );
+		return;
+	}
+
+	update_post_meta( $post_id, '_project_gallery_ids', implode( ',', $gallery_ids ) );
+}
+add_action( 'save_post_portfolio_project', 'kriztian_portfolio_save_project_gallery_meta' );
+
+/**
+ * Save native Case Study Sections meta.
+ *
+ * @param int $post_id Current post ID.
+ */
+function kriztian_portfolio_save_case_study_sections_meta( $post_id ) {
+	if ( ! isset( $_POST['kriztian_case_study_sections_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['kriztian_case_study_sections_nonce'] ) ), 'kriztian_case_study_sections_save' ) ) {
+		return;
+	}
+
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+
+	if ( wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$raw_sections = isset( $_POST['kriztian_case_study_sections'] ) ? wp_unslash( $_POST['kriztian_case_study_sections'] ) : '';
+	$sections     = kriztian_portfolio_normalize_case_study_sections( $raw_sections );
+
+	if ( empty( $sections ) ) {
+		delete_post_meta( $post_id, '_case_study_sections' );
+		return;
+	}
+
+	// WordPress unslashes metadata before storing it. Preserve JSON escapes.
+	update_post_meta( $post_id, '_case_study_sections', wp_slash( wp_json_encode( $sections ) ) );
+}
+add_action( 'save_post_portfolio_project', 'kriztian_portfolio_save_case_study_sections_meta' );
 
 /**
  * Safely get an ACF-backed taxonomy field value without requiring ACF.

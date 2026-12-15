@@ -1,5 +1,409 @@
 # Build Log
 
+## 2026-12-15: Portfolio responsive and editor QA
+
+- Follow-up in signed-in WP Admin: dragged the first Project Gallery thumbnail to third, saved the draft and reloaded. Confirmed Print, Mobile, Social order. Clicked Clear Gallery, saved and reloaded again: zero thumbnails, no native gallery meta, all three media attachments intact. Trashed the temporary draft.
+
+- Checked 390, 430, 768, 820, 1024, 1280, 1440 and 1920px: 40 browser layout checks passed for the live single category, simulated 2/3/6-card categories using archive cards, and /work/. Checked columns, centering, bounds, row separation, footer clearance and media height. Tested PHP class selection separately with 1/2/3/6 results.
+- Fixed gallery sorting within rows and reset the reused media selection. Restored draggable saved sections, duplicate thumbnail previews, and JSON escaping for quotes, Unicode and line breaks.
+- WordPress PHP save hooks: temporary draft with existing attachments passed reload, reorder, removal and clear checks across all seven layouts. Draft removed. Browser controls passed eight isolated checks with simulated media selection.
+- Signed-in WP Admin: fixed gallery picker initialization by resetting selection after choosing images. Verified three gallery thumbnails and two builder sections with quoted, multiline captions after draft save/reload. Confirmed removal persisted via WordPress metadata (two images and one section remaining). Moved the temporary editor draft to Trash. Drag and clear were tested separately via isolated controls and save hooks, not by hand in the signed-in editor. No published content or frontend design changes.
+
+## 2026-07-10: Work Category Single and Two Result Grid Polish
+
+### Files Changed
+
+- `taxonomy-work_category.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### Summary
+
+- Added dynamic Work Category archive grid behavior for exactly one, exactly two, and three-or-more project states.
+- Preserved CPT, taxonomy registration, project queries, project order, card template data, archive URLs, homepage, and `/work/` archive behavior.
+
+### Dynamic Count Logic
+
+- Updated the taxonomy template to use the query `found_posts` count.
+- Exactly one project receives `portfolio-grid--single-result`.
+- Exactly two projects receive `portfolio-grid--two-results`.
+- Three or more projects use the normal `portfolio-grid` behavior.
+- No admin action or hardcoded project count is required when projects are added.
+
+### Visual Refinements
+
+- One-result category pages keep the card centered with a controlled max width.
+- Single-result card media now uses a landscape `16 / 10` treatment with a desktop max-height cap of `28.75rem`.
+- Two-result category pages use a centered two-column desktop grid with equal card widths.
+- Two-result grids stack to one column under the existing mobile breakpoint.
+- Category-only vertical spacing between the hero/back link and project grid was tightened without affecting `/work/`.
+
+### Verification Performed
+
+- PHP syntax check passed for `taxonomy-work_category.php`.
+- `git diff --check` passed.
+- LocalWP page checks could not complete from the shell because `kriztianbeltran-local.local` returned curl HTTP code `000` / connection failure at test time.
+
+### Manual Test Steps
+
+- For a category with 1 project, confirm the card is centered, controlled in width, and the image no longer dominates the page.
+- For a category with 2 projects, confirm the grid is centered as two equal desktop columns and stacks on mobile.
+- For a category with 3 or more projects, confirm the normal archive grid returns to three desktop columns, two tablet columns, and one mobile column.
+- Confirm `/work/` archive cards remain unchanged.
+
+## 2026-07-10: Case Study Content Overflow and Hierarchy Fix
+
+### Files Changed
+
+- `single-portfolio_project.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### Root Cause Found
+
+- The Goal/Solution area uses a two-column CSS grid whose children inherited normal stretch behavior and did not explicitly define safe shrink/wrap behavior for the grid items and text descendants.
+- Combined with the wider case study canvas and `.portfolio-single__article { overflow-x: clip; }`, any oversized child text width could appear clipped instead of naturally wrapping.
+- Goal and Solution also appeared taller than necessary because grid items stretched to the row height by default.
+
+### Fixes Applied
+
+- Added scoped width safety to `.portfolio-single__case-editorial` and `.portfolio-single__case-pair`:
+  - `width: 100%`
+  - `max-width: 100%`
+  - `min-width: 0`
+  - natural `height: auto` / `min-height: 0` for Goal and Solution cards.
+- Updated `.portfolio-single__case-pair` to use `align-items: start` so Goal and Solution cards follow their content height instead of stretching into large empty cards.
+- Preserved the desktop two-column Goal/Solution layout, with a scoped stack at narrower widths.
+- Added wrapping safeguards for case editorial headings and paragraphs:
+  - `overflow-wrap: break-word`
+  - `white-space: normal`
+  - `word-break: normal`
+- Kept full project copy visible; no clipping, ellipsis, line clamp, fixed height, or hidden overflow workaround was used.
+
+### Hierarchy Changes
+
+- Updated Challenge eyebrow from `The Challenge` to `The Problem`.
+- Kept Challenge heading as `The Challenge`.
+- Updated Outcome eyebrow from `Outcome` to `Result`.
+- Updated Outcome heading to `The Outcome`.
+- Preserved all saved project field content and semantic heading levels.
+
+### Regression Notes
+
+- Did not change modular Case Study Sections, Selected Work layouts, lightbox logic, Project Gallery fallback, Project Details, Related Projects, final CTA, archives, homepage, navigation, admin builders, CPT, taxonomy, ACF fields, or saved project data.
+- Previous scale and Selected Work polish remains intact.
+
+### Verification Performed
+
+- PHP syntax check passed for `single-portfolio_project.php`.
+- `git diff --check` passed.
+- `stylelint` was not available in the shell environment for CSS validation.
+- LocalWP page checks could not complete from the shell because `kriztianbeltran-local.local` returned curl HTTP code `000` / connection failure at test time.
+
+## 2026-07-10: Final Portfolio Scale and Balance Polish
+
+### Files Changed
+
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### Summary
+
+- Performed a CSS-only scale and balance pass on single portfolio case study pages and one-project Work Category archive pages.
+- Did not change backend architecture, saved meta, image assignments, section order, lightbox logic, CPT, taxonomy, ACF fields, navigation, homepage, project data, or admin builders.
+
+### Case Study Refinements
+
+- Slightly widened the single case study content canvas while keeping text blocks constrained by their existing max-widths.
+- Tightened the spacing between the single project hero and Project Details by reducing the top padding of the content wrap.
+- Increased Selected Work visual scale so Before / After, Desktop + Mobile, campaign boards, and featured visuals have more room on desktop.
+- Preserved `object-fit: contain` for presentation boards, campaign assets, print collateral, and desktop/mobile visuals.
+- Adjusted Desktop + Mobile sections toward a wider desktop visual and narrower centered mobile visual.
+- Increased modular section title, description, and image label readability without changing global site typography.
+- Improved Project Details value line-height while preserving compact density.
+
+### One-Project Category Refinements
+
+- Kept `.portfolio-grid--single-result` centered with controlled width.
+- Reduced single-result card media dominance with a controlled `16 / 10` media ratio and max-height cap.
+- Tightened Work Category page hero and project-section spacing without affecting `/work/` archive cards or multi-project category grids.
+
+### Verification Performed
+
+- `git diff --check` passed.
+- No PHP files were changed in this pass, so PHP syntax lint was not required.
+- LocalWP page checks could not complete from the shell because `kriztianbeltran-local.local` returned curl HTTP code `000` / connection failure at test time.
+
+## 2026-07-10: Case Study Selected Work and Single Category Polish
+
+### Files Changed
+
+- `single-portfolio_project.php`
+- `assets/css/main.css`
+- `BUILD_LOG.md`
+
+### Summary
+
+- Polished modular Selected Work sections on single portfolio case studies without changing the backend architecture, saved meta structure, lightbox behavior, CPT, taxonomy, ACF fields, or project content.
+- Refined one-project Work Category archive layout so a single card is centered and controlled instead of feeling oversized or stranded.
+
+### Selected Work Polish
+
+- Kept one subtle outer Selected Work container.
+- Reduced nested-card heaviness by removing panel backgrounds and borders from individual modular sections.
+- Added subtle dividers and better spacing between modular sections.
+- Strengthened modular section title hierarchy while keeping descriptions compact, muted, and readable.
+- Reduced internal padding so the visual artwork becomes the dominant element.
+- Added default visual labels for Before / After sections when the editor leaves the first two item labels blank.
+- Styled Before / After labels as compact blue-accent pills.
+- Adjusted Desktop + Mobile layout to use a wider desktop visual and narrower centered mobile visual.
+- Preserved `object-fit: contain` for presentation layouts so boards, campaign assets, print collateral, and device presentations are not cropped.
+- Constrained Featured Visual first images with a controlled desktop max-width for tall artwork while keeping small screens fluid.
+
+### Work Category Archive Polish
+
+- Reduced Work Category hero vertical spacing only on taxonomy archive pages.
+- Tightened the Back to all work link spacing and the gap before the project grid.
+- Centered `.portfolio-grid--single-result` and limited it to a controlled max width.
+- Preserved normal multi-project grid behavior and `/work/` archive cards.
+
+### Verification Performed
+
+- PHP syntax check passed for `single-portfolio_project.php`.
+- `git diff --check` passed.
+- LocalWP page checks could not complete from the shell because `kriztianbeltran-local.local` returned curl HTTP code `000` / connection failure at test time.
+- No backend, admin builder, saved content, project data, homepage, navigation, or lightbox JavaScript changes were made in this polish pass.
+
+## 2026-07-10: Native Modular Case Study Sections
+
+### Files Changed
+
+- `inc/portfolio.php`
+- `inc/enqueue.php`
+- `single-portfolio_project.php`
+- `assets/css/main.css`
+- `assets/js/case-study.js`
+- `assets/js/admin-case-study-sections.js`
+- `assets/css/admin-case-study-sections.css`
+- `BUILD_LOG.md`
+
+### Summary
+
+- Added a native WordPress `Case Study Sections` meta box for `portfolio_project` posts.
+- Stores modular case study section data under `_case_study_sections`.
+- Does not depend on ACF Pro and keeps the native `_project_gallery_ids` gallery as a backward-compatible fallback.
+- Preserved the existing Project Gallery meta box, Featured Image behavior, Project Hero Image behavior, CPT, taxonomy, and ACF field groups other than the removed Pro-only gallery field.
+
+### Admin Section Builder
+
+- Supports adding, duplicating, removing, collapsing, and drag-reordering sections.
+- Supports these layouts: Before / After, Desktop + Mobile, Featured Visual, Two-Column Grid, Three-Column Grid, Thumbnail Gallery, and Full-Width Image.
+- Each section supports title, short description, layout selection, and ordered image items.
+- Image items support native Media Library multi-select, thumbnail previews, labels, captions, drag-reordering, and removal.
+- Save flow includes nonce verification, capability checks, autosave/revision protection, attachment validation, and sanitized section data.
+
+### Frontend Rendering
+
+- Single portfolio pages now load visual work in this priority order:
+  - native `_case_study_sections` modular sections,
+  - native `_project_gallery_ids` Project Gallery fallback,
+  - legacy ACF `project_gallery` fallback.
+- Modular sections render after Overview and before The Challenge.
+- Empty or invalid section data renders no empty gallery area.
+- Images use WordPress responsive image output, alt text fallback, lazy loading below the first section image, and `decoding="async"`.
+
+### Lightbox Upgrade
+
+- Upgraded `case-study.js` into one shared ordered carousel across modular sections and fallback galleries.
+- Added previous/next controls, close button, image counter, optional label/caption display, Escape close, ArrowLeft/ArrowRight navigation, overlay close, focus trap, focus return, swipe navigation, and wraparound navigation.
+- No external lightbox library or jQuery dependency was added.
+
+### QA Checklist
+
+- Confirm Case Study Sections meta box appears on portfolio project edit screens.
+- Confirm Add Images opens the native WordPress Media Library and allows multiple images.
+- Confirm image thumbnails remain visible after saving and reloading.
+- Confirm section and image ordering persists after Update.
+- Confirm removing an image or section persists after Update.
+- Confirm frontend renders `_case_study_sections` before falling back to `_project_gallery_ids`.
+- Confirm legacy ACF `project_gallery` remains a final fallback only.
+- Confirm no empty Selected Work or Project Gallery section renders when no valid images exist.
+- Confirm carousel lightbox supports keyboard, click, focus, and swipe controls.
+
+### Verification Performed
+
+- PHP syntax checks passed with LocalWP PHP for:
+  - `inc/portfolio.php`
+  - `inc/enqueue.php`
+  - `single-portfolio_project.php`
+  - `taxonomy-work_category.php`
+- JavaScript syntax checks passed for:
+  - `assets/js/case-study.js`
+  - `assets/js/admin-case-study-sections.js`
+  - `assets/js/admin-project-gallery.js`
+- `git diff --check` passed.
+- LocalWP browser smoke checks could not complete from the shell because `kriztianbeltran-local.local` returned curl HTTP code `000` / connection failure at test time.
+
+### Manual Admin Test Steps
+
+1. Open a portfolio project in WordPress Admin.
+2. Confirm the `Case Study Sections` meta box appears below the project editor fields.
+3. Click `Add Section`, enter a title/description, choose a layout, then click `Add Images`.
+4. Select multiple images from the Media Library and confirm thumbnails appear.
+5. Add labels/captions, drag images into a new order, duplicate/collapse/reorder a section, then click Update.
+6. Reload the editor and confirm section order, image order, labels, and captions persist.
+7. View the single project page and confirm Selected Work renders before The Challenge.
+8. Click gallery images and confirm the lightbox supports Previous, Next, Close, Escape, arrow keys, swipe, counter, labels, and captions.
+
+## 2026-07-10: Native Portfolio Project Gallery Meta Box
+
+### Files Changed
+
+- `inc/portfolio.php`
+- `inc/enqueue.php`
+- `single-portfolio_project.php`
+- `assets/js/admin-project-gallery.js`
+- `assets/css/admin-project-gallery.css`
+- `BUILD_LOG.md`
+
+### Summary
+
+- Replaced the unusable ACF Pro-only `project_gallery` gallery field with a native WordPress media meta box.
+- Kept all other ACF fields unchanged.
+- Preserved the existing frontend editorial gallery, captions, lightbox, responsive image behavior, and featured/standard case study behavior.
+
+### Admin Gallery System
+
+- Added a native `Project Gallery` meta box for `portfolio_project` posts.
+- Stores ordered attachment IDs under `_project_gallery_ids`.
+- Admin UI includes:
+  - `Add Images` button.
+  - native WordPress Media Library multi-select.
+  - image thumbnail preview grid.
+  - drag-and-drop reordering.
+  - per-image Remove controls.
+  - Clear Gallery control.
+- Added nonce verification, capability check, autosave/revision protection, and attachment ID sanitization.
+- Enqueues `wp_enqueue_media()` and the gallery admin assets only on portfolio project edit screens.
+
+### Frontend Gallery Loading
+
+- Single portfolio pages now load gallery IDs in this order:
+  - native `_project_gallery_ids` meta first,
+  - legacy ACF `project_gallery` data as fallback.
+- Gallery values are normalized into ordered attachment IDs before rendering.
+- Empty galleries still render no empty gallery section.
+
+### QA Checklist
+
+- Confirm Project Gallery no longer depends on ACF Pro.
+- Confirm Add Images opens the native Media Library in WP Admin.
+- Confirm multiple images can be selected.
+- Confirm thumbnails appear in the meta box after selection.
+- Confirm drag-and-drop ordering updates the hidden ordered ID list.
+- Confirm Remove and Clear Gallery update the hidden ordered ID list.
+- Confirm saved gallery IDs persist after Update/reload.
+- Confirm frontend gallery renders in saved order.
+- Confirm no gallery produces no empty gallery section.
+- Confirm standard showcase projects remain safe.
+
+## 2026-07-10: Featured Portfolio Case Study System
+
+### Files Changed
+
+- `inc/portfolio.php`
+- `inc/enqueue.php`
+- `single-portfolio_project.php`
+- `taxonomy-work_category.php`
+- `assets/css/main.css`
+- `assets/js/case-study.js`
+- `BUILD_LOG.md`
+
+### Summary
+
+- Upgraded the single portfolio template into a featured case study foundation while keeping standard showcase projects safe.
+- Preserved the existing CPT, taxonomy, archive cards, category cards, navigation, homepage sections, and project data.
+- Kept Featured Image as the archive/category card thumbnail source.
+- Kept Project Hero Image as the preferred single-project presentation image, with Featured Image fallback.
+
+### ACF Field Updated
+
+- Updated the existing `project_gallery` ACF gallery field to match the final case-study requirement:
+  - Return format: Image ID.
+  - Preview size: Medium.
+  - Library: All.
+  - Minimum: 0.
+  - Maximum: 20.
+- Existing project fields were preserved.
+
+### Featured vs Standard Behavior
+
+- Uses `case_study_level` to determine layout:
+  - `featured_case_study` renders the premium editorial case study layout.
+  - `standard_showcase` and missing values render safely with the simpler standard flow.
+- Featured case study hero now supports:
+  - two-column desktop layout,
+  - text-first mobile stacking,
+  - category pills,
+  - optional origin badge,
+  - Project Hero Image with Featured Image fallback.
+- Project title rendering uses non-breaking hyphens for display to reduce awkward hyphen line breaks without changing saved project titles.
+
+### Gallery Logic
+
+- Renders `project_gallery` after Overview only when images exist.
+- Gallery order follows ACF/Media Library order.
+- Editorial gallery pattern:
+  - images 1, 4, 7, etc. render wide,
+  - intervening images render in a two-column responsive grid.
+- Gallery images use WordPress responsive image output with `large` size, `srcset`, `sizes`, lazy loading below the first image, and `decoding="async"`.
+- Captions render only when attachment captions exist.
+- No empty gallery section renders when no gallery images are returned.
+
+### Accessibility Work
+
+- Added a lightweight accessible gallery lightbox:
+  - gallery image links are keyboard focusable,
+  - close button is visible and labelled,
+  - Escape closes the lightbox,
+  - clicking the overlay closes it,
+  - focus returns to the triggering gallery link,
+  - background scroll is disabled while open.
+- Main hero image is not lightbox-enabled.
+- Gallery image alt text uses attachment alt text with project title fallback.
+- CTA and gallery links keep visible focus treatment.
+
+### Performance Considerations
+
+- No external lightbox library was added.
+- No jQuery dependency was added.
+- `assets/js/case-study.js` is enqueued only on single portfolio project pages.
+- Gallery and hero images use native WordPress responsive image helpers.
+- No autoplay animation or heavy effects were added.
+
+### Category Archive Polish
+
+- Work category pages with exactly one project now add `portfolio-grid--single-result`.
+- One-card categories use a controlled max-width layout instead of a tiny card in an empty 3-column grid.
+- Multi-project category archives keep the normal responsive project grid.
+
+### QA Checklist
+
+- Confirmed `/work/` renders portfolio cards and does not load `case-study.js`.
+- Confirmed `/work-category/landing-pages/` renders `portfolio-grid--single-result` for its one-project category.
+- Confirmed `/work/conversion-landing-page-concept/` renders as a featured case study.
+- Confirmed the ESB featured case study renders Project Details, The Challenge, Related Projects, and the final CTA.
+- Confirmed the ESB page currently does not output a gallery section because the page response does not return gallery images.
+- Confirmed a standard showcase project renders without the featured hero class.
+- Confirmed related projects render and exclude the current project by query configuration.
+- Confirmed no PHP syntax errors in:
+  - `inc/portfolio.php`
+  - `inc/enqueue.php`
+  - `single-portfolio_project.php`
+  - `taxonomy-work_category.php`
+- Confirmed `git diff --check` passes.
+- Confirmed no PHP fatal, warning, or parse error text appears in checked LocalWP page responses.
+
 ## 2026-07-10: Modern Portfolio Case Study System Foundation
 
 ### Files Changed

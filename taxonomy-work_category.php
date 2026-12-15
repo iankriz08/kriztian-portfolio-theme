@@ -9,6 +9,14 @@ get_header();
 
 $current_term = get_queried_object();
 $archive_link = get_post_type_archive_link( 'portfolio_project' );
+$project_count = isset( $wp_query->found_posts ) ? (int) $wp_query->found_posts : 0;
+$grid_classes  = array( 'portfolio-grid' );
+
+if ( 1 === $project_count ) {
+	$grid_classes[] = 'portfolio-grid--single-result';
+} elseif ( 2 === $project_count ) {
+	$grid_classes[] = 'portfolio-grid--two-results';
+}
 ?>
 
 <main id="primary" class="portfolio-archive portfolio-archive--taxonomy">
@@ -32,7 +40,7 @@ $archive_link = get_post_type_archive_link( 'portfolio_project' );
 	<section class="portfolio-archive__section" aria-label="<?php echo esc_attr( sprintf( __( '%s projects', 'kriztian-portfolio' ), single_term_title( '', false ) ) ); ?>">
 		<div class="portfolio-archive__inner">
 			<?php if ( have_posts() ) : ?>
-				<div class="portfolio-grid">
+				<div class="<?php echo esc_attr( implode( ' ', $grid_classes ) ); ?>">
 					<?php
 					while ( have_posts() ) :
 						the_post();
