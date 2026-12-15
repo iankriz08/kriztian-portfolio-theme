@@ -90,8 +90,7 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 		<figure class="hero-section__media">
 			<img
 				class="hero-section__image"
-				data-dark="<?php echo esc_url( $hero_image_src ); ?>"
-				data-light="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/why-work-with-me copy.webp' ) ); ?>"
+				src="<?php echo esc_url( $hero_image_src ); ?>"
 				alt="<?php esc_attr_e( 'Kriztian Beltran, creative business growth partner', 'kriztian-portfolio' ); ?>"
 				width="425"
 				height="687"
@@ -99,12 +98,6 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 				fetchpriority="high"
 				decoding="async"
 			>
-			<script>
-				(function (img) {
-					img.src = document.documentElement.dataset.theme === 'light' ? img.dataset.light : img.dataset.dark;
-				})(document.currentScript.previousElementSibling);
-			</script>
-			<noscript><img class="hero-section__image" src="<?php echo esc_url( $hero_image_src ); ?>" width="425" height="687" alt="Kriztian Beltran, creative business growth partner"></noscript>
 		</figure>
 	</div>
 </section>

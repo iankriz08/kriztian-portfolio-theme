@@ -1,3 +1,10 @@
+## V3 staging | 2026-12-16
+
+- Dark-only header and navigation, larger branding, direct hero preload, reduced-motion-aware atmosphere. Retained V2 history.
+- Six approved 4:3 covers match 769232e. Dynamic software grouping, overview-first device tabs, collection captions, lightbox across tabs and inquiry CTA.
+- LocalWP: 30 creative projects plus NestBalance, 123 new WebP assets. Chrome tested 43 routes including a deliberate 404 at 12 widths, 63 lightbox entry points, invalid form, menu and Back. CMS API checks covered publish/draft, category, ACF, thumbnail, caption, alt and gallery order/removal/clear. Temporary entries removed.
+- Live measurements recorded separately after deployment.
+
 # Build Log
 
 ## 2026-12-15: Production release 1002dc4 live

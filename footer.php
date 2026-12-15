@@ -112,7 +112,6 @@
 
 		<div class="site-footer__bottom">
 			<?php the_privacy_policy_link(); ?>
-			<button class="theme-switch" type="button" hidden aria-pressed="false">Light theme</button>
 			<p class="site-footer__copyright">
 				<?php esc_html_e( '© 2026 Kriztian Beltran. All rights reserved.', 'kriztian-portfolio' ); ?>
 			</p>

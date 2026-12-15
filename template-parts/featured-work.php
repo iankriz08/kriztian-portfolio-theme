@@ -18,6 +18,8 @@
 		</div>
 
 		<?php get_template_part( 'template-parts/work-library' ); ?>
+		<?php if ( wp_count_terms( array( 'taxonomy' => 'work_category', 'hide_empty' => true ) ) > 6 ) : ?>
 		<p class="work-library-link"><a class="hero-section__button hero-section__button--primary" href="<?php echo esc_url( get_post_type_archive_link( 'portfolio_project' ) ); ?>">View All Work</a></p>
+		<?php endif; ?>
 	</div>
 </section>

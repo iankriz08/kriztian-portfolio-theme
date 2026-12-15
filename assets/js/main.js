@@ -8,33 +8,6 @@
 	if (placeholder) placeholder.textContent = 'Select a service';
 
 	var navigation = document.getElementById('site-navigation');
-	var root = document.documentElement;
-	var toggles = document.querySelectorAll('.theme-switch');
-	function sync() {
-		var light = root.dataset.theme === 'light';
-		var portrait = document.querySelector('.hero-section__media img[data-light]');
-		if (portrait) {
-			var src = light ? portrait.dataset.light : portrait.dataset.dark;
-			if (portrait.getAttribute('src') !== src) portrait.src = src;
-		}
-		toggles.forEach(function (toggle) {
-			toggle.hidden = false;
-			toggle.setAttribute('aria-pressed', String(light));
-			toggle.textContent = light ? 'Dark theme' : 'Light theme';
-		});
-	}
-	toggles.forEach(function (toggle) {
-		toggle.addEventListener('click', function () {
-			root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-			sync();
-			try { localStorage.setItem('kb-theme', root.dataset.theme); } catch (error) {}
-		});
-	});
-	sync();
-	window.addEventListener('pageshow', function () {
-		try { root.dataset.theme = localStorage.getItem('kb-theme') || 'dark'; } catch (error) {}
-		sync();
-	});
 	if (!navigation) {
 		return;
 	}

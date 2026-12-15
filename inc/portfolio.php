@@ -351,6 +351,13 @@ function kriztian_portfolio_register_portfolio_acf_fields() {
 					'rows'  => 3,
 				),
 				array(
+					'key' => 'field_kriztian_category_software',
+					'label' => 'Group with software and applications',
+					'name' => 'category_software',
+					'type' => 'true_false',
+					'ui' => 1,
+				),
+				array(
 					'key'   => 'field_kriztian_category_archive_only',
 					'name'  => 'category_archive_only',
 					'label' => 'Exclude from homepage',

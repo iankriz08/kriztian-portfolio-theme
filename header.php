@@ -14,20 +14,9 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<script>try { if (localStorage.getItem('kb-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+	<meta name="color-scheme" content="dark">
 	<?php if ( is_front_page() ) : ?>
-		<script>
-			(function () {
-				const link = document.createElement('link');
-				link.rel = 'preload';
-				link.as = 'image';
-				link.fetchPriority = 'high';
-				link.href = document.documentElement.dataset.theme === 'light'
-					? <?php echo wp_json_encode( kriztian_portfolio_asset_uri( 'assets/images/why-work-with-me copy.webp' ) ); ?>
-					: <?php echo wp_json_encode( kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-beltran.webp' ) ); ?>;
-				document.head.appendChild(link);
-			})();
-		</script>
+		<link rel="preload" as="image" fetchpriority="high" href="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-beltran.webp' ) ); ?>">
 	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
@@ -40,11 +29,6 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 		<?php esc_html_e( 'Skip to content', 'kriztian-portfolio' ); ?>
 	</a>
 
-	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-		<filter id="kb-navy" color-interpolation-filters="sRGB">
-			<feColorMatrix values="0 0 0 0 .04  -.92 1 0 0 0  -.84 0 1 0 0  0 0 0 1 0"/>
-		</filter>
-	</svg>
 	<header id="masthead" class="site-header" role="banner">
 		<div class="site-header__inner">
 			<div class="site-branding">

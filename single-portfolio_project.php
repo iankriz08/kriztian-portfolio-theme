@@ -8,7 +8,7 @@ while ( have_posts() ) :
 	$slug = isset( $_GET['collection'] ) && is_string( $_GET['collection'] ) ? sanitize_title( wp_unslash( $_GET['collection'] ) ) : '';
 	$term = current( wp_list_filter( $terms, array( 'slug' => $slug ) ) ) ?: ( $terms[0] ?? null );
 	$groups = array();
-	foreach ( array( 'desktop', 'tablet', 'mobile', 'gallery' ) as $key ) {
+	foreach ( array( 'gallery', 'desktop', 'tablet', 'mobile' ) as $key ) {
 		$meta = '_project_' . $key . '_ids';
 		if ( 'gallery' === $key && ! metadata_exists( 'post', $id, $meta ) ) {
 			$meta = 'project_gallery';
@@ -43,21 +43,34 @@ while ( have_posts() ) :
 			<?php if ( count( $groups ) > 1 ) : ?>
 				<div class="device-picker" role="group" aria-label="Preview size" hidden>
 					<?php foreach ( $groups as $key => $ids ) : ?>
-						<button type="button" aria-controls="preview-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( ucfirst( $key ) ); ?></button>
+						<button type="button" aria-controls="preview-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( 'gallery' === $key ? 'Overview' : ucfirst( $key ) ); ?></button>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
 			<?php foreach ( $groups as $key => $ids ) : ?>
 				<div id="preview-<?php echo esc_attr( $key ); ?>" class="showcase">
-					<?php foreach ( $ids as $index => $attachment ) :
+					<?php
+					// Captions formatted as "Collection | Item" can group a mixed gallery.
+					$captions = array_map( 'wp_get_attachment_caption', $ids );
+					$collections = array_map( static function ( $caption ) {
+						return strpos( (string) $caption, ' | ' ) !== false ? explode( ' | ', $caption, 2 )[0] : '';
+					}, $captions );
+					$grouped = count( array_unique( array_filter( $collections ) ) ) > 1;
+					$previous = '';
+					foreach ( $ids as $index => $attachment ) :
+						$collection = $collections[ $index ];
+						if ( $grouped && $collection && $previous !== $collection ) : ?>
+							<h2 class="showcase-heading"><?php echo esc_html( $collection ); ?></h2>
+						<?php endif;
+						$previous = $collection;
 						$alt = get_post_meta( $attachment, '_wp_attachment_image_alt', true ) ?: get_the_title() . ' ' . $key . ' ' . ( $index + 1 );
 						?>
 						<figure>
 							<a href="<?php echo esc_url( wp_get_attachment_url( $attachment ) ); ?>" aria-label="<?php echo esc_attr( 'Enlarge: ' . $alt ); ?>">
 								<?php echo wp_get_attachment_image( $attachment, '1536x1536', false, array( 'alt' => $alt, 'sizes' => 'auto, (min-width: 1200px) 1200px, 100vw', 'loading' => 'lazy' ) ); ?>
 							</a>
-							<?php if ( wp_get_attachment_caption( $attachment ) ) : ?>
-								<figcaption><?php echo esc_html( wp_get_attachment_caption( $attachment ) ); ?></figcaption>
+							<?php if ( $captions[ $index ] ) : ?>
+								<figcaption><?php echo esc_html( $captions[ $index ] ); ?></figcaption>
 							<?php endif; ?>
 						</figure>
 					<?php endforeach; ?>
@@ -65,6 +78,7 @@ while ( have_posts() ) :
 			<?php endforeach; ?>
 			<dialog class="art-viewer" aria-label="Project images">
 				<div class="art-stage"><img alt="" draggable="false"></div>
+				<p class="art-caption"></p>
 				<div class="art-tools">
 					<button aria-label="Previous image" data-action="prev">&larr;</button>
 					<output></output>
@@ -88,6 +102,7 @@ while ( have_posts() ) :
 				<?php endif;
 				wp_reset_postdata();
 			endif; ?>
+			<a class="hero-section__button hero-section__button--primary showcase-cta" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Start a Project &rarr;</a>
 		</div>
 	</main>
 <?php endwhile;

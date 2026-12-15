@@ -32,6 +32,7 @@
 		index = (i + links.length) % links.length;
 		image.src = links[index].href;
 		image.alt = links[index].querySelector('img').alt;
+		dialog.querySelector('.art-caption').textContent = links[index].closest('figure').querySelector('figcaption')?.textContent || image.alt;
 		dialog.querySelector('output').textContent = (index + 1) + ' / ' + links.length;
 		scale = 1;
 		x = y = 0;
@@ -42,7 +43,7 @@
 			if (event.ctrlKey || event.metaKey || event.shiftKey) return;
 			event.preventDefault();
 			trigger = link;
-			links = [...link.closest('.showcase').querySelectorAll('a')];
+			links = [...document.querySelectorAll('.showcase a')];
 			dialog.showModal();
 			show(links.indexOf(link));
 		});
