@@ -1,186 +1,98 @@
-/**
- * Lightweight accessible case study gallery carousel lightbox.
- */
-(function () {
-	'use strict';
-
-	var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-case-study-lightbox]'));
-	var dialog = document.querySelector('[data-case-study-lightbox-dialog]');
-	var image = dialog ? dialog.querySelector('[data-case-study-lightbox-image]') : null;
-	var closeButton = dialog ? dialog.querySelector('[data-case-study-lightbox-close]') : null;
-	var previousButton = dialog ? dialog.querySelector('[data-case-study-lightbox-prev]') : null;
-	var nextButton = dialog ? dialog.querySelector('[data-case-study-lightbox-next]') : null;
-	var counter = dialog ? dialog.querySelector('[data-case-study-lightbox-counter]') : null;
-	var label = dialog ? dialog.querySelector('[data-case-study-lightbox-label]') : null;
-	var caption = dialog ? dialog.querySelector('[data-case-study-lightbox-caption]') : null;
-	var activeTrigger = null;
-	var activeIndex = 0;
-	var touchStartX = 0;
-
-	if (!triggers.length || !dialog || !image || !closeButton || !previousButton || !nextButton || !counter) {
-		return;
-	}
-
-	function getTriggerData(trigger) {
-		var triggerImage = trigger.querySelector('img');
-
-		return {
-			src: trigger.getAttribute('href'),
-			alt: triggerImage ? triggerImage.getAttribute('alt') || '' : '',
-			label: trigger.getAttribute('data-case-study-lightbox-label') || '',
-			caption: trigger.getAttribute('data-case-study-lightbox-caption') || ''
-		};
-	}
-
-	function setText(element, text) {
-		if (!element) {
-			return;
+(() => {
+	const picker = document.querySelector('.device-picker');
+	if (picker) {
+		const buttons = [...picker.querySelectorAll('button')];
+		function select(button) {
+			for (const item of buttons) {
+				item.setAttribute('aria-pressed', String(item === button));
+				document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+			}
 		}
-
-		element.textContent = text;
-		element.hidden = !text;
+		buttons.forEach(button => button.addEventListener('click', () => select(button)));
+		select(buttons[0]);
+		picker.hidden = false;
 	}
 
-	function preloadAdjacent() {
-		var previousIndex = (activeIndex - 1 + triggers.length) % triggers.length;
-		var nextIndex = (activeIndex + 1) % triggers.length;
+	const dialog = document.querySelector('.art-viewer');
+	if (!dialog?.showModal) return;
+	const stage = dialog.querySelector('.art-stage');
+	const image = stage.querySelector('img');
+	let links, index, trigger, start;
+	let scale = 1, x = 0, y = 0;
 
-		[previousIndex, nextIndex].forEach(function (index) {
-			var preloadImage = new window.Image();
-			preloadImage.src = triggers[index].getAttribute('href');
-		});
+	function transform() {
+		const dx = Math.max(0, (image.offsetWidth * scale - stage.clientWidth) / 2);
+		const dy = Math.max(0, (image.offsetHeight * scale - stage.clientHeight) / 2);
+		x = Math.min(dx, Math.max(-dx, x));
+		y = Math.min(dy, Math.max(-dy, y));
+		image.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+		stage.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
 	}
-
-	function updateLightbox() {
-		var data = getTriggerData(triggers[activeIndex]);
-
-		image.setAttribute('src', data.src);
-		image.setAttribute('alt', data.alt);
-		counter.textContent = String(activeIndex + 1) + ' / ' + String(triggers.length);
-		setText(label, data.label);
-		setText(caption, data.caption);
-		preloadAdjacent();
+	function show(i) {
+		index = (i + links.length) % links.length;
+		image.src = links[index].href;
+		image.alt = links[index].querySelector('img').alt;
+		dialog.querySelector('output').textContent = (index + 1) + ' / ' + links.length;
+		scale = 1;
+		x = y = 0;
+		transform();
 	}
-
-	function openLightbox(index) {
-		activeIndex = index;
-		activeTrigger = triggers[activeIndex];
-		updateLightbox();
-		dialog.hidden = false;
-		dialog.setAttribute('aria-hidden', 'false');
-		document.body.classList.add('case-study-lightbox-open');
-		closeButton.focus();
-	}
-
-	function closeLightbox() {
-		dialog.hidden = true;
-		dialog.setAttribute('aria-hidden', 'true');
-		image.removeAttribute('src');
-		image.setAttribute('alt', '');
-		document.body.classList.remove('case-study-lightbox-open');
-
-		if (activeTrigger) {
-			activeTrigger.focus();
-			activeTrigger = null;
-		}
-	}
-
-	function showPrevious() {
-		activeIndex = (activeIndex - 1 + triggers.length) % triggers.length;
-		updateLightbox();
-	}
-
-	function showNext() {
-		activeIndex = (activeIndex + 1) % triggers.length;
-		updateLightbox();
-	}
-
-	function getFocusableElements() {
-		return Array.prototype.slice.call(dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
-	}
-
-	function trapFocus(event) {
-		var focusable = getFocusableElements();
-		var first = focusable[0];
-		var last = focusable[focusable.length - 1];
-
-		if (!focusable.length || event.key !== 'Tab') {
-			return;
-		}
-
-		if (event.shiftKey && document.activeElement === first) {
+	document.querySelectorAll('.showcase a').forEach(link => {
+		link.addEventListener('click', event => {
+			if (event.ctrlKey || event.metaKey || event.shiftKey) return;
 			event.preventDefault();
-			last.focus();
-		} else if (!event.shiftKey && document.activeElement === last) {
-			event.preventDefault();
-			first.focus();
-		}
-	}
-
-	triggers.forEach(function (trigger, index) {
-		trigger.addEventListener('click', function (event) {
-			event.preventDefault();
-			openLightbox(index);
+			trigger = link;
+			links = [...link.closest('.showcase').querySelectorAll('a')];
+			dialog.showModal();
+			show(links.indexOf(link));
 		});
 	});
-
-	closeButton.addEventListener('click', closeLightbox);
-	previousButton.addEventListener('click', showPrevious);
-	nextButton.addEventListener('click', showNext);
-
-	dialog.addEventListener('click', function (event) {
-		if (event.target === dialog) {
-			closeLightbox();
-		}
+	dialog.addEventListener('close', () => {
+		start = null;
+		trigger.focus({preventScroll: true});
 	});
-
-	dialog.addEventListener('touchstart', function (event) {
-		if (!event.changedTouches.length) {
-			return;
-		}
-
-		touchStartX = event.changedTouches[0].screenX;
-	}, { passive: true });
-
-	dialog.addEventListener('touchend', function (event) {
-		var touchEndX;
-		var swipeDistance;
-
-		if (!event.changedTouches.length) {
-			return;
-		}
-
-		touchEndX = event.changedTouches[0].screenX;
-		swipeDistance = touchEndX - touchStartX;
-
-		if (Math.abs(swipeDistance) < 50) {
-			return;
-		}
-
-		if (swipeDistance > 0) {
-			showPrevious();
-		} else {
-			showNext();
-		}
-	}, { passive: true });
-
-	document.addEventListener('keydown', function (event) {
-		if (dialog.hidden) {
-			return;
-		}
-
-		if (event.key === 'Escape') {
-			closeLightbox();
-		}
-
-		if (event.key === 'ArrowLeft') {
-			showPrevious();
-		}
-
-		if (event.key === 'ArrowRight') {
-			showNext();
-		}
-
-		trapFocus(event);
+	function act(action) {
+		if (action === 'close') return dialog.close();
+		if (action === 'prev' || action === 'next') return show(index + (action === 'next' ? 1 : -1));
+		if (action === 'fit') scale = 1;
+		if (action === 'in') scale = Math.min(32, scale * 2);
+		if (action === 'out') scale = Math.max(1, scale / 2);
+		transform();
+	}
+	dialog.querySelectorAll('button').forEach(button => {
+		button.addEventListener('click', () => act(button.dataset.action));
 	});
-}());
+	dialog.addEventListener('keydown', e => {
+		const key = e.key;
+		if (scale > 1 && key.startsWith('Arrow') && !e.shiftKey) {
+			e.preventDefault();
+			x += key === 'ArrowLeft' ? 80 : key === 'ArrowRight' ? -80 : 0;
+			y += key === 'ArrowUp' ? 80 : key === 'ArrowDown' ? -80 : 0;
+			transform();
+			return;
+		}
+		const action = {ArrowLeft:'prev', ArrowRight:'next', '+':'in', '=':'in', '-':'out', '0':'fit'}[key];
+		if (action && !e.ctrlKey && !e.metaKey) act(action);
+	});
+	stage.addEventListener('pointerdown', e => {
+		if (!e.isPrimary) return;
+		stage.setPointerCapture(e.pointerId);
+		start = {x, y, left:e.clientX, top:e.clientY};
+	});
+	stage.addEventListener('pointermove', e => {
+		if (!start || !e.isPrimary || scale === 1) return;
+		x = start.x + e.clientX - start.left;
+		y = start.y + e.clientY - start.top;
+		transform();
+	});
+	stage.addEventListener('pointerup', e => {
+		if (!start || !e.isPrimary) return;
+		const dx = e.clientX - start.left, dy = e.clientY - start.top;
+		if (scale === 1 && Math.abs(dx) > Math.max(45, Math.abs(dy))) act(dx < 0 ? 'next' : 'prev');
+		else if (Math.hypot(dx,dy) < 6) act(scale === 1 ? 'in' : 'fit');
+		start = null;
+	});
+	stage.addEventListener('pointercancel', () => { start = null; });
+	image.addEventListener('load', transform);
+	window.addEventListener('resize', () => { if (dialog.open) transform(); });
+})();

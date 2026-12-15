@@ -26,6 +26,11 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 		<?php esc_html_e( 'Skip to content', 'kriztian-portfolio' ); ?>
 	</a>
 
+	<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+		<filter id="kb-navy" color-interpolation-filters="sRGB">
+			<feColorMatrix values="0 0 0 0 .04  -.92 1 0 0 0  -.84 0 1 0 0  0 0 0 1 0"/>
+		</filter>
+	</svg>
 	<header id="masthead" class="site-header" role="banner">
 		<div class="site-header__inner">
 			<div class="site-branding">

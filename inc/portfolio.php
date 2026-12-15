@@ -241,9 +241,15 @@ function kriztian_portfolio_register_portfolio_acf_fields() {
 				),
 				array(
 					'key'   => 'field_kriztian_external_link',
-					'label' => __( 'External Link', 'kriztian-portfolio' ),
+					'label' => __( 'Approved public website URL', 'kriztian-portfolio' ),
 					'name'  => 'external_link',
 					'type'  => 'url',
+				),
+				array(
+					'key' => 'field_kriztian_demo_url',
+					'label' => 'Approved public demo URL',
+					'name' => 'demo_url',
+					'type' => 'url',
 				),
 				array(
 					'key' => 'field_kriztian_featured_project',
@@ -553,7 +559,7 @@ function kriztian_portfolio_register_project_gallery_meta_box() {
 
 	add_meta_box(
 		'kriztian-case-study-sections',
-		__( 'Case Study Sections', 'kriztian-portfolio' ),
+		__( 'Legacy case study sections', 'kriztian-portfolio' ),
 		'kriztian_portfolio_render_case_study_sections_meta_box',
 		'portfolio_project',
 		'normal',
@@ -568,21 +574,27 @@ add_action( 'add_meta_boxes_portfolio_project', 'kriztian_portfolio_register_pro
  * @param WP_Post $post Current post.
  */
 function kriztian_portfolio_render_project_gallery_meta_box( $post ) {
-	$key = metadata_exists( 'post', $post->ID, '_project_gallery_ids' ) ? '_project_gallery_ids' : 'project_gallery';
+	wp_nonce_field( 'kriztian_project_gallery_save', 'kriztian_project_gallery_nonce' );
+	foreach ( array( 'general', 'desktop', 'tablet', 'mobile' ) as $group ) :
+	$key = 'general' === $group ? '_project_gallery_ids' : '_project_' . $group . '_ids';
+	if ( 'general' === $group && ! metadata_exists( 'post', $post->ID, $key ) ) {
+		$key = 'project_gallery';
+	}
 	$gallery_ids = kriztian_portfolio_normalize_gallery_ids( get_post_meta( $post->ID, $key, true ) );
 
-	wp_nonce_field( 'kriztian_project_gallery_save', 'kriztian_project_gallery_nonce' );
 	?>
+	<details <?php echo $gallery_ids || 'general' === $group ? 'open' : ''; ?>>
+	<summary><strong><?php echo esc_html( ucfirst( $group ) ); ?></strong></summary>
 	<div class="kriztian-project-gallery" data-project-gallery>
 		<input
 			type="hidden"
-			name="kriztian_project_gallery_ids"
+			name="kriztian_gallery[<?php echo esc_attr( $group ); ?>]"
 			value="<?php echo esc_attr( implode( ',', $gallery_ids ) ); ?>"
 			data-project-gallery-input
 		>
 
 		<p class="kriztian-project-gallery__description">
-			<?php esc_html_e( 'Select up to 20 images for the single project case study gallery. Drag thumbnails to reorder them.', 'kriztian-portfolio' ); ?>
+			<?php esc_html_e( 'Select up to 20 images for the showcase. Drag thumbnails to reorder them.', 'kriztian-portfolio' ); ?>
 		</p>
 
 		<div class="kriztian-project-gallery__actions">
@@ -607,7 +619,8 @@ function kriztian_portfolio_render_project_gallery_meta_box( $post ) {
 			<?php endforeach; ?>
 		</ul>
 	</div>
-	<?php
+	</details>
+	<?php endforeach;
 }
 
 /**
@@ -731,21 +744,15 @@ function kriztian_portfolio_save_project_gallery_meta( $post_id ) {
 		return;
 	}
 
-	$raw_gallery_ids = isset( $_POST['kriztian_project_gallery_ids'] ) ? sanitize_text_field( wp_unslash( $_POST['kriztian_project_gallery_ids'] ) ) : '';
-	$gallery_ids     = array_slice( kriztian_portfolio_normalize_gallery_ids( $raw_gallery_ids ), 0, 20 );
-
-	if ( empty( $gallery_ids ) && get_post_meta( $post_id, 'project_gallery', true ) ) {
-		// An explicit clear must not bring a legacy gallery back on the frontend.
-		update_post_meta( $post_id, '_project_gallery_ids', '' );
-		return;
+	foreach ( array( 'general', 'desktop', 'tablet', 'mobile' ) as $group ) {
+		$value = $_POST['kriztian_gallery'][ $group ] ?? null;
+		if ( ! is_string( $value ) ) {
+			continue;
+		}
+		$key = 'general' === $group ? '_project_gallery_ids' : '_project_' . $group . '_ids';
+		$ids = kriztian_portfolio_normalize_gallery_ids( sanitize_text_field( wp_unslash( $value ) ) );
+		update_post_meta( $post_id, $key, implode( ',', array_slice( $ids, 0, 20 ) ) );
 	}
-
-	if ( empty( $gallery_ids ) ) {
-		delete_post_meta( $post_id, '_project_gallery_ids' );
-		return;
-	}
-
-	update_post_meta( $post_id, '_project_gallery_ids', implode( ',', $gallery_ids ) );
 }
 add_action( 'save_post_portfolio_project', 'kriztian_portfolio_save_project_gallery_meta' );
 
@@ -853,7 +860,7 @@ function kriztian_portfolio_get_featured_portfolio_projects( $limit = 3 ) {
  *
  * @return array
  */
-function kriztian_get_work_categories_for_homepage() {
+function kriztian_get_work_categories_for_homepage( $library = false ) {
 	$terms = get_terms( array( 'taxonomy' => 'work_category', 'hide_empty' => true ) );
 	if ( is_wp_error( $terms ) ) {
 		return array();
@@ -864,7 +871,7 @@ function kriztian_get_work_categories_for_homepage() {
 
 	foreach ( $terms as $term ) {
 		$slug = $term->slug;
-		if ( get_term_meta( $term->term_id, 'category_archive_only', true ) ) {
+		if ( ! $library && get_term_meta( $term->term_id, 'category_archive_only', true ) ) {
 			continue;
 		}
 
@@ -917,3 +924,10 @@ function kriztian_get_work_categories_for_homepage() {
 
 	return $categories;
 }
+
+/** Use native order, with stable publication date ordering for ties. */
+add_action( 'pre_get_posts', function ( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_tax( 'work_category' ) ) {
+		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
+	}
+} );

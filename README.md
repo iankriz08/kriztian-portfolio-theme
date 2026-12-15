@@ -39,13 +39,13 @@ LocalWP is not evidence of email delivery. Configure authenticated domain mail i
 
 ## Portfolio maintenance
 
-Use Portfolio Projects and Work Categories with ACF Free. Assign a featured image, category, origin, project description and optional hero. For a detailed project use Case Study Sections; these take precedence over Project Gallery and legacy ACF data. Check the draft preview, keyboard lightbox and captions before publishing. Only publish approved work.
+Use Portfolio Projects and Work Categories with ACF Free. Assign a featured image, category, origin, project description and optional hero. Use Project Gallery for general artwork and ordered Desktop, Tablet and Mobile screenshots. Only populated groups appear. Legacy sections supply images only when no galleries exist. Use separate projects for distinct deliverables, retain original slugs and add public URLs only with permission. Check the draft preview, keyboard lightbox and captions before publishing. Only publish approved work.
 
-Set positive category display orders to prioritize the homepage; exclude archive-only categories as needed. Six populated categories appear at most. The work library lists populated terms and paginated projects. Confirm thumbnails, category descriptions and alt text when adding work.
+Set positive category display orders to prioritize the homepage; exclude archive-only categories as needed. Six populated categories appear at most. The work library groups populated categories separately from software; category pages list the projects. Confirm thumbnails, category descriptions and alt text when adding work.
 
 ## Deployment and rollback
 
-Release `1002dc4` is live at [kriztianbeltran.com](https://kriztianbeltran.com/). See [the build log](BUILD_LOG.md) for production verification. A theme ZIP is not a site backup. Retain database content, uploads, ACF, Contact Form 7, authenticated mail, Yoast and the separate KB Portfolio Inquiry Guard and Yoast Defaults plugin. Do not rerun the one-time importer.
+Release `1002dc4` is the pre-V2 rollback baseline at [kriztianbeltran.com](https://kriztianbeltran.com/). See [the build log](BUILD_LOG.md) for production verification. A theme ZIP is not a site backup. Retain database content, uploads, ACF, Contact Form 7, authenticated mail, Yoast and the separate KB Portfolio Inquiry Guard and Yoast Defaults plugin. Do not rerun the one-time importer.
 
 For a theme-only rollback, reactivate the retained Divi theme, check the original static homepage, restore the previous privacy setting if appropriate, refresh permalinks and purge managed caches. Verify public pages and mail. Do not restore an old database over new submissions. Full recovery requires reconciling new records and matching the WordPress version to the snapshot.
 

@@ -2590,6 +2590,12 @@
 
 - Sprint 6 - Why Work With Me Section.
 
+## Portfolio V2 | LocalWP staging
+- Checkpoint c5f6806. Preserved original case sections and post slugs; selective media import and rollback snapshot kept outside Git.
+- Category-first library, dedicated project records, ordered device galleries, native dialog with zoom, keyboard pan, swipe and focus restoration. Updated light portrait, logo filter, trust spacing, select and theme control.
+- Staged 18 creative projects plus NestBalance. No unverified demo destinations. Existing CF7, SMTP and inquiry guard settings unchanged.
+- Chromium: 31 routes including 404 x 12 widths x 2 themes; no horizontal overflow, unexpected status, missing H1 or image decode failures. 48 device/gallery checks; mobile navigation, history, validation and light reload checked. PHP and JS syntax and diff checks passed. Production verification tracked separately.
+
 ## 2026-07-08: Sprint 9 - Real Testimonials Section
 
 ### Files Changed

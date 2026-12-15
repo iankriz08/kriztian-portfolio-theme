@@ -22,7 +22,7 @@ if ( 1 === $project_count ) {
 <main id="primary" class="portfolio-archive portfolio-archive--taxonomy">
 	<section class="portfolio-archive__hero" aria-labelledby="portfolio-taxonomy-title">
 		<div class="portfolio-archive__inner">
-			<p class="portfolio-archive__eyebrow"><?php esc_html_e( 'WORK CATEGORY', 'kriztian-portfolio' ); ?></p>
+			<nav class="work-path" aria-label="Breadcrumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> / <a href="<?php echo esc_url( $archive_link ); ?>">Work</a> / <?php single_term_title(); ?></nav>
 			<h1 id="portfolio-taxonomy-title" class="portfolio-archive__title"><?php single_term_title(); ?></h1>
 
 			<?php if ( ! empty( $current_term->description ) ) : ?>

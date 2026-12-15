@@ -1,10 +1,9 @@
 /**
  * Native portfolio project gallery meta box.
  */
-(function () {
+document.querySelectorAll('[data-project-gallery]').forEach(function (gallery) {
 	'use strict';
 
-	var gallery = document.querySelector('[data-project-gallery]');
 	var frame = null;
 	var draggedItem = null;
 	var strings = window.kriztianProjectGallery || {};
@@ -162,4 +161,4 @@
 		draggedItem = null;
 		updateInput();
 	});
-}());
+});
