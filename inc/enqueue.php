@@ -13,6 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Enqueue theme CSS and JavaScript.
  */
 function kriztian_portfolio_enqueue_assets() {
+	if ( is_page( 'resume' ) ) {
+		$path = 'assets/css/resume.css';
+		wp_enqueue_style( 'kriztian-resume', kriztian_portfolio_asset_uri( $path ), array(), kriztian_portfolio_asset_version( $path ) );
+		return;
+	}
+
 	// Let WordPress inline the small form stylesheet on the homepage.
 	if ( is_front_page() && defined( 'WPCF7_PLUGIN_DIR' ) ) {
 		wp_style_add_data( 'contact-form-7', 'path', WPCF7_PLUGIN_DIR . '/includes/css/styles.css' );

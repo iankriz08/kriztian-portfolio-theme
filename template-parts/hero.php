@@ -17,7 +17,7 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 			<p class="experience">7+ years in graphic design and 5+ years in web design and WordPress development, including experience working with Australian agencies and their clients.</p>
 			<div class="hero-section__actions">
 				<a class="hero-section__button hero-section__button--primary" href="#selected">View Selected Work <span aria-hidden="true">&darr;</span></a>
-				<a class="hero-section__button hero-section__button--secondary" href="<?php echo esc_url( get_template_directory_uri() . '/assets/kriztian-beltran.pdf' ); ?>" target="_blank" rel="noopener">View Résumé <span aria-hidden="true">&#8599;</span></a>
+				<a class="hero-section__button hero-section__button--secondary" href="<?php echo esc_url( home_url( '/resume/' ) ); ?>" target="_blank" rel="noopener">View Résumé <span aria-hidden="true">&#8599;</span></a>
 			</div>
 			<ul class="highlights">
 				<li><?php kb_line_icon( 'pen' ); ?><span>7+ Years in<br>Graphic Design</span></li>
@@ -27,6 +27,7 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 		</div>
 
 		<figure class="hero-section__media">
+			<span class="hero-orbits" aria-hidden="true"></span>
 			<img
 				class="hero-section__image"
 				src="<?php echo esc_url( $hero_image_src ); ?>"

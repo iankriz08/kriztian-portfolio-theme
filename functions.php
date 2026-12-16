@@ -29,6 +29,9 @@ foreach ( $kriztian_portfolio_includes as $kriztian_portfolio_file ) {
  * Enqueue homepage section navigation behavior after the mobile menu script.
  */
 function kriztian_portfolio_enqueue_main_script() {
+	if ( is_page( 'resume' ) ) {
+		return;
+	}
 	wp_enqueue_script(
 		'kriztian-main',
 		kriztian_portfolio_asset_uri( 'assets/js/main.js' ),

@@ -7,21 +7,64 @@
 .hero-section::before {
 	content:"";
 	position:absolute;
-	inset:-5%;
+	inset:-54px;
 	pointer-events:none;
 	z-index:-1;
 	background:
 		linear-gradient(#0a84ff17 1px,transparent 1px) center/54px 54px,
-		linear-gradient(90deg,#0a84ff17 1px,transparent 1px) center/54px 54px,
-		radial-gradient(ellipse at 68% 48%,#0a84ff35,transparent 53%);
+		linear-gradient(90deg,#0a84ff17 1px,transparent 1px) center/54px 54px;
 	mask-image:linear-gradient(100deg,transparent 10%,black 75%,transparent);
 }
+.hero-section::after {
+	content:"";
+	position:absolute;
+	inset:-6% -10%;
+	z-index:-1;
+	pointer-events:none;
+	background:radial-gradient(ellipse at 68% 48%,#0a84ff58,transparent 52%);
+}
+.hero-orbits {
+	position:absolute;
+	width:106%;
+	aspect-ratio:1;
+	top:49%;
+	left:50%;
+	transform:translate(-50%,-50%);
+	pointer-events:none;
+	z-index:1;
+}
+.hero-orbits::before,.hero-orbits::after {
+	content:"";
+	position:absolute;
+	inset:19% 0;
+	border-radius:50%;
+	border:1px solid rgba(56,157,255,.36);
+	border-bottom-color:transparent;
+	transform:rotate(-26deg);
+}
+.hero-orbits::after {
+	inset:12% 6%;
+	transform:rotate(35deg);
+	border-color:rgba(56,157,255,.24) transparent rgba(56,157,255,.24) rgba(56,157,255,.24);
+}
+@media(max-width:899px) {
+	.hero-orbits { width:min(94%,26rem); }
+}
 @media (prefers-reduced-motion:no-preference) {
-	.hero-section::before { animation:hero-atmosphere 20s ease-in-out infinite alternate; }
+	.hero-section::before { animation:hero-grid 15s linear infinite; }
+	.hero-section::after { animation:hero-atmosphere 8s ease-in-out infinite alternate; }
+	.hero-orbits::before { animation:hero-orbit 36s linear infinite; }
+	.hero-orbits::after { animation:hero-orbit 52s linear reverse infinite; }
+}
+@keyframes hero-grid {
+	to { transform:translate(54px,54px); }
+}
+@keyframes hero-orbit {
+	to { rotate:1turn; }
 }
 @keyframes hero-atmosphere {
-	from { opacity:.42; transform:translate3d(-2%,0,0); }
-	to { opacity:.87; transform:translate3d(2%,3%,0); }
+	from { opacity:.5; transform:translate(-7%,3%); }
+	to { opacity:1; transform:translate(6%,-4%); }
 }
 
 body.menu-open {
@@ -4347,9 +4390,10 @@ body :focus-visible { outline: 3px solid var(--color-border-focus); outline-offs
 }
 .hero-section__content { animation:none; }
 @media (prefers-reduced-motion:no-preference) {
-	.hero-section__content :is(h1,.hero-section__copy,.hero-section__actions) { animation:hero-content-enter .4s ease-out both; }
+	.hero-section__content :is(h1,.hero-section__copy,.experience,.hero-section__actions) { animation:hero-content-enter .6s ease-out both; }
 	.hero-section__content .hero-section__copy { animation-delay:50ms; }
-	.hero-section__content .hero-section__actions { animation-delay:100ms; }
+	.hero-section__content .experience { animation-delay:100ms; }
+	.hero-section__content .hero-section__actions { animation-delay:150ms; }
 	.work-tile, .work-art img { transition:transform .22s ease; }
 	.work-tile:is(:hover,:focus-visible) { transform:translateY(-3px); }
 	.work-tile:is(:hover,:focus-visible) img { transform:scale(1.025); }
@@ -4450,7 +4494,8 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 #selected { padding-top:2.75rem; }
 .picks,.skills,.steps { display:grid; gap:1.5rem; }
 .picks { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.picks .work-art { aspect-ratio:16/10; }
+.picks .work-tile:hover { border-color:rgba(148,163,184,.22); box-shadow:0 6px 18px rgba(0,0,0,.18); }
+.picks .work-tile:focus-visible { outline:3px solid var(--color-border-focus); outline-offset:4px; }
 .picks img { object-fit:cover; }
 .picks small { margin:1.25rem 1.25rem 0; font-weight:600; text-transform:uppercase; color:#48abff; }
 .picks h3 { margin:.45rem 1.25rem; display:flex; gap:.5rem; justify-content:space-between; }
@@ -4490,7 +4535,6 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 	.edition { padding:2.5rem 1rem; }
 	.reasons,.skills { grid-template-columns:1fr; gap:1.5rem; }
 	.picks { gap:.8rem; }
-	.picks .work-art { aspect-ratio:4/3; }
 	.picks h3 { font-size:1.05rem; }
 	.steps { grid-template-columns:1fr; }
 	.steps li { padding-left:3rem; }

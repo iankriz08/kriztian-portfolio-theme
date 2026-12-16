@@ -1,3 +1,10 @@
+## Recruiter resume and banner | 2026-12-16
+
+- Staging only. Published local WordPress page /resume/ (slug resume, page 327). Its theme template loads the original light-compatible logo and independent print/screen CSS. Homepage View Résumé opens HTML, with a separate download action.
+- Source: December 16 Outsourced Original Layout DOCX from email, without the duplicate (1) filename suffix. Included summary, all four roles and eleven duties, skills, TCPI and education. Used the portfolio contact address and omitted personal contact details. Exported the matching two-page selectable-text PDF.
+- Added CSS-only moving grid, ambient lighting, two orbits and staggered text entrance with reduced-motion support. Preserved the portrait and included the already approved three thumbnail assets and card styling unchanged from the working copy. Verified matching asset checksums.
+- Both pages passed 320/390/430/768/820/912/1024/1280/1440/1920px overflow checks. Verified homepage CTA, exact downloaded PDF bytes, text extraction on both pages, keyboard-accessible links, all internal destinations and no browser errors. Automated axe scans returned no violations, 41 PHP files linted. LinkedIn blocked automated URL verification (999); retained supplied address. No production or main changes.
+
 ## Portfolio V3 recruiter review | 2026-12-16
 
 - Staging only: staging/portfolio-v3-recruiter from 9d564d0. Isolated local WordPress copy, separate database, uploads and build, no indexing and no outbound inquiry email. No production deployment.

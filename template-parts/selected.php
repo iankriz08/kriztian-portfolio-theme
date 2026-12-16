@@ -14,7 +14,9 @@ $selections = array(
 			continue;
 		} ?>
 		<a class="work-tile" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-			<span class="work-art"><?php echo get_the_post_thumbnail( $item, 'large', array( 'alt' => '', 'sizes' => '(min-width:900px) 33vw, 95vw' ) ); ?></span>
+			<span class="work-art">
+				<img src="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/selected/' . $slug . '.webp' ) ); ?>" alt="" width="1200" height="900" loading="lazy" decoding="async">
+			</span>
 			<small><?php echo esc_html( $status ); ?></small>
 			<h3><?php echo esc_html( $name ); ?> <span aria-hidden="true">&#8599;</span></h3>
 			<p><?php echo esc_html( $role ); ?></p>
