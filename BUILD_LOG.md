@@ -1,3 +1,11 @@
+## Portfolio library review | 2026-12-16
+
+- Local staging only. Matched all 454 inventory entries across the accessible Drive folders. Imported six distinct projects: Dominick Bruns Memorial Fund, Modern Property Search, CE Corporate Style Guide, SYNC Property Preview, Dealmaking Insights 2025 and Fight for Your Right. Six projects per creative category, plus one NestBalance project listed in two software categories.
+- Reworked MINC as 18 individual views across three directions; improved nine notebook, pen and drinkware renders. Added ACTS, Radical Faith, Serve One Another and Good Habits lifestyle visualizations. Archived four flat source references and their derivatives outside the staging web root.
+- Prepared device frames, identity applications, campaign displays, folded UniWatch and booklet/flyer mockups. Corrected ESB print attribution. New responsive adaptations are labeled concepts. Preserved approved homepage art and interactions.
+- Responsive previews use smaller sources and original images on zoom. Verified Work, eight categories and 37 projects at 390, 820 and 1440px (138 checks), 151 distinct lightbox URLs, related links, device switchers and PHP syntax. Mobile Lighthouse: Work 97, MINC 95; accessibility and best practices 100, CLS zero. Noindex retained.
+- Private QA artifacts, media, original sources and database checkpoint remain local, not in the theme repository. Existing source resolution limits detail in some MINC close-ups. Independent client publication permissions were not established. No production deployment.
+
 ## Recruiter resume and banner | 2026-12-16
 
 - Staging only. Published local WordPress page /resume/ (slug resume, page 327). Its theme template loads the original light-compatible logo and independent print/screen CSS. Homepage View Résumé opens HTML, with a separate download action.

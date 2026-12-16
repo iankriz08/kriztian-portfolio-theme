@@ -63,14 +63,19 @@ while ( have_posts() ) :
 							<h2 class="showcase-heading"><?php echo esc_html( $collection ); ?></h2>
 						<?php endif;
 						$previous = $collection;
+						$caption = $captions[ $index ];
+						if ( $collection && ( $grouped || $collection === get_the_title() ) ) {
+							$caption = explode( ' | ', $caption, 2 )[1];
+						}
+						$zoom_url = wp_get_original_image_url( $attachment ) ?: wp_get_attachment_url( $attachment );
 						$alt = get_post_meta( $attachment, '_wp_attachment_image_alt', true ) ?: get_the_title() . ' ' . $key . ' ' . ( $index + 1 );
 						?>
 						<figure>
-							<a href="<?php echo esc_url( wp_get_attachment_url( $attachment ) ); ?>" aria-label="<?php echo esc_attr( 'Enlarge: ' . $alt ); ?>">
-								<?php echo wp_get_attachment_image( $attachment, '1536x1536', false, array( 'alt' => $alt, 'sizes' => 'auto, (min-width: 1200px) 1200px, 100vw', 'loading' => 'lazy' ) ); ?>
+							<a href="<?php echo esc_url( $zoom_url ); ?>" aria-label="<?php echo esc_attr( 'Enlarge: ' . $alt ); ?>">
+								<?php echo wp_get_attachment_image( $attachment, 'large', false, array( 'alt' => $alt, 'sizes' => 'auto, (min-width: 1200px) 1120px, 100vw', 'loading' => ( 'gallery' === $key && 0 === $index ) ? 'eager' : 'lazy' ) ); ?>
 							</a>
-							<?php if ( $captions[ $index ] ) : ?>
-								<figcaption><?php echo esc_html( $captions[ $index ] ); ?></figcaption>
+							<?php if ( $caption ) : ?>
+								<figcaption><?php echo esc_html( $caption ); ?></figcaption>
 							<?php endif; ?>
 						</figure>
 					<?php endforeach; ?>

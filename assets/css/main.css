@@ -4440,7 +4440,7 @@ body :focus-visible { outline: 3px solid var(--color-border-focus); outline-offs
 #preview-mobile img { max-height:80svh; object-fit:contain; }
 #preview-desktop figure + figure img { max-height:85svh; object-fit:contain; }
 @media (min-width:768px) {
-	#preview-gallery:has(figure:nth-child(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; }
+	#preview-gallery:has(figure:nth-child(2)):not(:has(.showcase-heading)) { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; }
 	#preview-gallery figure:first-child:nth-last-child(odd) { grid-column:1/-1; }
 }
 body:has(.art-viewer[open]) { overflow:hidden; }
@@ -4465,9 +4465,21 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 .portfolio-card__image { object-position:center top; }
 .work-tile .work-art { flex:none; }
 .showcase figcaption { font-size:.95rem; }
-.showcase figure:only-child { max-width:1120px; margin-inline:auto; }
+.showcase figure:only-child { width:100%; max-width:1120px; margin-inline:auto; }
 .showcase figure:only-child a { width:100%; }
-.showcase:has(.showcase-heading) img { aspect-ratio:4/3; object-fit:contain; background:#fff; }
+.portfolio-grid .work-art img { object-fit:cover; }
+.single-portfolio_project .portfolio-archive { min-height:0; }
+.showcase:has(.showcase-heading) figure { align-self:center; text-align:center; }
+@media (min-width:768px) and (max-width:999px) {
+	#preview-gallery:has(.showcase-heading) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.showcase:has(.showcase-heading) a { display:grid; place-items:center; }
+.showcase:has(.showcase-heading) img { width:auto; max-width:100%; max-height:36rem; }
+@media (min-width:1000px) {
+	#preview-gallery:has(.showcase-heading) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+	.showcase:has(.showcase-heading) a { --product-height:clamp(17rem,27vw,23rem); height:var(--product-height); }
+	.showcase:has(.showcase-heading) img { max-height:var(--product-height); }
+}
 .showcase-heading { grid-column:1/-1; margin:1rem 0 0; font-size:1.35rem; }
 .showcase-cta { margin-top:2.5rem; }
 .art-viewer .art-caption { color:#d8e5f6; margin:0; text-align:center; font-size:.875rem; padding:.5rem; }
