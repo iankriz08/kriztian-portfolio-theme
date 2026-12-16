@@ -1,3 +1,11 @@
+## Apparel expansion and hero orbit QA | 2026-12-16
+
+- Staging only: added Apo View Hotel 70th Anniversary, Black & Gold Hospitality Uniforms, Youth Ablaze and Til Death. Ten apparel/merchandise projects; 41 distinct projects overall. Added 26 WebP mockups and details, including the ACTS reverse and MINC tote in use. Adjusted three-view and grouped gallery alignment.
+- Replaced interrupted border arcs with two closed SVG tracks and moving gradient highlights. Centered 10s and 14s transform loops; decorative, non-interactive and stationary under reduced motion. Original portrait and previews untouched.
+- Verified both loop boundaries, reviewed a 30s recording, tested Selected Work, reduced motion and overflow at 320/390/768/820/912/1024/1280/1440/1920px. Mobile homepage Lighthouse 95 performance, 100 accessibility, 100 best practices, 69 SEO (intentional noindex), LCP 2.9s, CLS 0.
+- Portfolio audit: 150 page/viewport checks (390, 820, 1440px), 173 distinct lightbox images, no reported failures. Both modified PHP templates passed lint.
+- Generated studio and lifestyle presentations are visualizations, not manufacturing evidence. Small print details cannot be independently certified against production artwork. No verified hoodie or polo sources added. Publication permissions remain unverified. WordPress records, media and QA artifacts stay local; no production changes.
+
 ## Portfolio library review | 2026-12-16
 
 - Local staging only. Matched all 454 inventory entries across the accessible Drive folders. Imported six distinct projects: Dominick Bruns Memorial Fund, Modern Property Search, CE Corporate Style Guide, SYNC Property Preview, Dealmaking Insights 2025 and Fight for Your Right. Six projects per creative category, plus one NestBalance project listed in two software categories.

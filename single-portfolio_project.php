@@ -48,7 +48,7 @@ while ( have_posts() ) :
 				</div>
 			<?php endif; ?>
 			<?php foreach ( $groups as $key => $ids ) : ?>
-				<div id="preview-<?php echo esc_attr( $key ); ?>" class="showcase">
+				<div id="preview-<?php echo esc_attr( $key ); ?>" class="showcase<?php echo has_term( 'apparel-merchandise-graphics', 'work_category', $id ) ? ' showcase--garments' : ''; ?>">
 					<?php
 					// Captions formatted as "Collection | Item" can group a mixed gallery.
 					$captions = array_map( 'wp_get_attachment_caption', $ids );
@@ -56,6 +56,7 @@ while ( have_posts() ) :
 						return strpos( (string) $caption, ' | ' ) !== false ? explode( ' | ', $caption, 2 )[0] : '';
 					}, $captions );
 					$grouped = count( array_unique( array_filter( $collections ) ) ) > 1;
+					$group_sizes = array_count_values( $collections );
 					$previous = '';
 					foreach ( $ids as $index => $attachment ) :
 						$collection = $collections[ $index ];
@@ -63,6 +64,9 @@ while ( have_posts() ) :
 							<h2 class="showcase-heading"><?php echo esc_html( $collection ); ?></h2>
 						<?php endif;
 						$previous = $collection;
+						// A lone final item in both two- and three-column layouts.
+						$last_in_group = ( $collections[ $index + 1 ] ?? null ) !== $collection;
+						$wide = $grouped && $last_in_group && 1 === $group_sizes[ $collection ] % 6;
 						$caption = $captions[ $index ];
 						if ( $collection && ( $grouped || $collection === get_the_title() ) ) {
 							$caption = explode( ' | ', $caption, 2 )[1];
@@ -70,7 +74,7 @@ while ( have_posts() ) :
 						$zoom_url = wp_get_original_image_url( $attachment ) ?: wp_get_attachment_url( $attachment );
 						$alt = get_post_meta( $attachment, '_wp_attachment_image_alt', true ) ?: get_the_title() . ' ' . $key . ' ' . ( $index + 1 );
 						?>
-						<figure>
+						<figure<?php echo $wide ? ' class="showcase-wide"' : ''; ?>>
 							<a href="<?php echo esc_url( $zoom_url ); ?>" aria-label="<?php echo esc_attr( 'Enlarge: ' . $alt ); ?>">
 								<?php echo wp_get_attachment_image( $attachment, 'large', false, array( 'alt' => $alt, 'sizes' => 'auto, (min-width: 1200px) 1120px, 100vw', 'loading' => ( 'gallery' === $key && 0 === $index ) ? 'eager' : 'lazy' ) ); ?>
 							</a>

@@ -25,42 +25,32 @@
 }
 .hero-orbits {
 	position:absolute;
-	width:106%;
-	aspect-ratio:1;
-	top:49%;
-	left:50%;
-	transform:translate(-50%,-50%);
+	width:100%;
+	height:96%;
+	top:1%;
+	left:0;
 	pointer-events:none;
 	z-index:1;
+	background:radial-gradient(ellipse,#0a84ff25,transparent 69%);
 }
-.hero-orbits::before,.hero-orbits::after {
-	content:"";
-	position:absolute;
-	inset:19% 0;
-	border-radius:50%;
-	border:1px solid rgba(56,157,255,.36);
-	border-bottom-color:transparent;
-	transform:rotate(-26deg);
+/* Rotate inside the scaled circle so the light follows the ellipse exactly. */
+.orbit-runner {
+	transform-box:view-box;
+	transform-origin:50% 50%;
 }
-.hero-orbits::after {
-	inset:12% 6%;
-	transform:rotate(35deg);
-	border-color:rgba(56,157,255,.24) transparent rgba(56,157,255,.24) rgba(56,157,255,.24);
-}
-@media(max-width:899px) {
-	.hero-orbits { width:min(94%,26rem); }
-}
+.orbit-runner--inner { transform:rotate(180deg); }
 @media (prefers-reduced-motion:no-preference) {
 	.hero-section::before { animation:hero-grid 15s linear infinite; }
 	.hero-section::after { animation:hero-atmosphere 8s ease-in-out infinite alternate; }
-	.hero-orbits::before { animation:hero-orbit 36s linear infinite; }
-	.hero-orbits::after { animation:hero-orbit 52s linear reverse infinite; }
+	.orbit-runner { animation:hero-orbit 10s linear infinite; }
+	.orbit-runner--inner { animation-duration:14s; animation-delay:-7s; }
 }
 @keyframes hero-grid {
 	to { transform:translate(54px,54px); }
 }
 @keyframes hero-orbit {
-	to { rotate:1turn; }
+	from { transform:rotate(0deg); }
+	to { transform:rotate(-360deg); }
 }
 @keyframes hero-atmosphere {
 	from { opacity:.5; transform:translate(-7%,3%); }
@@ -4479,6 +4469,11 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 	#preview-gallery:has(.showcase-heading) { grid-template-columns:repeat(3,minmax(0,1fr)); }
 	.showcase:has(.showcase-heading) a { --product-height:clamp(17rem,27vw,23rem); height:var(--product-height); }
 	.showcase:has(.showcase-heading) img { max-height:var(--product-height); }
+}
+@media(min-width:768px) {
+	.showcase:has(.showcase-heading) figure.showcase-wide { grid-column:1/-1; }
+	#preview-gallery.showcase--garments figure:first-child:nth-last-child(3) { grid-column:auto; }
+	#preview-gallery.showcase--garments figure:last-child:nth-child(3) { grid-column:1/-1; width:min(100%,27rem); margin:auto; }
 }
 .showcase-heading { grid-column:1/-1; margin:1rem 0 0; font-size:1.35rem; }
 .showcase-cta { margin-top:2.5rem; }

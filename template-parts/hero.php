@@ -27,7 +27,28 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 		</div>
 
 		<figure class="hero-section__media">
-			<span class="hero-orbits" aria-hidden="true"></span>
+			<svg class="hero-orbits" viewBox="-250 -250 500 500" fill="none" aria-hidden="true" focusable="false">
+				<defs>
+					<linearGradient id="orbit-tail" x1="0" y1="1" x2="0" y2="0">
+						<stop stop-color="#0a84ff" stop-opacity="0"/>
+						<stop offset=".75" stop-color="#168bff"/>
+						<stop offset="1" stop-color="#a5eaff"/>
+					</linearGradient>
+					<g id="orbit-light">
+						<path d="M240 0A240 240 0 0 1 192 144" stroke="url(#orbit-tail)" stroke-width="2"/>
+						<circle cx="240" r="7" fill="#0a84ff" opacity=".22"/>
+						<circle cx="240" r="2.6" fill="#bbecff"/>
+					</g>
+				</defs>
+				<g transform="rotate(-28) scale(1 .63)">
+					<circle r="240" stroke="#338fff" stroke-opacity=".45"/>
+					<g class="orbit-runner"><use href="#orbit-light"/></g>
+				</g>
+				<g transform="rotate(32) scale(.92 .7)" opacity=".78">
+					<circle r="240" stroke="#318cff" stroke-opacity=".38"/>
+					<g class="orbit-runner orbit-runner--inner"><use href="#orbit-light"/></g>
+				</g>
+			</svg>
 			<img
 				class="hero-section__image"
 				src="<?php echo esc_url( $hero_image_src ); ?>"
