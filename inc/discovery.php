@@ -7,7 +7,7 @@ function kriztian_discovery_meta() {
 		return;
 	}
 
-	$description = 'Explore Kriztian Beltran’s WordPress websites, web applications, branding and graphic design work. Get in touch about a project.';
+	$description = 'Kriztian Beltran, Senior Graphic Designer & Web Developer. Explore brand identities, advertising campaigns and responsive WordPress websites.';
 	$image       = get_template_directory_uri() . '/assets/images/hero-kriztian-beltran.webp';
 	$url         = home_url( '/' );
 	$type        = 'ProfilePage';
@@ -51,7 +51,7 @@ function kriztian_discovery_meta() {
 		'url'      => $url,
 		'image'    => $image,
 	);
-	$person = array( '@type' => 'Person', 'name' => 'Kriztian Beltran', 'url' => home_url( '/' ) );
+	$person = array( '@type' => 'Person', 'jobTitle' => 'Senior Graphic Designer & Web Developer', 'name' => 'Kriztian Beltran', 'url' => home_url( '/' ) );
 	$schema[ is_front_page() ? 'mainEntity' : 'author' ] = $person;
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 }

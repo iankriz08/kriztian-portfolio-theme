@@ -15,9 +15,9 @@ $project_email = 'iankriz08@gmail.com';
 
 			<div class="contact-section__content">
 				<p class="contact-section__eyebrow"><?php esc_html_e( 'START A PROJECT', 'kriztian-portfolio' ); ?></p>
-				<h2 id="contact-title" class="contact-section__title"><?php esc_html_e( 'Tell me what you’re building. I’ll help you turn it into a clear, polished creative solution.', 'kriztian-portfolio' ); ?></h2>
+				<h2 id="contact-title" class="contact-section__title"><?php esc_html_e( 'Let’s work together.', 'kriztian-portfolio' ); ?></h2>
 				<p class="contact-section__copy">
-					<?php esc_html_e( 'Share a few details about your website, brand, design, creative project, or digital system so I can understand what you need and recommend the best next step.', 'kriztian-portfolio' ); ?>
+					<?php esc_html_e( 'Have a project in mind or looking for creative talent? Let’s talk.', 'kriztian-portfolio' ); ?>
 				</p>
 
 				<aside class="contact-section__details" aria-label="<?php esc_attr_e( 'Contact details', 'kriztian-portfolio' ); ?>">

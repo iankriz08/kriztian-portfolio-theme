@@ -1,3 +1,12 @@
+## Portfolio V3 recruiter review | 2026-12-16
+
+- Staging only: staging/portfolio-v3-recruiter from 9d564d0. Isolated local WordPress copy, separate database, uploads and build, no indexing and no outbound inquiry email. No production deployment.
+- Preserved KB logo, portrait, four testimonials, WordPress project archives, software work and galleries. Added recruiter headline, redacted one-page resume, selected proposal/concept/client campaign links (ESB social, not Herb DC), six 4:3 WebP category illustrations, expertise, process, contact and metadata refinements.
+- Checked 43 routes including the expected 404 at 390, 820 and 1440px. Homepage and three selections also checked at 320, 375, 414, 430, 768, 912, 1024, 1280 and 1920px. 165 checks: expected status, one H1, no horizontal overflow or broken sourced images. PHP lint and diff checks clean.
+- Verified internal fragment targets, keyboard menu, PDF response, device selector, zoom, keyboard navigation, touch swipe, Escape and focus return. Reduced-motion suppresses theme effects. Form validation and isolated mail capture passed. No automated WCAG A/AA violations detected on homepage or three selected projects.
+- Local Lighthouse performance/accessibility/best practices: mobile simulated 95/100/100 (LCP 3.0s, above 2.5s goal), mobile DevTools throttled 100/100/100 (0.8s), desktop 100/100/100 (0.6s). CLS 0. SEO 69 with noindex, 100 for isolated indexable-equivalent homepage.
+- Review limitations: local lab results, not field measurements. No new rights clearance inferred from existing public work; reuse restricted to current portfolio material for local review. Category art is illustrative, not additional client work. No live delivery test.
+
 ## V3 production | 2026-12-16
 
 - Deployed theme 3.0.0 at 440bcb7 to https://kriztianbeltran.com/. WordPress confirmed 123 staged assets and 30 creative entries. NestBalance retained. Migration tool deactivated.

@@ -16,7 +16,7 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="dark">
 	<?php if ( is_front_page() ) : ?>
-		<link rel="preload" as="image" fetchpriority="high" href="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-beltran.webp' ) ); ?>">
+		<link rel="preload" media="(min-width: 900px)" as="image" fetchpriority="high" href="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-beltran.webp' ) ); ?>">
 	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
@@ -60,7 +60,7 @@ $is_portfolio_context = is_post_type_archive( 'portfolio_project' )
 								<?php echo $is_portfolio_context ? 'aria-current="page"' : ''; ?>
 							><?php esc_html_e( 'Work', 'kriztian-portfolio' ); ?></a>
 						</li>
-						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#solutions' ) ); ?>"><?php esc_html_e( 'Solutions', 'kriztian-portfolio' ); ?></a></li>
+						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#solutions' ) ); ?>"><?php esc_html_e( 'Expertise', 'kriztian-portfolio' ); ?></a></li>
 						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#process' ) ); ?>"><?php esc_html_e( 'Process', 'kriztian-portfolio' ); ?></a></li>
 						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#testimonials' ) ); ?>"><?php esc_html_e( 'Testimonials', 'kriztian-portfolio' ); ?></a></li>
 						<li class="main-navigation__item"><a class="main-navigation__link" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Contact', 'kriztian-portfolio' ); ?></a></li>

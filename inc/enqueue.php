@@ -13,6 +13,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Enqueue theme CSS and JavaScript.
  */
 function kriztian_portfolio_enqueue_assets() {
+	// Let WordPress inline the small form stylesheet on the homepage.
+	if ( is_front_page() && defined( 'WPCF7_PLUGIN_DIR' ) ) {
+		wp_style_add_data( 'contact-form-7', 'path', WPCF7_PLUGIN_DIR . '/includes/css/styles.css' );
+		wp_script_add_data( 'swv', 'strategy', 'defer' );
+		wp_script_add_data( 'contact-form-7', 'strategy', 'defer' );
+	}
+
 	$styles = array(
 		'kriztian-reset'      => 'assets/css/reset.css',
 		'kriztian-variables'  => 'assets/css/variables.css',
@@ -25,6 +32,18 @@ function kriztian_portfolio_enqueue_assets() {
 	$style_dependencies = array();
 
 	foreach ( $styles as $handle => $path ) {
+		// Inline self-contained homepage styles to avoid six render-blocking requests.
+		if ( is_front_page() ) {
+			$css = file_get_contents( get_template_directory() . '/' . $path );
+			if ( $css ) {
+				wp_register_style( $handle, false, $style_dependencies, null );
+				wp_enqueue_style( $handle );
+				wp_add_inline_style( $handle, $css );
+				$style_dependencies[] = $handle;
+				continue;
+			}
+		}
+
 		wp_enqueue_style(
 			$handle,
 			kriztian_portfolio_asset_uri( $path ),

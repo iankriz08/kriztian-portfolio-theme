@@ -22,7 +22,7 @@
 				</a>
 
 				<p class="site-footer__description">
-					<?php esc_html_e( 'Web Designer, Graphic Designer, and WordPress Developer building credible websites, brand visuals, and AI-assisted digital systems for businesses.', 'kriztian-portfolio' ); ?>
+					<?php esc_html_e( 'Senior Graphic Designer & Web Developer specializing in brand identities, digital campaigns and WordPress websites.', 'kriztian-portfolio' ); ?>
 				</p>
 
 				<p class="site-footer__tagline">
@@ -34,7 +34,7 @@
 				<h2 class="site-footer__heading"><?php esc_html_e( 'Navigate', 'kriztian-portfolio' ); ?></h2>
 				<ul class="site-footer__list">
 					<li><a class="site-footer__link" href="<?php echo esc_url( home_url( '/work/' ) ); ?>"><?php esc_html_e( 'Work', 'kriztian-portfolio' ); ?></a></li>
-					<li><a class="site-footer__link" href="<?php echo esc_url( home_url( '/#solutions' ) ); ?>"><?php esc_html_e( 'Services', 'kriztian-portfolio' ); ?></a></li>
+					<li><a class="site-footer__link" href="<?php echo esc_url( home_url( '/#solutions' ) ); ?>"><?php esc_html_e( 'Core Expertise', 'kriztian-portfolio' ); ?></a></li>
 					<li><a class="site-footer__link" href="<?php echo esc_url( home_url( '/#process' ) ); ?>"><?php esc_html_e( 'Process', 'kriztian-portfolio' ); ?></a></li>
 					<li><a class="site-footer__link" href="<?php echo esc_url( home_url( '/#testimonials' ) ); ?>"><?php esc_html_e( 'Testimonials', 'kriztian-portfolio' ); ?></a></li>
 					<li><a class="site-footer__link" href="<?php echo esc_url( home_url( '/#contact' ) ); ?>"><?php esc_html_e( 'Contact', 'kriztian-portfolio' ); ?></a></li>

@@ -10,11 +10,7 @@
 <section id="work" class="featured-work" aria-labelledby="featured-work-title">
 	<div class="featured-work__inner">
 		<div class="featured-work__header">
-			<p class="featured-work__eyebrow"><?php esc_html_e( 'FEATURED WORK', 'kriztian-portfolio' ); ?></p>
-			<h2 id="featured-work-title" class="featured-work__title"><?php esc_html_e( 'Selected creative work, organized by category.', 'kriztian-portfolio' ); ?></h2>
-			<p class="featured-work__copy">
-				<?php esc_html_e( 'Explore websites, landing pages, branding, social media creatives, print layouts, and apparel graphics through focused portfolio categories.', 'kriztian-portfolio' ); ?>
-			</p>
+			<h2 id="featured-work-title" class="featured-work__title">Explore My Work</h2>
 		</div>
 
 		<?php get_template_part( 'template-parts/work-library' ); ?>

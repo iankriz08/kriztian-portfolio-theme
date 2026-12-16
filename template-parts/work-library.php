@@ -7,7 +7,7 @@ foreach ( kriztian_get_work_categories_for_homepage( $library ) as $entry ) {
 	if ( ! $library && $software ) {
 		continue;
 	}
-	$cover = 'assets/images/portfolio/categories/' . $term->slug . '.webp';
+	$cover = 'assets/images/studio/' . $term->slug . '.webp';
 	$cover = is_file( get_template_directory() . '/' . $cover ) ? kriztian_portfolio_asset_uri( $cover ) : '';
 	$image = $entry['featured_image'];
 	$id = absint( is_array( $image ) ? ( $image['ID'] ?? 0 ) : $image );
@@ -31,7 +31,7 @@ foreach ( $groups as $heading => $items ) :
 			<a class="work-tile" href="<?php echo esc_url( $url ); ?>">
 				<span class="work-art">
 					<?php if ( $cover ) : ?>
-						<img src="<?php echo esc_url( $cover ); ?>" alt="" width="1448" height="1086" decoding="async" loading="lazy">
+						<img src="<?php echo esc_url( $cover ); ?>" alt="" width="584" height="438" decoding="async" loading="lazy">
 					<?php else : ?>
 						<?php echo wp_get_attachment_image( $id, 'large', false, array( 'alt' => '', 'sizes' => '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' ) ); ?>
 					<?php endif; ?>
