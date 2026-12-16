@@ -34,23 +34,15 @@ $tools = array(
 	<h2 id="tools-title">Tools &amp; Technologies</h2>
 	<p>Design <span>&bull;</span> Full-Stack Development <span>&bull;</span> AI</p>
 	<div class="tools__rail">
-		<div class="tools__window">
-			<ul class="tools__list" role="list">
-				<?php foreach ( $tools as $slug => $name ) : ?>
-					<li>
-						<button type="button" aria-label="<?php echo esc_attr( $name ); ?>">
-							<img src="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/tools/' . $slug . '.svg' ) ); ?>" alt="" width="44" height="44" loading="lazy" decoding="async">
-						</button>
-					</li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
+		<ul class="tools__list" role="list">
+			<?php foreach ( $tools as $slug => $name ) : ?>
+				<li>
+					<button type="button" aria-label="<?php echo esc_attr( $name ); ?>">
+						<img src="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/tools/' . $slug . '.svg' ) ); ?>" alt="" width="44" height="44" loading="lazy" decoding="async">
+					</button>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 		<span class="tools__tip" aria-hidden="true" hidden></span>
-		<button class="tools__motion" type="button" aria-label="Pause scrolling" hidden>
-			<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
-				<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
-				<path d="M6 4v16l14-8z"/>
-			</svg>
-		</button>
 	</div>
 </section>

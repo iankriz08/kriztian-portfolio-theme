@@ -16,6 +16,8 @@
 
 ## Tools & Technologies | 2026-12-16
 
+- Revision: removed auto-scrolling, duplicated logos and pause control. Smaller static logos fit 1 row on desktop, 2 on tablet and 3 on phones. Verified 12 widths from 320 to 1920px without overflow, hover zoom, tap and all 27 keyboard labels.
+
 - Added the 27 requested tools between Core Expertise and Why Work With Me. Names and SVG basenames are maintained in template-parts/tools.php. Local marks from SVGL (https://svgl.app/) and Simple Icons (Wix and Squarespace, https://simpleicons.org/), optimized with SVGO. Monochrome variants use white for dark backgrounds. The supplied list is the source for inclusion, not a certification or subscription claim.
 - Verified the loop seam and no page overflow at 320/390/768/820/912/1024/1280/1440/1920px, hover/pause, all 27 keyboard labels, touch swipe and tap, reduced motion and manual pause. Chrome axe scan: no violations. PHP and JavaScript syntax checks passed.
 - Local mobile Lighthouse before/after: performance 95/99, accessibility 100/100, best practices 100/100, CLS 0/0. No logo requests on initial mobile load in final trace. No production deployment.
