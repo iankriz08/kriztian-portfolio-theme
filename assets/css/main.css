@@ -4562,3 +4562,88 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 	.skills article { grid-template-columns:minmax(0,1fr) 25%; }
 	.edition h3 { font-size:1.12rem; }
 }
+
+/* Homepage technology strip */
+.edition.tools {
+	padding-block: 1rem .25rem;
+	text-align: center;
+}
+.tools h2 { margin: 0 0 .5rem; text-wrap: balance; }
+.tools p { margin: 0; text-wrap: balance; }
+.tools p span { color: var(--color-brand-primary-hover); margin-inline: .3em; }
+.tools__rail {
+	--slot: clamp(4.75rem, 7.5vw, 6.75rem);
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin-top: 1rem;
+}
+.tools__window {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.tools__window::-webkit-scrollbar { display: none; }
+.tools__window:has(.is-current) { mask-image: none; }
+.tools__list {
+	flex: none;
+	display: flex;
+	margin: 0;
+	padding: 1rem 0;
+	list-style: none;
+}
+.tools__list li { width: var(--slot); display: grid; place-items: center; }
+.tools button, .tools__copy {
+	display: grid;
+	place-items: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	background: transparent;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	color: var(--color-text-secondary);
+}
+.tools__list img {
+	width: 2.625rem;
+	height: 2.625rem;
+	object-fit: contain;
+	transition: transform 220ms ease, filter 220ms ease;
+}
+.tools__list img:is([src$="/wix.svg"],[src$="/php_dark.svg"]) { width: 3.25rem; height: 3.25rem; }
+.tools__list img[src$="/openai_dark.svg"] { width: 3.5rem; height: 3.5rem; }
+.tools__list .is-current img {
+	transform: scale(1.18);
+	filter: drop-shadow(0 0 6px #0a84ff55);
+}
+.tools__tip {
+	position: absolute;
+	top: calc(100% - .25rem);
+	padding: .4rem .75rem;
+	background: #102239;
+	box-shadow: 0 4px 12px #0006;
+	border-radius: .4rem;
+	color: white;
+	font-size: .875rem;
+	line-height: 1.4;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.tools .tools__motion { flex: none; width: 2.75rem; height: 2.75rem; }
+.tools__motion svg { color: inherit; }
+.tools__motion:hover { color: var(--color-brand-primary-hover); }
+.tools__motion:not(.is-paused) path:last-child,
+.tools__motion.is-paused path:first-child,
+.tools [hidden] { display: none; }
+@media (max-width: 600px) {
+	.tools p { font-size: .875rem; }
+	.tools p span { margin-inline: .1em; }
+	.tools__list img { width: 2.25rem; height: 2.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.tools__list img { transition: none; }
+}

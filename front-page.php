@@ -14,6 +14,7 @@ get_header();
 	get_template_part( 'template-parts/selected' );
 	get_template_part( 'template-parts/featured-work' );
 	get_template_part( 'template-parts/expertise' );
+	get_template_part( 'template-parts/tools' );
 	get_template_part( 'template-parts/why-work-with-me' );
 	get_template_part( 'template-parts/process' );
 	get_template_part( 'template-parts/testimonials' );

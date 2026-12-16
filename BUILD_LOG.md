@@ -14,6 +14,12 @@
 - Responsive previews use smaller sources and original images on zoom. Verified Work, eight categories and 37 projects at 390, 820 and 1440px (138 checks), 151 distinct lightbox URLs, related links, device switchers and PHP syntax. Mobile Lighthouse: Work 97, MINC 95; accessibility and best practices 100, CLS zero. Noindex retained.
 - Private QA artifacts, media, original sources and database checkpoint remain local, not in the theme repository. Existing source resolution limits detail in some MINC close-ups. Independent client publication permissions were not established. No production deployment.
 
+## Tools & Technologies | 2026-12-16
+
+- Added the 27 requested tools between Core Expertise and Why Work With Me. Names and SVG basenames are maintained in template-parts/tools.php. Local marks from SVGL (https://svgl.app/) and Simple Icons (Wix and Squarespace, https://simpleicons.org/), optimized with SVGO. Monochrome variants use white for dark backgrounds. The supplied list is the source for inclusion, not a certification or subscription claim.
+- Verified the loop seam and no page overflow at 320/390/768/820/912/1024/1280/1440/1920px, hover/pause, all 27 keyboard labels, touch swipe and tap, reduced motion and manual pause. Chrome axe scan: no violations. PHP and JavaScript syntax checks passed.
+- Local mobile Lighthouse before/after: performance 95/99, accessibility 100/100, best practices 100/100, CLS 0/0. No logo requests on initial mobile load in final trace. No production deployment.
+
 ## Recruiter resume and banner | 2026-12-16
 
 - Staging only. Published local WordPress page /resume/ (slug resume, page 327). Its theme template loads the original light-compatible logo and independent print/screen CSS. Homepage View Résumé opens HTML, with a separate download action.

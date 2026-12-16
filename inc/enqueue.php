@@ -64,6 +64,10 @@ function kriztian_portfolio_enqueue_assets() {
 		'kriztian-navigation' => 'assets/js/navigation.js',
 	);
 
+	if ( is_front_page() ) {
+		$scripts['kriztian-tools'] = 'assets/js/tools.js';
+	}
+
 	$script_dependencies = array();
 
 	foreach ( $scripts as $handle => $path ) {
