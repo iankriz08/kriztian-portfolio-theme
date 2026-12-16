@@ -23,38 +23,34 @@
 	pointer-events:none;
 	background:radial-gradient(ellipse at 68% 48%,#0a84ff58,transparent 52%);
 }
-.hero-orbits {
+/* The screens and portrait share a 425 x 687 composite. Keep the foreground at native scale. */
+.hero-section .hero-section__media {
+	--portrait-height:clamp(32rem,45vw,41rem);
+}
+.hero-section .hero-section__previews,
+.hero-section .hero-section__image {
+	height:var(--portrait-height);
+	width:calc(var(--portrait-height) * 425 / 687);
+	flex:none;
+	transform:none;
+}
+.hero-section .hero-section__previews {
 	position:absolute;
-	width:100%;
-	height:96%;
-	top:1%;
-	left:0;
+	bottom:0;
+	max-width:none;
 	pointer-events:none;
-	z-index:1;
-	background:radial-gradient(ellipse,#0a84ff25,transparent 69%);
+	transform:scaleX(1.21);
 }
-/* Rotate inside the scaled circle so the light follows the ellipse exactly. */
-.orbit-runner {
-	transform-box:view-box;
-	transform-origin:50% 50%;
+.hero-section__previews--left {
+	transform-origin:33% center;
+	clip-path:inset(0 67% 62% 0);
 }
-.orbit-runner--inner { transform:rotate(180deg); }
-@media (prefers-reduced-motion:no-preference) {
-	.hero-section::before { animation:hero-grid 15s linear infinite; }
-	.hero-section::after { animation:hero-atmosphere 8s ease-in-out infinite alternate; }
-	.orbit-runner { animation:hero-orbit 10s linear infinite; }
-	.orbit-runner--inner { animation-duration:14s; animation-delay:-7s; }
+.hero-section__previews--right {
+	transform-origin:70% center;
+	clip-path:inset(0 0 64% 70%);
 }
-@keyframes hero-grid {
-	to { transform:translate(54px,54px); }
-}
-@keyframes hero-orbit {
-	from { transform:rotate(0deg); }
-	to { transform:rotate(-360deg); }
-}
-@keyframes hero-atmosphere {
-	from { opacity:.5; transform:translate(-7%,3%); }
-	to { opacity:1; transform:translate(6%,-4%); }
+.hero-section .hero-section__image {
+	clip-path:polygon(33% 0,70% 0,70% 36%,100% 36%,100% 100%,0 100%,0 38%,33% 38%);
 }
 
 body.menu-open {
@@ -4488,7 +4484,7 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 .experience,.edition p { color:var(--color-text-secondary); line-height:1.65; }
 .experience { max-width:61ch; }
 .hero-section .hero-section__media { align-self:end; margin:0; min-height:0; }
-.hero-section .hero-section__image { width:100%; height:clamp(32rem,45vw,41rem); transform:none; }
+
 .highlights,.reasons ul,.steps { padding:0; margin:0; list-style:none; }
 .highlights { display:flex; gap:1.25rem; margin-top:2rem; }
 .highlights li,.reasons li { display:flex; align-items:center; gap:.8rem; }
@@ -4537,7 +4533,7 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 }
 @media(max-width:899px) {
 	.hero-section .hero-section__content { padding-block:2rem 0; }
-	.hero-section .hero-section__image { height:25rem; }
+	.hero-section .hero-section__media { --portrait-height:25rem; }
 	.hero-section .hero-section__media { margin-inline:auto; width:100%; }
 	.edition { padding:2.5rem 1rem; }
 	.reasons,.skills { grid-template-columns:1fr; gap:1.5rem; }
@@ -4553,7 +4549,7 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 	.picks { grid-template-columns:1fr; gap:1.5rem; }
 	.hero-section .hero-section__title { font-size:2.5rem; }
 	.hero-section .hero-section__copy { font-size:1.1rem; }
-	.hero-section .hero-section__image { height:20rem; }
+	.hero-section .hero-section__media { --portrait-height:20rem; }
 	.highlights { display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem; text-align:center; }
 	.highlights li { flex-direction:column; font-size:.75rem; }
 	.highlights li+li { padding-left:.25rem; }

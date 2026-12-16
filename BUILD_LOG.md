@@ -1,3 +1,17 @@
+## Live chat paused | 2026-12-16
+
+- Removed the staging chat launcher, Messenger fallback, widget loader and reserved footer spacing. Tawk.to workspace, conversations and regular contact links remain intact.
+
+## Embedded Tawk.to chat | 2026-12-16
+
+- Staging only. Replaced the Messenger shortcut with a keyboard-accessible launcher that loads the portfolio Tawk.to widget on demand. Messenger remains available if the script fails, times out or JavaScript is disabled. No production deployment or WordPress plugin changes.
+- Customized the greeting, two quick replies and blue accent. Verified a labeled staging test from the on-page composer reached the Kriztian Beltran operator inbox, then ended the test conversation. Verified minimizing, reopening and narrow, tablet and desktop layouts. Adjusted the inset chat panel for narrow windows. Mobile push notifications and offline delivery were not tested.
+
+## Messenger shortcut | 2026-12-16
+
+- Added a floating Messenger link to the shared portfolio footer on staging. Uses the existing nomadkriztian handle and an inline SVG, without a chat SDK or tracking script. The standalone resume stays unchanged.
+- Verified keyboard activation opens Messenger, including sign-in when logged out. No message sent. Checked placement and overflow at 320, 390, 820, 1024 and 1440px, mobile navigation, form focus, archive, category and project links. Footer PHP lint passed.
+
 ## Apparel expansion and hero orbit QA | 2026-12-16
 
 - Staging only: added Apo View Hotel 70th Anniversary, Black & Gold Hospitality Uniforms, Youth Ablaze and Til Death. Ten apparel/merchandise projects; 41 distinct projects overall. Added 26 WebP mockups and details, including the ACTS reverse and MINC tote in use. Adjusted three-view and grouped gallery alignment.
