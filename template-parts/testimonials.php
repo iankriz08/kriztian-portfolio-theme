@@ -19,7 +19,7 @@ $testimonials = array(
 		'photo'        => 'annette-tonkin.jpg',
 	),
 	array(
-		'quote'        => __( 'He was responsible for making updates and changes to our website and creating video intros. He used his own creativity and was very helpful. Ian’s work was great.', 'kriztian-portfolio' ),
+		'quote'        => __( 'He was responsible for making updates and changes to our website and creating video intros. He used his own creativity and was very helpful. Kriztian’s work was great.', 'kriztian-portfolio' ),
 		'name'         => __( 'Nicolene Steward', 'kriztian-portfolio' ),
 		'role_company' => __( 'Let\'s Revamp', 'kriztian-portfolio' ),
 		'photo'        => 'nicolene-steward.jpg',

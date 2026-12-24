@@ -932,6 +932,17 @@ function kriztian_get_work_categories_for_homepage( $library = false ) {
 	return $categories;
 }
 
+/** Keep the Motion archive private until the first published project is ready. */
+add_action( 'template_redirect', function () {
+	global $wp_query;
+
+	if ( is_tax( 'work_category', 'motion' ) && ! have_posts() ) {
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
+}, 1 );
+
 /** Use native order, with stable publication date ordering for ties. */
 add_action( 'pre_get_posts', function ( $query ) {
 	if ( ! is_admin() && $query->is_main_query() && $query->is_tax( 'work_category' ) ) {
