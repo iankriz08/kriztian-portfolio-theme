@@ -145,6 +145,12 @@ body.menu-open {
 	}
 }
 
+@media (min-width: 601px) and (max-width: 899px) {
+	body.admin-bar .main-navigation__panel {
+		inset-block-start:calc(var(--wp-admin--admin-bar--height, 0px) + var(--site-header-height-mobile) + var(--space-2));
+	}
+}
+
 .hero-section__title {
 	font-size: clamp(2.25rem, calc(8vw + 0.5rem), 3.25rem);
 	font-weight: 650;
@@ -4532,6 +4538,14 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 	.skills article { grid-template-columns:72% 28%; }
 }
 @media(max-width:899px) {
+	.site-header { background:#030712; }
+	.main-navigation__panel {
+		background:#07111f;
+		max-height:calc(100dvh - var(--wp-admin--admin-bar--height, 0px) - var(--site-header-height-mobile) - 1.5rem);
+		overflow-y:auto;
+	}
+	#solutions { padding-block:1.5rem; }
+	#solutions h2 { margin-bottom:1.125rem; }
 	.hero-section .hero-section__content { padding-block:2rem 0; }
 	.hero-section .hero-section__media { --portrait-height:25rem; }
 	.hero-section .hero-section__media { margin-inline:auto; width:100%; }
@@ -4554,8 +4568,22 @@ body:has(.art-viewer[open]) { overflow:hidden; }
 	.highlights li { flex-direction:column; font-size:.75rem; }
 	.highlights li+li { padding-left:.25rem; }
 	.edition h2,.featured-work .featured-work__title,.contact-section .contact-section__title { font-size:2rem; }
-	.skills article div { padding:1rem; }
-	.skills article { grid-template-columns:minmax(0,1fr) 25%; }
+	.skills { gap:.875rem; }
+	.skills article { position:relative; display:block; isolation:isolate; }
+	.skills article div { padding:.875rem 21% .875rem .9375rem; }
+	.skills svg { width:1.5rem; height:1.5rem; }
+	.skills h3 { margin:.5rem 0 .375rem; text-wrap:balance; }
+	.skills p { font-size:.9375rem; line-height:1.45; }
+	.skills img {
+		position:absolute;
+		inset:0 0 0 auto;
+		z-index:-1;
+		width:46%;
+		object-position:44% center;
+		-webkit-mask-image:linear-gradient(90deg,transparent 6%,#0002 52%,#000 88%);
+		mask-image:linear-gradient(90deg,transparent 6%,#0002 52%,#000 88%);
+	}
+	.skills article:nth-child(2) img { object-position:36% center; }
 	.edition h3 { font-size:1.12rem; }
 }
 
