@@ -1,3 +1,12 @@
+## Selected case study review | Local staging
+
+- Corrected the same TCPI white bands on the homepage, category and related cards using the original tablet and phone captures over the existing studio artwork. The layers scale together on hover and focus. The original files and Featured Image assignment remain intact.
+- Final pass: 60 page/viewport checks across the homepage, Business Websites, ESB, TCPI and MINC in Chrome and WebKit at the six widths below. The first WebKit run navigated away during CF7 initialization; the rerun waited for the schema response (HTTP 200) before navigation. Local HTTP still limits speculative HTTPS prefetch in WebKit.
+- Local mobile Lighthouse before/after the thumbnail fix: performance 99/98, accessibility 100/100, best practices 100/100, SEO 69/69 (staging noindex), LCP 2.1s/2.4s and CLS 0/0. Single runs, not production measurements.
+- The empty white bands were present in the exported TCPI device mockups. Used the existing unpadded Media Library screen captures for the case study cover, device previews and lightbox, plus the full homepage proposal. No source files, homepage thumbnails or post records were replaced.
+- Moved ESB's presentation beside the brief and labeled both original campaign boards from their artwork. Added a packaging cover and direct navigation to all three MINC concepts, retaining all 19 gallery images. No new role, outcome or performance claims.
+- Passed 36 local page checks (ESB, TCPI, MINC in Chrome and WebKit at 320, 390, 768, 1024, 1440 and 1920px). Verified image decoding, overflow, statuses, concept navigation and lightbox keyboard controls. Checked TCPI zoom sources at 390 and 1440px. PHP lint, JS syntax and diff whitespace checks passed. No production deployment.
+
 ## Staging portfolio consistency
 
 - Shared the approved homepage title and 27 named tools with the resume. KFB Digital Solutions is listed as current work without guessed dates or responsibilities. Regenerated the two-page PDF from the print stylesheet and verified its extracted reading order against the page.

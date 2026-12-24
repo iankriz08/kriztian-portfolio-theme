@@ -11,7 +11,11 @@ $selections = kb_selected_projects();
 		} ?>
 		<a class="work-tile" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
 			<span class="work-art">
-				<img src="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/selected/' . $slug . '.webp' ) ); ?>" alt="" width="1200" height="900" loading="lazy" decoding="async">
+				<?php if ( 'tcpi-engineering-manpower' === $slug ) : ?>
+					<?php get_template_part( 'template-parts/tcpi-thumbnail' ); ?>
+				<?php else : ?>
+					<img src="<?php echo esc_url( kriztian_portfolio_asset_uri( 'assets/images/selected/' . $slug . '.webp' ) ); ?>" alt="" width="1200" height="900" loading="lazy" decoding="async">
+				<?php endif; ?>
 			</span>
 			<small><?php echo esc_html( $status ); ?></small>
 			<h3><?php echo esc_html( $name ); ?> <span aria-hidden="true">&#8599;</span></h3>

@@ -17,7 +17,8 @@
 	if (!dialog?.showModal) return;
 	const stage = dialog.querySelector('.art-stage');
 	const image = stage.querySelector('img');
-	let links, index, trigger, start;
+	const links = [...document.querySelectorAll('a.project-cover, .showcase figure a')];
+	let index, trigger, start;
 	let scale = 1, x = 0, y = 0;
 
 	function transform() {
@@ -32,18 +33,17 @@
 		index = (i + links.length) % links.length;
 		image.src = links[index].href;
 		image.alt = links[index].querySelector('img').alt;
-		dialog.querySelector('.art-caption').textContent = links[index].closest('figure').querySelector('figcaption')?.textContent || image.alt;
+		dialog.querySelector('.art-caption').textContent = links[index].closest('figure')?.querySelector('figcaption')?.textContent || image.alt;
 		dialog.querySelector('output').textContent = (index + 1) + ' / ' + links.length;
 		scale = 1;
 		x = y = 0;
 		transform();
 	}
-	document.querySelectorAll('.showcase a').forEach(link => {
+	links.forEach(link => {
 		link.addEventListener('click', event => {
 			if (event.ctrlKey || event.metaKey || event.shiftKey) return;
 			event.preventDefault();
 			trigger = link;
-			links = [...document.querySelectorAll('.showcase a')];
 			dialog.showModal();
 			show(links.indexOf(link));
 		});

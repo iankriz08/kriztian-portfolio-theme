@@ -28,6 +28,14 @@ while ( have_posts() ) :
 			$groups['gallery'] = $images ?: array_filter( array( get_post_thumbnail_id() ) );
 		}
 	}
+	$project_slug = get_post_field( 'post_name', $id );
+	$selection    = kb_selected_projects()[ $project_slug ] ?? null;
+	$captures     = 'tcpi-engineering-manpower' === $project_slug ? kb_tcpi_previews() : array();
+	$cover_id     = 0;
+	if ( 'esb-social' === $project_slug && count( $groups['gallery'] ?? array() ) > 1
+		&& 'kb3-esb-social-presentation.webp' === wp_basename( get_attached_file( $groups['gallery'][0] ) ) ) {
+		$cover_id = array_shift( $groups['gallery'] );
+	}
 	?>
 	<main id="primary" class="portfolio-archive">
 		<div class="portfolio-archive__inner work-library">
@@ -37,17 +45,19 @@ while ( have_posts() ) :
 					/ <a href="<?php echo esc_url( get_term_link( $term ) ); ?>"><?php echo esc_html( $term->name ); ?></a>
 				<?php endif; ?>
 			</nav>
-			<h1 class="portfolio-archive__title"><?php the_title(); ?></h1>
 			<?php
-			$selection = kb_selected_projects()[ get_post_field( 'post_name', $id ) ] ?? null;
 			$summary   = get_post_meta( $id, 'short_description', true ) ?: get_the_excerpt();
 			if ( $selection ) {
 				get_template_part( 'template-parts/project-brief', null, array(
 					'status'  => $selection[2],
 					'summary' => $summary,
+					'slug'    => $project_slug,
+					'cover'   => $cover_id,
+					'captures' => $captures,
 				) );
 			} else {
 				?>
+				<h1 class="portfolio-archive__title"><?php the_title(); ?></h1>
 				<p class="portfolio-archive__copy"><?php echo esc_html( $summary ); ?></p>
 			<?php } ?>
 			<?php foreach ( array( 'external_link' => 'View Website', 'demo_url' => 'View Live Demo' ) as $key => $label ) :
@@ -70,10 +80,13 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
+			<?php if ( $cover_id ) : ?>
+				<h2 class="library-heading">Campaign artwork</h2>
+			<?php endif; ?>
 			<?php if ( count( $groups ) > 1 ) : ?>
 				<div class="device-picker" role="group" aria-label="Preview size" hidden>
 					<?php foreach ( $groups as $key => $ids ) : ?>
-						<button type="button" aria-controls="preview-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( 'gallery' === $key ? 'Overview' : ucfirst( $key ) ); ?></button>
+						<button type="button" aria-controls="preview-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( 'gallery' === $key ? ( isset( $captures['overview'] ) ? 'Full page' : 'Overview' ) : ucfirst( $key ) ); ?></button>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
@@ -87,11 +100,18 @@ while ( have_posts() ) :
 					}, $captions );
 					$grouped = count( array_unique( array_filter( $collections ) ) ) > 1;
 					$group_sizes = array_count_values( $collections );
+					if ( $grouped && 'minc-employee-welcome-pack-concepts' === $project_slug ) : ?>
+						<nav class="concept-index" aria-label="Welcome pack concepts">
+							<?php foreach ( array_unique( array_filter( $collections ) ) as $name ) : ?>
+								<a href="#concept-<?php echo esc_attr( sanitize_title( $name ) ); ?>"><?php echo esc_html( $name ); ?></a>
+							<?php endforeach; ?>
+						</nav>
+					<?php endif;
 					$previous = '';
 					foreach ( $ids as $index => $attachment ) :
 						$collection = $collections[ $index ];
 						if ( $grouped && $collection && $previous !== $collection ) : ?>
-							<h2 class="showcase-heading"><?php echo esc_html( $collection ); ?></h2>
+							<h2 class="showcase-heading" id="concept-<?php echo esc_attr( sanitize_title( $collection ) ); ?>"><?php echo esc_html( $collection ); ?></h2>
 						<?php endif;
 						$previous = $collection;
 						// A lone final item in both two- and three-column layouts.
@@ -101,12 +121,30 @@ while ( have_posts() ) :
 						if ( $collection && ( $grouped || $collection === get_the_title() ) ) {
 							$caption = explode( ' | ', $caption, 2 )[1];
 						}
-						$zoom_url = wp_get_original_image_url( $attachment ) ?: wp_get_attachment_url( $attachment );
 						$alt = get_post_meta( $attachment, '_wp_attachment_image_alt', true ) ?: get_the_title() . ' ' . $key . ' ' . ( $index + 1 );
+						// Replace only the known padded exports, never new gallery uploads.
+						$device = 'gallery' === $key ? 'overview' : $key;
+						$source = isset( $captures[ $device ] ) && "kb3-tcpi-engineering-manpower-{$device}.webp" === wp_basename( get_attached_file( $attachment ) );
+						if ( $source ) {
+							$attachment = $captures[ $device ];
+							$caption = 'overview' === $device ? 'Full homepage proposal' : ucfirst( $device ) . ' layout';
+							$alt = get_the_title() . ': ' . $caption;
+						} elseif ( $cover_id ) {
+							$board = wp_basename( get_attached_file( $attachment ) );
+							$labels = array(
+								'kb3-esb-social-art-0.webp' => 'Social media graphics',
+								'kb3-esb-social-art-1.webp' => 'Meta ads for Facebook and Instagram',
+							);
+							if ( isset( $labels[ $board ] ) ) {
+								$caption = $labels[ $board ] . ' for Herb DC and Pizza Boli’s';
+								$alt = $caption;
+							}
+						}
+						$zoom_url = wp_get_original_image_url( $attachment ) ?: wp_get_attachment_url( $attachment );
 						?>
 						<figure<?php echo $wide ? ' class="showcase-wide"' : ''; ?>>
-							<a href="<?php echo esc_url( $zoom_url ); ?>" aria-label="<?php echo esc_attr( 'Enlarge: ' . $alt ); ?>">
-								<?php echo wp_get_attachment_image( $attachment, 'large', false, array( 'alt' => $alt, 'sizes' => 'auto, (min-width: 1200px) 1120px, 100vw', 'loading' => ( 'gallery' === $key && 0 === $index ) ? 'eager' : 'lazy' ) ); ?>
+							<a <?php if ( $source ) : ?>class="device-source"<?php endif; ?> href="<?php echo esc_url( $zoom_url ); ?>" aria-label="<?php echo esc_attr( 'Enlarge: ' . $alt ); ?>">
+								<?php echo wp_get_attachment_image( $attachment, $source ? 'full' : 'large', false, array( 'alt' => $alt, 'sizes' => 'auto, (min-width: 1200px) 1120px, 100vw', 'loading' => ( 'gallery' === $key && 0 === $index ) ? 'eager' : 'lazy' ) ); ?>
 							</a>
 							<?php if ( $caption ) : ?>
 								<figcaption><?php echo esc_html( $caption ); ?></figcaption>

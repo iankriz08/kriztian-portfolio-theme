@@ -13,6 +13,32 @@ function kb_selected_projects() {
 	);
 }
 
+/** Clean TCPI source captures, indexed by the legacy mockup they replace. */
+function kb_tcpi_previews() {
+	static $previews = null;
+	if ( null !== $previews ) {
+		return $previews;
+	}
+	$previews = array();
+	$captures = array(
+		'tcpi-engineering-manpower-homepage-design-proposal' => 'overview',
+		'tcpi-engineering-manpower-design-1' => 'desktop',
+		'tcpi-engineering-manpower-design-3' => 'tablet',
+		'tcpi-engineering-manpower-design-4' => 'mobile',
+	);
+	$images = get_posts( array(
+		'post_type'      => 'attachment',
+		'post_status'    => 'inherit',
+		'post_mime_type' => 'image',
+		'post_name__in'  => array_keys( $captures ),
+		'posts_per_page' => count( $captures ),
+	) );
+	foreach ( $images as $image ) {
+		$previews[ $captures[ $image->post_name ] ] = $image->ID;
+	}
+	return $previews;
+}
+
 function kb_tool_groups() {
 	return array(
 		'design'      => array(
