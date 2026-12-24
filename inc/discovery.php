@@ -5,10 +5,10 @@ defined( 'ABSPATH' ) || exit;
 /** Keep search and social previews in sync without printing a second set of tags. */
 function kriztian_search_title( $title ) {
 	if ( is_front_page() ) {
-		return 'Kriztian Beltran | Senior Graphic Designer & Web Developer';
+		return 'Kriztian Beltran | ' . KB_TITLE;
 	}
 	if ( is_page( 'resume' ) ) {
-		return 'Kriztian Beltran | Graphic Designer & Web Developer Resume';
+		return 'Kriztian Beltran | ' . KB_TITLE . ' Resume';
 	}
 	if ( is_post_type_archive( 'portfolio_project' ) && ! is_paged() ) {
 		return 'Web Design & Graphic Design Portfolio | Kriztian Beltran';
@@ -64,7 +64,7 @@ add_filter( 'wpseo_schema_webpage', function ( $page ) {
 			'@type'    => 'Person',
 			'@id'      => home_url( '/#kriztian-beltran' ),
 			'name'     => 'Kriztian Beltran',
-			'jobTitle' => 'Senior Graphic Designer & Web Developer',
+			'jobTitle' => KB_TITLE,
 			'url'      => home_url( '/' ),
 			'sameAs'   => array( 'https://www.linkedin.com/in/kriztianbeltran/' ),
 		);
@@ -98,7 +98,7 @@ function kriztian_discovery_meta() {
 		return;
 	}
 
-	$description = 'Kriztian Beltran, Senior Graphic Designer & Web Developer. Explore brand identities, advertising campaigns and responsive WordPress websites.';
+	$description = 'Kriztian Beltran, ' . KB_TITLE . '. Explore brand identities, advertising campaigns and responsive WordPress websites.';
 	$image       = get_template_directory_uri() . '/assets/images/hero-kriztian-beltran.webp';
 	$url         = home_url( '/' );
 	$type        = 'ProfilePage';
@@ -142,7 +142,7 @@ function kriztian_discovery_meta() {
 		'url'      => $url,
 		'image'    => $image,
 	);
-	$person = array( '@type' => 'Person', 'jobTitle' => 'Senior Graphic Designer & Web Developer', 'name' => 'Kriztian Beltran', 'url' => home_url( '/' ) );
+	$person = array( '@type' => 'Person', 'jobTitle' => KB_TITLE, 'name' => 'Kriztian Beltran', 'url' => home_url( '/' ) );
 	$schema[ is_front_page() ? 'mainEntity' : 'author' ] = $person;
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 }

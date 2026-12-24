@@ -39,7 +39,7 @@ li + li { margin-top:.45em; }
 	main { padding-top:2rem; }
 	h1 { font-size:2.1rem; }
 	h2 { font-size:1.3rem; }
-	.role { font-size:1.15rem; }
+	.role { font-size:1.15rem; text-wrap:balance; }
 	.summary { font-size:1.05rem; }
 	.contact,.employer { flex-direction:column; align-items:flex-start; gap:.2rem; }
 	article { padding-left:1rem; }
@@ -55,10 +55,10 @@ li + li { margin-top:.45em; }
 	.summary { font-size:11.5pt; margin-top:10pt; }
 	.contact,.employer { font-size:10.5pt; }
 	article, section:not(:first-of-type) { break-inside:avoid; }
-	article { border:0; padding:0; }
+	article { position:static; border:0; padding:0; }
 	article::before { content:none; }
 	article + article { margin-top:15pt; }
-	article:nth-of-type(3) { break-before:page; }
+	article:nth-of-type(4) { break-before:page; }
 	.employer { display:block; }
 	.employer span { margin-left:1em; }
 	p { margin:.5em 0; }

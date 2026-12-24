@@ -180,6 +180,15 @@ function kriztian_portfolio_register_portfolio_acf_fields() {
 					'library'       => 'all',
 				),
 				array(
+					'key'           => 'field_kriztian_motion_video',
+					'label'         => __( 'Motion reel or banner', 'kriztian-portfolio' ),
+					'name'          => 'motion_video',
+					'type'          => 'file',
+					'return_format' => 'id',
+					'mime_types'    => 'mp4,webm',
+					'instructions'  => __( 'For Motion projects only. Upload a cleared, captioned MP4 or WebM and use the attachment description for a transcript or visual description.', 'kriztian-portfolio' ),
+				),
+				array(
 					'key'           => 'field_kriztian_project_role',
 					'label'         => __( 'Role', 'kriztian-portfolio' ),
 					'name'          => 'project_role',
@@ -308,6 +317,21 @@ function kriztian_portfolio_register_portfolio_acf_fields() {
 					'name'  => 'project_outcome',
 					'type'  => 'textarea',
 					'rows'  => 4,
+				),
+				array(
+					'key'          => 'field_kriztian_result_confirmed',
+					'label'        => __( 'Show verified result', 'kriztian-portfolio' ),
+					'name'         => 'project_result_confirmed',
+					'type'         => 'true_false',
+					'instructions' => __( 'Only enable for a documented outcome you have permission to share.', 'kriztian-portfolio' ),
+					'conditional_logic' => array(
+						array(
+							array(
+								'field'    => 'field_kriztian_project_outcome',
+								'operator' => '!=empty',
+							),
+						),
+					),
 				),
 			),
 			'location'              => array(

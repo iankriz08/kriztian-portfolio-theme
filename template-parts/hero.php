@@ -12,7 +12,7 @@ $hero_image_src = kriztian_portfolio_asset_uri( 'assets/images/hero-kriztian-bel
 	<div class="hero-section__inner">
 		<div class="hero-section__content">
 			<p class="hero-section__eyebrow">KRIZTIAN BELTRAN</p>
-			<h1 id="hero-title" class="hero-section__title">Senior Graphic Designer <span>&amp; Web Developer</span></h1>
+			<h1 id="hero-title" class="hero-section__title"><?php echo esc_html( KB_TITLE_PARTS[0] ); ?> <span><?php echo esc_html( KB_TITLE_PARTS[1] ); ?></span></h1>
 			<p class="hero-section__copy">Creating impactful brand identities, engaging digital campaigns, and high-performing websites.</p>
 			<p class="experience">7+ years in graphic design and 5+ years in web design and WordPress development, including experience working with Australian agencies and their clients.</p>
 			<div class="hero-section__actions">

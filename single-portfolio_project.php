@@ -7,6 +7,9 @@ while ( have_posts() ) :
 	$terms = is_array( $terms ) ? $terms : array();
 	$slug = isset( $_GET['collection'] ) && is_string( $_GET['collection'] ) ? sanitize_title( wp_unslash( $_GET['collection'] ) ) : '';
 	$term = current( wp_list_filter( $terms, array( 'slug' => $slug ) ) ) ?: ( $terms[0] ?? null );
+	$video_id = has_term( 'motion', 'work_category', $id ) ? absint( get_post_meta( $id, 'motion_video', true ) ) : 0;
+	$video_url = $video_id && in_array( get_post_mime_type( $video_id ), array( 'video/mp4', 'video/webm' ), true )
+		? wp_get_attachment_url( $video_id ) : false;
 	$groups = array();
 	foreach ( array( 'gallery', 'desktop', 'tablet', 'mobile' ) as $key ) {
 		$meta = '_project_' . $key . '_ids';
@@ -21,7 +24,9 @@ while ( have_posts() ) :
 	if ( ! $groups ) {
 		$legacy = kriztian_portfolio_normalize_case_study_sections( get_post_meta( $id, '_case_study_sections', true ) );
 		$images = array_column( array_merge( ...array_column( $legacy, 'items' ) ), 'attachment_id' );
-		$groups['gallery'] = $images ?: array_filter( array( get_post_thumbnail_id() ) );
+		if ( $images || ! $video_url ) {
+			$groups['gallery'] = $images ?: array_filter( array( get_post_thumbnail_id() ) );
+		}
 	}
 	?>
 	<main id="primary" class="portfolio-archive">
@@ -33,13 +38,38 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</nav>
 			<h1 class="portfolio-archive__title"><?php the_title(); ?></h1>
-			<p class="portfolio-archive__copy"><?php echo esc_html( get_post_meta( $id, 'short_description', true ) ?: get_the_excerpt() ); ?></p>
+			<?php
+			$selection = kb_selected_projects()[ get_post_field( 'post_name', $id ) ] ?? null;
+			$summary   = get_post_meta( $id, 'short_description', true ) ?: get_the_excerpt();
+			if ( $selection ) {
+				get_template_part( 'template-parts/project-brief', null, array(
+					'status'  => $selection[2],
+					'summary' => $summary,
+				) );
+			} else {
+				?>
+				<p class="portfolio-archive__copy"><?php echo esc_html( $summary ); ?></p>
+			<?php } ?>
 			<?php foreach ( array( 'external_link' => 'View Website', 'demo_url' => 'View Live Demo' ) as $key => $label ) :
 				$url = get_post_meta( $id, $key, true );
 				if ( $url && wp_http_validate_url( $url ) ) : ?>
 					<a class="work-action" target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?> &#8599;</a>
 				<?php endif;
 			endforeach; ?>
+			<?php if ( $video_url ) :
+				$transcript = trim( wp_strip_all_tags( get_post_field( 'post_content', $video_id ) ) ); ?>
+				<div class="project-motion">
+					<video controls playsinline preload="none" aria-label="<?php echo esc_attr( get_the_title() ); ?>"
+						poster="<?php echo esc_url( get_the_post_thumbnail_url( $id, 'large' ) ); ?>"
+						src="<?php echo esc_url( $video_url ); ?>"></video>
+					<?php if ( $transcript ) : ?>
+						<details>
+							<summary><?php esc_html_e( 'Video description', 'kriztian-portfolio' ); ?></summary>
+							<p><?php echo esc_html( $transcript ); ?></p>
+						</details>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 			<?php if ( count( $groups ) > 1 ) : ?>
 				<div class="device-picker" role="group" aria-label="Preview size" hidden>
 					<?php foreach ( $groups as $key => $ids ) : ?>

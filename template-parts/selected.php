@@ -1,9 +1,5 @@
 <?php
-$selections = array(
-	'esb-social' => array( 'ESB Advertising', 'Multimedia Design & Advertising Campaigns', 'Client work' ),
-	'tcpi-engineering-manpower' => array( 'TCPI Engineering Manpower', 'Website Design & Development', 'Proposal' ),
-	'minc-employee-welcome-pack-concepts' => array( 'MINC Employee Welcome Pack', 'Brand Collateral & Merchandise', 'Concept' ),
-);
+$selections = kb_selected_projects();
 ?>
 <section class="edition" id="selected" aria-labelledby="selected-title">
 	<h2 id="selected-title">Selected Projects</h2>

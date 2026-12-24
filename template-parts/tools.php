@@ -1,49 +1,5 @@
 <?php
-// Group local SVG basenames by discipline. Each name is also the button's accessible label.
-$groups = array(
-	'design'      => array(
-		'label' => __( 'Design', 'kriztian-portfolio' ),
-		'tools' => array(
-			'photoshop'         => 'Adobe Photoshop',
-			'illustrator'       => 'Adobe Illustrator',
-			'indesign'          => 'Adobe InDesign',
-			'premiere'          => 'Adobe Premiere Pro',
-			'after-effects'     => 'Adobe After Effects',
-			'figma'             => 'Figma',
-			'canva'             => 'Canva',
-		),
-	),
-	'development' => array(
-		'label' => __( 'Development', 'kriztian-portfolio' ),
-		'tools' => array(
-			'html5'             => 'HTML5',
-			'css_old'           => 'CSS3',
-			'javascript'        => 'JavaScript',
-			'typescript'        => 'TypeScript',
-			'nextjs_icon_dark'  => 'Next.js',
-			'astro-icon-dark'   => 'Astro',
-			'nodejs'            => 'Node.js',
-			'php_dark'          => 'PHP',
-			'supabase'          => 'Supabase',
-			'mysql-icon-dark'   => 'MySQL',
-			'postgresql'        => 'PostgreSQL',
-			'wordpress'         => 'WordPress',
-			'wix'               => 'Wix',
-			'squarespace'       => 'Squarespace',
-			'vscode'            => 'Visual Studio Code',
-			'github_dark'       => 'GitHub',
-			'vercel_dark'       => 'Vercel',
-		),
-	),
-	'ai'          => array(
-		'label' => __( 'AI', 'kriztian-portfolio' ),
-		'tools' => array(
-			'openai_dark'       => 'ChatGPT',
-			'codex_dark'        => 'OpenAI Codex',
-			'claude-ai-icon'    => 'Claude',
-		),
-	),
-);
+$groups = kb_tool_groups();
 ?>
 <section class="edition tools" aria-labelledby="tools-title">
 	<h2 id="tools-title">Tools &amp; Technologies</h2>

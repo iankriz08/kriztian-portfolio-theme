@@ -1,3 +1,11 @@
+## Staging portfolio consistency
+
+- Shared the approved homepage title and 27 named tools with the resume. KFB Digital Solutions is listed as current work without guessed dates or responsibilities. Regenerated the two-page PDF from the print stylesheet and verified its extracted reading order against the page.
+- Preserved ESB first and the Client work, Proposal and Concept labels. Selected case studies use each project's existing problem/goal or short brief, role and solution. Empty fields stay hidden. An outcome requires the explicit ACF confirmation flag. No project copy or results were invented.
+- Motion remains empty and unlinked on staging. Motion projects accept an optional Media Library MP4/WebM with controls and attachment description. Playback with approved footage is pending.
+- Local Chrome and WebKit: home, resume and three selected projects at 320, 390, 768, 1024, 1440 and 1920 px. No horizontal overflow. Verified reduced motion, keyboard tool navigation, gallery open/close, mobile previews and local CF7 validation/mail capture.
+- Local Lighthouse mobile 13.4.1 before/after this pass: Performance 95/95, Accessibility 100/100, Best Practices 100/100, SEO 69/69 (intentional staging noindex); LCP 2.9s/2.9s, CLS 0/0. No production changes.
+
 ## Live chat paused | 2026-12-16
 
 - Removed the staging chat launcher, Messenger fallback, widget loader and reserved footer spacing. Tawk.to workspace, conversations and regular contact links remain intact.

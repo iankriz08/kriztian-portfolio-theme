@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $kriztian_portfolio_includes = array(
 	'inc/helpers.php',
+	'inc/profile.php',
 	'inc/setup.php',
 	'inc/enqueue.php',
 	'inc/cleanup.php',

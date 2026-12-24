@@ -4394,6 +4394,32 @@ body :focus-visible { outline: 3px solid var(--color-border-focus); outline-offs
 .library-heading { margin:3rem 0 1.25rem; font-size:1.5rem; }
 .work-path { color:var(--color-text-secondary); margin-bottom:1.25rem; }
 .work-path a:hover { text-decoration:underline; }
+.project-status {
+	color: var(--color-brand-primary-hover);
+	font-weight: 600;
+	margin: 1rem 0 0;
+}
+.project-brief {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: 1.5rem 2rem;
+	margin: 1.75rem 0;
+	padding-block: 1.5rem;
+	border-block: 1px solid var(--color-border-subtle);
+}
+.project-brief dt { font-size: 1.0625rem; font-weight: 600; }
+.project-motion { max-width: 70rem; margin: 2rem auto; }
+.project-motion video { display: block; width: 100%; max-height: 75vh; background: black; }
+.project-motion summary { margin-top: 1rem; cursor: pointer; }
+.project-motion p { white-space: pre-line; color: var(--color-text-secondary); }
+.project-brief dd {
+	margin: .5rem 0 0;
+	max-width: 65ch;
+	line-height: 1.6;
+	color: var(--color-text-secondary);
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
 .work-tile {
 	display:flex;
 	flex-direction:column;
